@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Portal da Reforma Tributária | Sefaz Salvador</title>
+<meta name="description" content="Portal oficial da Reforma Tributária do Consumo - Secretaria Municipal da Fazenda de Salvador">
+
+<link rel="icon" href="https://www2.sefaz.salvador.ba.gov.br/favicon.ico">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          'blue-sefaz':   '#005aa9',
+          'blue-sefaz-2': '#004080',
+          'blue-sefaz-3': '#e6f0fa',
+          'blue-sefaz-4': '#003366',
+          'yellow-smed':  '#fbbf24',
+        },
+        fontSize: { '2xs': '0.65rem' },
+        fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+        container: { center: true, padding: '1rem' }
+      }
+    }
+  }
+</script>
+
+<link rel="stylesheet" href="assets/css/portal.css">
+</head>
+
+<body class="flex flex-col min-h-screen bg-white">
+
+<div class="mockup-banner">
+  <span>&#9733;</span> Mockup Conceitual <span>&middot;</span> Portal da Reforma Tributária <span>&middot;</span> Sefaz Salvador <span>&middot;</span> Documento de Trabalho <span>&#9733;</span>
+</div>
+
+<header id="top" class="bg-white border-b border-gray-200 hidden lg:block">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-12 gap-6 items-center py-5">
+      <div class="col-span-3">
+        <a href="#" class="block">
+          <img class="w-full max-w-[230px]" src="https://www2.sefaz.salvador.ba.gov.br/img/logo-prefeitura.svg" alt="Prefeitura de Salvador - Sefaz">
+        </a>
+      </div>
+      <div class="col-span-7">
+        <form action="#" method="get" class="relative flex">
+          <input name="busca" placeholder="Digite aqui sua busca" class="placeholder:text-blue-300 h-[50px] w-full rounded bg-blue-100 border-0 text-gray-700 pl-4 pr-14 focus:outline-none focus:ring-2 focus:ring-yellow-smed transition" type="text">
+          <button type="submit" class="absolute right-0 top-0 h-[50px] px-4 bg-yellow-smed hover:bg-amber-500 rounded-tr rounded-br transition" aria-label="Buscar">
+            <i class="fa-solid fa-magnifying-glass text-blue-sefaz-2"></i>
+          </button>
+        </form>
+      </div>
+      <div class="col-span-2">
+        <a href="#" class="bg-yellow-smed hover:bg-amber-500 transition rounded-md py-3 px-3 flex items-center justify-center font-bold text-xs text-blue-sefaz-2 uppercase tracking-wider">
+          <i class="fa-solid fa-headset mr-2"></i> Atendimento Virtual
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="bg-white text-blue-sefaz hidden lg:block border-b-[6px] border-yellow-smed shadow-sm">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-12 gap-4 items-center">
+      <div class="col-span-9">
+        <ul class="flex flex-row gap-1 items-center">
+          <li>
+            <a href="#" class="text-sm xl:text-base text-blue-sefaz hover:text-blue-sefaz-2 py-7 px-4 flex items-center gap-2 transition font-medium">
+              <i class="fa-solid fa-house"></i> Home
+            </a>
+          </li>
+          <li>
+            <a href="#" class="text-sm xl:text-base text-blue-sefaz hover:text-blue-sefaz-2 py-7 px-4 flex items-center gap-2 transition font-medium">
+              <i class="fa-solid fa-building"></i> Secretaria
+              <i class="fa-solid fa-chevron-down text-[10px] ml-1 opacity-60"></i>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="text-sm xl:text-base text-blue-sefaz hover:text-blue-sefaz-2 py-7 px-4 flex items-center gap-2 transition font-medium">
+              <i class="fa-solid fa-list-check"></i> Serviços
+              <i class="fa-solid fa-chevron-down text-[10px] ml-1 opacity-60"></i>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="text-sm xl:text-base text-blue-sefaz hover:text-blue-sefaz-2 py-7 px-4 flex items-center gap-2 transition font-medium">
+              <i class="fa-solid fa-gavel"></i> Legislação
+              <i class="fa-solid fa-chevron-down text-[10px] ml-1 opacity-60"></i>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="text-sm xl:text-base text-blue-sefaz hover:text-blue-sefaz-2 py-7 px-4 flex items-center gap-2 transition font-medium">
+              <i class="fa-regular fa-newspaper"></i> Notícias
+            </a>
+          </li>
+          <li>
+            <a href="#" class="font-bold text-sm xl:text-base text-blue-sefaz py-7 px-4 flex items-center gap-2 border-b-4 border-yellow-smed -mb-[6px]">
+              <i class="fa-solid fa-flag"></i> Reforma Tributária
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="col-span-3 flex justify-end">
+        <div class="flex items-center gap-3">
+          <div class="w-[42px] h-[42px] bg-blue-sefaz-3 rounded-lg flex items-center justify-center">
+            <i class="fa-solid fa-phone text-blue-sefaz"></i>
+          </div>
+          <div class="flex flex-col">
+            <div class="text-blue-sefaz-2 text-2xs uppercase tracking-wider font-semibold">Central de Atendimento</div>
+            <div class="text-blue-sefaz text-base font-bold">(71) 3202-8200</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="lg:hidden bg-white border-b-4 border-yellow-smed py-4 px-4 flex justify-between items-center">
+  <a href="#"><img class="h-10" src="https://www2.sefaz.salvador.ba.gov.br/img/logo-prefeitura.svg" alt="Sefaz Salvador"></a>
+  <button class="text-blue-sefaz text-2xl" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+</header>
+
+<main class="flex-1">
+
+<div class="bg-blue-sefaz-3 border-b border-blue-sefaz-3">
+  <div class="container mx-auto px-4 py-3">
+    <div class="text-sm text-gray-600 font-medium">
+      <a href="#" class="hover:text-blue-sefaz transition">Início</a>
+      <i class="fa-solid fa-chevron-right mx-2 text-[10px]"></i>
+      <a href="#" class="hover:text-blue-sefaz transition">Serviços</a>
+      <i class="fa-solid fa-chevron-right mx-2 text-[10px]"></i>
+      <span class="text-blue-sefaz font-bold">Portal da Reforma Tributária</span>
+    </div>
+  </div>
+</div>
+
+<section class="hero-rt text-white py-16 lg:py-20 px-4 relative">
+  <div class="container mx-auto relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2 bg-yellow-smed text-blue-sefaz-2 font-bold text-2xs px-3 py-1.5 rounded mb-5 uppercase tracking-widest">
+          <i class="fa-regular fa-calendar-days"></i> Período de Transição 2026 - 2033
+        </div>
+        <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-5 leading-[1.1] tracking-tight">
+          A maior transformação do sistema tributário brasileiro chegou.
+          <span class="text-yellow-smed block mt-2">Salvador está se preparando.</span>
+        </h1>
+        <p class="text-blue-50 text-base lg:text-lg mb-8 max-w-2xl leading-relaxed">
+          Canal oficial de informação, capacitação e relacionamento da Secretaria Municipal da Fazenda de Salvador com cidadãos, contribuintes, contadores e gestores públicos durante a transição da Reforma Tributária do Consumo.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#aba-entenda" class="btn-sefaz">
+            Comece por aqui <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#aba-tecnica" class="btn-sefaz-outline">
+            <i class="fa-solid fa-code"></i> Para integradores
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="countdown-card rounded-xl p-6 lg:p-8">
+          <div class="flex items-center gap-2 mb-3">
+            <i class="fa-regular fa-clock text-yellow-smed"></i>
+            <div class="text-yellow-smed text-2xs font-bold uppercase tracking-widest">Proximo marco oficial</div>
+          </div>
+          <h3 class="text-white text-xl lg:text-2xl font-bold mb-3 leading-snug">Início da cobrança gradual do IBS</h3>
+          <p class="text-blue-50 text-sm mb-5 leading-relaxed">
+            Em 1&ordm; de janeiro de 2029 a alíquota do IBS começa a subir gradativamente, com redução proporcional do ISS e ICMS.
+          </p>
+          <div class="grid grid-cols-4 gap-2 text-center">
+            <div class="bg-black/30 rounded-lg p-3 border border-white/10">
+              <div id="cd-anos" class="text-2xl lg:text-3xl font-extrabold text-yellow-smed countdown-num">2</div>
+              <div class="text-[10px] text-white uppercase mt-1 font-semibold tracking-wider">Anos</div>
+            </div>
+            <div class="bg-black/30 rounded-lg p-3 border border-white/10">
+              <div id="cd-meses" class="text-2xl lg:text-3xl font-extrabold text-yellow-smed countdown-num">7</div>
+              <div class="text-[10px] text-white uppercase mt-1 font-semibold tracking-wider">Meses</div>
+            </div>
+            <div class="bg-black/30 rounded-lg p-3 border border-white/10">
+              <div id="cd-dias" class="text-2xl lg:text-3xl font-extrabold text-yellow-smed countdown-num">25</div>
+              <div class="text-[10px] text-white uppercase mt-1 font-semibold tracking-wider">Dias</div>
+            </div>
+            <div class="bg-black/30 rounded-lg p-3 border border-white/10">
+              <div id="cd-horas" class="text-2xl lg:text-3xl font-extrabold text-yellow-smed countdown-num">12</div>
+              <div class="text-[10px] text-white uppercase mt-1 font-semibold tracking-wider">Horas</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-white py-12 px-4 border-b border-gray-200">
+  <div class="container mx-auto">
+    <div class="mb-8">
+      <div class="section-eyebrow">Acesso rápido</div>
+      <h2 class="text-2xl lg:text-3xl font-extrabold text-blue-sefaz-2">Por onde começar?</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <a href="pages/perfil/cidadao.html" class="quick-card group">
+        <div class="quick-card-num">01</div>
+        <div class="w-12 h-12 bg-blue-sefaz-3 rounded-lg flex items-center justify-center mb-3 text-blue-sefaz text-xl">
+          <i class="fa-solid fa-user"></i>
+        </div>
+        <h4 class="font-bold text-blue-sefaz-2 text-lg mb-2 leading-tight">Para o Cidadão</h4>
+        <p class="text-sm text-gray-500 mb-4">Cashback, mudanças na nota fiscal e guias para o consumidor.</p>
+        <span class="text-blue-sefaz font-bold text-sm flex items-center gap-2 group-hover:gap-3 transition-all">
+          Acessar página <i class="fa-solid fa-arrow-right text-xs"></i>
+        </span>
+      </a>
+
+      <a href="pages/perfil/contador.html" class="quick-card group">
+        <div class="quick-card-num">02</div>
+        <div class="w-12 h-12 bg-blue-sefaz-3 rounded-lg flex items-center justify-center mb-3 text-blue-sefaz text-xl">
+          <i class="fa-solid fa-calculator"></i>
+        </div>
+        <h4 class="font-bold text-blue-sefaz-2 text-lg mb-2 leading-tight">Para o Contador</h4>
+        <p class="text-sm text-gray-500 mb-4">Notas Técnicas da NFS-e, calendário de obrigações e procedimentos.</p>
+        <span class="text-blue-sefaz font-bold text-sm flex items-center gap-2 group-hover:gap-3 transition-all">
+          Acessar página <i class="fa-solid fa-arrow-right text-xs"></i>
+        </span>
+      </a>
+
+      <a href="pages/perfil/gestor.html" class="quick-card group">
+        <div class="quick-card-num">03</div>
+        <div class="w-12 h-12 bg-blue-sefaz-3 rounded-lg flex items-center justify-center mb-3 text-blue-sefaz text-xl">
+          <i class="fa-solid fa-landmark"></i>
+        </div>
+        <h4 class="font-bold text-blue-sefaz-2 text-lg mb-2 leading-tight">Para o Gestor Público</h4>
+        <p class="text-sm text-gray-500 mb-4">Análises e relatórios institucionais sobre os efeitos municipais.</p>
+        <span class="text-blue-sefaz font-bold text-sm flex items-center gap-2 group-hover:gap-3 transition-all">
+          Acessar página <i class="fa-solid fa-arrow-right text-xs"></i>
+        </span>
+      </a>
+
+      <a href="#aba-publicacoes" class="quick-card group tab-link" data-target="#aba-publicacoes">
+        <div class="quick-card-num">04</div>
+        <div class="w-12 h-12 bg-blue-sefaz-3 rounded-lg flex items-center justify-center mb-3 text-blue-sefaz text-xl">
+          <i class="fa-solid fa-book-open"></i>
+        </div>
+        <h4 class="font-bold text-blue-sefaz-2 text-lg mb-2 leading-tight">Publicações</h4>
+        <p class="text-sm text-gray-500 mb-4">Cartilhas, ebooks, relatórios e artigos técnicos produzidos pela Sefaz.</p>
+        <span class="text-blue-sefaz font-bold text-sm flex items-center gap-2 group-hover:gap-3 transition-all">
+          Ir para a aba <i class="fa-solid fa-arrow-right text-xs"></i>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="tabs-bar" class="bg-white border-b border-gray-200 sticky top-0 z-40 shadow-sm">
+  <div class="container mx-auto">
+    <ul class="hidden lg:grid grid-cols-6 text-sm font-semibold w-full" id="rt-tabs-desktop">
+      <li class="border-r border-gray-100 last:border-r-0">
+        <a href="#aba-entenda" class="tab-link active flex items-center justify-center gap-2 px-3 py-5 border-b-4 border-transparent text-gray-500 text-center w-full" data-target="#aba-entenda">
+          <i class="fa-solid fa-circle-info shrink-0"></i> <span>Entenda a Reforma</span>
+        </a>
+      </li>
+      <li class="border-r border-gray-100 last:border-r-0">
+        <a href="#aba-contribuinte" class="tab-link flex items-center justify-center gap-2 px-3 py-5 border-b-4 border-transparent text-gray-500 text-center w-full" data-target="#aba-contribuinte">
+          <i class="fa-solid fa-users shrink-0"></i> <span>Para o Contribuinte</span>
+        </a>
+      </li>
+      <li class="border-r border-gray-100 last:border-r-0">
+        <a href="#aba-tecnica" class="tab-link flex items-center justify-center gap-2 px-3 py-5 border-b-4 border-transparent text-gray-500 text-center w-full" data-target="#aba-tecnica">
+          <i class="fa-solid fa-code shrink-0"></i> <span>Área Técnica</span>
+        </a>
+      </li>
+      <li class="border-r border-gray-100 last:border-r-0">
+        <a href="#aba-capacitacoes" class="tab-link flex items-center justify-center gap-2 px-3 py-5 border-b-4 border-transparent text-gray-500 text-center w-full" data-target="#aba-capacitacoes">
+          <i class="fa-solid fa-chalkboard-user shrink-0"></i> <span>Capacitações</span>
+        </a>
+      </li>
+      <li class="border-r border-gray-100 last:border-r-0">
+        <a href="#aba-publicacoes" class="tab-link flex items-center justify-center gap-2 px-3 py-5 border-b-4 border-transparent text-gray-500 text-center w-full" data-target="#aba-publicacoes">
+          <i class="fa-regular fa-newspaper shrink-0"></i> <span>Publicações</span>
+        </a>
+      </li>
+      <li class="border-r border-gray-100 last:border-r-0">
+        <a href="#aba-projeto" class="tab-link flex items-center justify-center gap-2 px-3 py-5 border-b-4 border-transparent text-gray-500 text-center w-full" data-target="#aba-projeto">
+          <i class="fa-solid fa-sitemap shrink-0"></i> <span>Projeto Institucional</span>
+        </a>
+      </li>
+    </ul>
+
+    <ul class="lg:hidden flex flex-nowrap overflow-x-auto no-scrollbar text-sm font-semibold" id="rt-tabs-mobile">
+      <li class="shrink-0">
+        <a href="#aba-entenda" class="tab-link active flex items-center gap-2 px-4 py-4 border-b-4 border-transparent text-gray-500" data-target="#aba-entenda">
+          <i class="fa-solid fa-circle-info"></i> Entenda a Reforma
+        </a>
+      </li>
+      <li class="shrink-0">
+        <a href="#aba-contribuinte" class="tab-link flex items-center gap-2 px-4 py-4 border-b-4 border-transparent text-gray-500" data-target="#aba-contribuinte">
+          <i class="fa-solid fa-users"></i> Para o Contribuinte
+        </a>
+      </li>
+      <li class="shrink-0">
+        <a href="#aba-tecnica" class="tab-link flex items-center gap-2 px-4 py-4 border-b-4 border-transparent text-gray-500" data-target="#aba-tecnica">
+          <i class="fa-solid fa-code"></i> Área Técnica
+        </a>
+      </li>
+      <li class="shrink-0">
+        <a href="#aba-capacitacoes" class="tab-link flex items-center gap-2 px-4 py-4 border-b-4 border-transparent text-gray-500" data-target="#aba-capacitacoes">
+          <i class="fa-solid fa-chalkboard-user"></i> Capacitações
+        </a>
+      </li>
+      <li class="shrink-0">
+        <a href="#aba-publicacoes" class="tab-link flex items-center gap-2 px-4 py-4 border-b-4 border-transparent text-gray-500" data-target="#aba-publicacoes">
+          <i class="fa-regular fa-newspaper"></i> Publicações
+        </a>
+      </li>
+      <li class="shrink-0">
+        <a href="#aba-projeto" class="tab-link flex items-center gap-2 px-4 py-4 border-b-4 border-transparent text-gray-500" data-target="#aba-projeto">
+          <i class="fa-solid fa-sitemap"></i> Projeto Institucional
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<div class="bg-gray-50 py-12 lg:py-14 px-4">
+  <div class="container mx-auto min-h-[500px]">
+    <span id="abas-content"></span>
+
+    <!-- ABA 1: ENTENDA A REFORMA -->
+    <div id="aba-entenda" class="tab-pane active">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+        <!-- Coluna principal (esquerda) -->
+        <div class="lg:col-span-8">
+          <div class="mb-8">
+            <div class="section-eyebrow">Cronograma da Transição</div>
+            <h2 class="text-3xl lg:text-4xl font-extrabold text-blue-sefaz-2 mb-3 tracking-tight">A transição em <span class="text-yellow-smed">seis marcos</span></h2>
+            <p class="text-gray-600 text-base lg:text-lg max-w-3xl leading-relaxed">A reforma tributária substitui ISS, ICMS, PIS, COFINS e IPI pelo modelo dual (CBS + IBS) de forma progressiva entre 2026 e 2033. Conheça cada marco.</p>
+          </div>
+
+          <div class="bg-white rounded-xl border border-gray-200 p-6 lg:p-8 mb-8 shadow-sm">
+            <p class="text-xs text-gray-500 mb-3 hidden lg:block"><i class="fa-solid fa-circle-info text-blue-sefaz mr-1"></i> Clique em um marco para ver os detalhes.</p>
+
+            <div class="timeline-horizontal" id="timeline-horizontal">
+              <div class="timeline-line"></div>
+              <div class="timeline-points">
+                <button type="button" class="timeline-point active" data-marco="2026">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-year">2026</div>
+                  <span class="timeline-detail">Estamos aqui</span>
+                  <div class="timeline-label">Ano de testes. NFS-e ganha novos campos.</div>
+                </button>
+                <button type="button" class="timeline-point" data-marco="2027">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-year">2027</div>
+                  <span class="timeline-detail">Próximo marco</span>
+                  <div class="timeline-label">CBS plena. IBS em alíquota simbólica.</div>
+                </button>
+                <button type="button" class="timeline-point" data-marco="2029">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-year">2029</div>
+                  <span class="timeline-detail">Início da cobrança</span>
+                  <div class="timeline-label">IBS gradual. Redução do ICMS e ISS.</div>
+                </button>
+                <button type="button" class="timeline-point" data-marco="2032">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-year">2032</div>
+                  <span class="timeline-detail">Última fase</span>
+                  <div class="timeline-label">Convivência final dos regimes.</div>
+                </button>
+                <button type="button" class="timeline-point" data-marco="2033">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-year">2033</div>
+                  <span class="timeline-detail">Vigência integral</span>
+                  <div class="timeline-label">Extinção do ICMS e ISS.</div>
+                </button>
+              </div>
+            </div>
+
+            <ol class="timeline-vertical" id="timeline-vertical">
+              <li><button type="button" class="timeline-vert-btn timeline-vert-item active" data-marco="2026">
+                <h3 class="text-xl font-bold text-blue-sefaz-2 flex items-center gap-3 mb-1">2026 <span class="bg-yellow-smed text-blue-sefaz-2 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Estamos aqui</span></h3>
+                <p class="text-gray-600 text-sm">Ano de testes. NFS-e ganha novos campos informativos.</p>
+              </button></li>
+              <li><button type="button" class="timeline-vert-btn timeline-vert-item" data-marco="2027">
+                <h3 class="text-xl font-bold text-blue-sefaz-2 mb-1">2027</h3>
+                <p class="text-gray-600 text-sm">CBS plena. IBS em alíquota simbólica de 0,1%.</p>
+              </button></li>
+              <li><button type="button" class="timeline-vert-btn timeline-vert-item" data-marco="2029">
+                <h3 class="text-xl font-bold text-blue-sefaz-2 mb-1">2029</h3>
+                <p class="text-gray-600 text-sm">Cobrança gradual do IBS. Redução do ICMS e ISS.</p>
+              </button></li>
+              <li><button type="button" class="timeline-vert-btn timeline-vert-item" data-marco="2032">
+                <h3 class="text-xl font-bold text-blue-sefaz-2 mb-1">2032</h3>
+                <p class="text-gray-600 text-sm">Convivência final dos regimes tributários.</p>
+              </button></li>
+              <li><button type="button" class="timeline-vert-btn timeline-vert-item" data-marco="2033">
+                <h3 class="text-xl font-bold text-blue-sefaz-2 mb-1">2033</h3>
+                <p class="text-gray-600 text-sm">Extinção plena de ICMS e ISS. IBS em vigor total.</p>
+              </button></li>
+            </ol>
+
+            <!-- Painel de detalhes do marco -->
+            <div id="marco-detail" class="mt-8 pt-6 border-t border-gray-100">
+              <!-- Conteúdo populado via JS -->
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h3 class="font-bold text-xl text-blue-sefaz-2 mb-1">Principais mudanças</h3>
+            <p class="text-gray-500 text-sm mb-5">Os três pilares conceituais da reforma tributária do consumo.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+              <div class="w-12 h-12 rounded-full bg-blue-sefaz-3 flex items-center justify-center mb-4 text-blue-sefaz text-xl"><i class="fa-solid fa-compress"></i></div>
+              <h3 class="text-base font-bold text-blue-sefaz-2 mb-2">Simplificação</h3>
+              <p class="text-gray-600 text-sm leading-relaxed">Cinco tributos (PIS, COFINS, IPI, ICMS e ISS) viram um sistema dual: CBS (federal) e IBS (estadual e municipal).</p>
+            </div>
+            <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+              <div class="w-12 h-12 rounded-full bg-blue-sefaz-3 flex items-center justify-center mb-4 text-blue-sefaz text-xl"><i class="fa-solid fa-location-dot"></i></div>
+              <h3 class="text-base font-bold text-blue-sefaz-2 mb-2">Tributação no Destino</h3>
+              <p class="text-gray-600 text-sm leading-relaxed">O imposto pertence ao município onde o bem ou serviço é consumido, e não mais onde a empresa está instalada.</p>
+            </div>
+            <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+              <div class="w-12 h-12 rounded-full bg-blue-sefaz-3 flex items-center justify-center mb-4 text-blue-sefaz text-xl"><i class="fa-solid fa-link-slash"></i></div>
+              <h3 class="text-base font-bold text-blue-sefaz-2 mb-2">Não-cumulatividade Plena</h3>
+              <p class="text-gray-600 text-sm leading-relaxed">Imposto pago na compra de insumos gera crédito integral para abater na venda. Acaba o efeito cascata.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar (direita): Últimas Publicações + Links Úteis -->
+        <aside class="lg:col-span-4 flex flex-col gap-6">
+
+          <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+            <div class="bg-blue-sefaz text-white px-5 py-4 flex items-center gap-3">
+              <i class="fa-regular fa-newspaper text-yellow-smed"></i>
+              <h3 class="font-bold text-base uppercase tracking-wider">Últimas publicações</h3>
+            </div>
+            <ul class="divide-y divide-gray-100">
+              <li>
+                <a href="pages/noticia/portal-equipe-tecnica.html" class="flex gap-3 p-4 hover:bg-blue-sefaz-3 transition group">
+                  <div class="w-16 h-16 rounded-lg bg-cover bg-center shrink-0" style="background-image: url('https://images.unsplash.com/photo-1541872575897-5610f920f66e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80');"></div>
+                  <div class="flex-1 min-w-0">
+                    <div class="text-2xs text-blue-sefaz font-bold uppercase tracking-wider mb-1">Institucional &middot; 06/05</div>
+                    <h4 class="text-sm font-semibold text-blue-sefaz-2 leading-snug group-hover:text-blue-sefaz line-clamp-3">Sefaz Salvador apresenta proposta de portal da reforma tributária à equipe técnica</h4>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a href="pages/noticia/regulamento-ibs-617-artigos.html" class="flex gap-3 p-4 hover:bg-blue-sefaz-3 transition group">
+                  <div class="w-16 h-16 rounded-lg bg-cover bg-center shrink-0" style="background-image: url('https://images.unsplash.com/photo-1551836022-d5d88e9218df?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80');"></div>
+                  <div class="flex-1 min-w-0">
+                    <div class="text-2xs text-blue-sefaz font-bold uppercase tracking-wider mb-1">CGIBS &middot; 30/04</div>
+                    <h4 class="text-sm font-semibold text-blue-sefaz-2 leading-snug group-hover:text-blue-sefaz line-clamp-3">Regulamento do IBS é publicado pelo CGIBS com 617 artigos</h4>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a href="pages/noticia/webinar-regimes-especificos.html" class="flex gap-3 p-4 hover:bg-blue-sefaz-3 transition group">
+                  <div class="w-16 h-16 rounded-lg bg-cover bg-center shrink-0" style="background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80');"></div>
+                  <div class="flex-1 min-w-0">
+                    <div class="text-2xs text-blue-sefaz font-bold uppercase tracking-wider mb-1">Capacitação &middot; 22/04</div>
+                    <h4 class="text-sm font-semibold text-blue-sefaz-2 leading-snug group-hover:text-blue-sefaz line-clamp-3">Webinar sobre regimes específicos do IBS reúne 380 contadores</h4>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a href="pages/publicacao/cartilha-cidada.html" class="flex gap-3 p-4 hover:bg-blue-sefaz-3 transition group">
+                  <div class="w-16 h-16 rounded-lg bg-cover bg-center shrink-0 bg-gradient-to-br from-blue-sefaz to-blue-sefaz-4 flex items-center justify-center text-yellow-smed text-2xl">
+                    <i class="fa-solid fa-file-pdf"></i>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="text-2xs text-blue-sefaz font-bold uppercase tracking-wider mb-1">Cartilha &middot; PDF</div>
+                    <h4 class="text-sm font-semibold text-blue-sefaz-2 leading-snug group-hover:text-blue-sefaz line-clamp-3">Cartilha Cidadã: Entendendo o IBS em Salvador</h4>
+                  </div>
+                </a>
+              </li>
+            </ul>
+            <div class="px-5 py-3 border-t border-gray-100 bg-gray-50">
+              <a href="#aba-publicacoes" class="tab-link text-sm font-bold text-blue-sefaz hover:text-blue-sefaz-2 inline-flex items-center gap-1" data-target="#aba-publicacoes">
+                Ver todas as publicações <i class="fa-solid fa-arrow-right text-xs"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+            <div class="bg-blue-sefaz-2 text-white px-5 py-4 flex items-center gap-3">
+              <i class="fa-solid fa-link text-yellow-smed"></i>
+              <h3 class="font-bold text-base uppercase tracking-wider">Links úteis</h3>
+            </div>
+            <ul class="divide-y divide-gray-100">
+              <li>
+                <a href="https://www.gov.br/fazenda/pt-br/cgibs" target="_blank" rel="noopener" class="flex items-center gap-3 px-5 py-3 hover:bg-blue-sefaz-3 transition group">
+                  <i class="fa-solid fa-up-right-from-square text-blue-sefaz text-xs w-4"></i>
+                  <span class="text-sm font-semibold text-blue-sefaz-2 group-hover:text-blue-sefaz flex-1">Comitê Gestor do IBS (CGIBS)</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.gov.br/fazenda" target="_blank" rel="noopener" class="flex items-center gap-3 px-5 py-3 hover:bg-blue-sefaz-3 transition group">
+                  <i class="fa-solid fa-up-right-from-square text-blue-sefaz text-xs w-4"></i>
+                  <span class="text-sm font-semibold text-blue-sefaz-2 group-hover:text-blue-sefaz flex-1">Ministério da Fazenda</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.gov.br/receitafederal" target="_blank" rel="noopener" class="flex items-center gap-3 px-5 py-3 hover:bg-blue-sefaz-3 transition group">
+                  <i class="fa-solid fa-up-right-from-square text-blue-sefaz text-xs w-4"></i>
+                  <span class="text-sm font-semibold text-blue-sefaz-2 group-hover:text-blue-sefaz flex-1">Receita Federal</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.sefaz.ba.gov.br" target="_blank" rel="noopener" class="flex items-center gap-3 px-5 py-3 hover:bg-blue-sefaz-3 transition group">
+                  <i class="fa-solid fa-up-right-from-square text-blue-sefaz text-xs w-4"></i>
+                  <span class="text-sm font-semibold text-blue-sefaz-2 group-hover:text-blue-sefaz flex-1">Sefaz Bahia</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.comsefaz.org.br" target="_blank" rel="noopener" class="flex items-center gap-3 px-5 py-3 hover:bg-blue-sefaz-3 transition group">
+                  <i class="fa-solid fa-up-right-from-square text-blue-sefaz text-xs w-4"></i>
+                  <span class="text-sm font-semibold text-blue-sefaz-2 group-hover:text-blue-sefaz flex-1">Comsefaz</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.nfse.gov.br" target="_blank" rel="noopener" class="flex items-center gap-3 px-5 py-3 hover:bg-blue-sefaz-3 transition group">
+                  <i class="fa-solid fa-up-right-from-square text-blue-sefaz text-xs w-4"></i>
+                  <span class="text-sm font-semibold text-blue-sefaz-2 group-hover:text-blue-sefaz flex-1">Portal Nacional NFS-e</span>
+                </a>
+              </li>
+              <li>
+                <a href="http://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener" class="flex items-center gap-3 px-5 py-3 hover:bg-blue-sefaz-3 transition group">
+                  <i class="fa-solid fa-gavel text-blue-sefaz text-xs w-4"></i>
+                  <span class="text-sm font-semibold text-blue-sefaz-2 group-hover:text-blue-sefaz flex-1">Lei Complementar 214/2025</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-gradient-to-br from-blue-sefaz to-blue-sefaz-4 rounded-xl p-6 text-white shadow-sm">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 bg-yellow-smed text-blue-sefaz-2 rounded-lg flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-headset"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg mb-2 leading-snug">Precisa de ajuda?</h4>
+                <p class="text-blue-50 text-sm leading-relaxed mb-4">Fale com a equipe técnica da Sefaz Salvador e tire dúvidas sobre a transição.</p>
+                <a href="#" class="inline-flex items-center gap-2 text-yellow-smed font-bold text-sm hover:gap-3 transition-all">
+                  Abrir atendimento <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </aside>
+      </div>
+    </div>
+
+    <!-- ABA 2: PARA O CONTRIBUINTE -->
+    <div id="aba-contribuinte" class="tab-pane">
+      <div class="mb-10">
+        <div class="section-eyebrow">Orientações por perfil</div>
+        <h2 class="text-3xl lg:text-4xl font-extrabold text-blue-sefaz-2 mb-3 tracking-tight">Dúvidas comuns, <span class="text-yellow-smed">respostas claras</span></h2>
+        <p class="text-gray-600 text-base lg:text-lg max-w-3xl leading-relaxed">Selecione o perfil que melhor descreve sua situação para visualizar as perguntas mais relevantes ao seu caso.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-10">
+        <a href="pages/perfil/cidadao.html" class="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md hover:border-blue-sefaz transition flex flex-col items-center text-center group">
+          <div class="w-14 h-14 bg-blue-sefaz-3 rounded-full flex items-center justify-center mb-4 text-blue-sefaz text-2xl group-hover:bg-yellow-smed group-hover:text-blue-sefaz-2 transition"><i class="fa-solid fa-user"></i></div>
+          <h4 class="font-bold text-blue-sefaz-2 mb-2">Cidadão</h4>
+          <p class="text-gray-500 text-sm flex-1 mb-4">Cashback, mudanças na nota fiscal e o que muda no consumo.</p>
+          <span class="text-blue-sefaz font-bold text-sm">Acessar página <i class="fa-solid fa-arrow-right text-xs ml-1"></i></span>
+        </a>
+        <a href="pages/perfil/mei.html" class="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md hover:border-blue-sefaz transition flex flex-col items-center text-center group">
+          <div class="w-14 h-14 bg-blue-sefaz-3 rounded-full flex items-center justify-center mb-4 text-blue-sefaz text-2xl group-hover:bg-yellow-smed group-hover:text-blue-sefaz-2 transition"><i class="fa-solid fa-store"></i></div>
+          <h4 class="font-bold text-blue-sefaz-2 mb-2">MEI / Simples</h4>
+          <p class="text-gray-500 text-sm flex-1 mb-4">Regras específicas para optantes e como repassar créditos a clientes PJ.</p>
+          <span class="text-blue-sefaz font-bold text-sm">Acessar página <i class="fa-solid fa-arrow-right text-xs ml-1"></i></span>
+        </a>
+        <a href="pages/perfil/empresa.html" class="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md hover:border-blue-sefaz transition flex flex-col items-center text-center group">
+          <div class="w-14 h-14 bg-blue-sefaz-3 rounded-full flex items-center justify-center mb-4 text-blue-sefaz text-2xl group-hover:bg-yellow-smed group-hover:text-blue-sefaz-2 transition"><i class="fa-solid fa-building"></i></div>
+          <h4 class="font-bold text-blue-sefaz-2 mb-2">Empresa</h4>
+          <p class="text-gray-500 text-sm flex-1 mb-4">Lucro Real e Presumido: adaptação de ERPs e creditamento.</p>
+          <span class="text-blue-sefaz font-bold text-sm">Acessar página <i class="fa-solid fa-arrow-right text-xs ml-1"></i></span>
+        </a>
+        <a href="pages/perfil/contador.html" class="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md hover:border-blue-sefaz transition flex flex-col items-center text-center group">
+          <div class="w-14 h-14 bg-blue-sefaz-3 rounded-full flex items-center justify-center mb-4 text-blue-sefaz text-2xl group-hover:bg-yellow-smed group-hover:text-blue-sefaz-2 transition"><i class="fa-solid fa-calculator"></i></div>
+          <h4 class="font-bold text-blue-sefaz-2 mb-2">Contador</h4>
+          <p class="text-gray-500 text-sm flex-1 mb-4">Alíquotas, calendário de obrigações e orientações do CGIBS.</p>
+          <span class="text-blue-sefaz font-bold text-sm">Acessar página <i class="fa-solid fa-arrow-right text-xs ml-1"></i></span>
+        </a>
+        <a href="pages/perfil/gestor.html" class="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md hover:border-blue-sefaz transition flex flex-col items-center text-center group">
+          <div class="w-14 h-14 bg-blue-sefaz-3 rounded-full flex items-center justify-center mb-4 text-blue-sefaz text-2xl group-hover:bg-yellow-smed group-hover:text-blue-sefaz-2 transition"><i class="fa-solid fa-landmark"></i></div>
+          <h4 class="font-bold text-blue-sefaz-2 mb-2">Gestor Público</h4>
+          <p class="text-gray-500 text-sm flex-1 mb-4">Análises de impacto e indicadores institucionais municipais.</p>
+          <span class="text-blue-sefaz font-bold text-sm">Acessar página <i class="fa-solid fa-arrow-right text-xs ml-1"></i></span>
+        </a>
+      </div>
+
+      <div class="bg-white rounded-xl border border-gray-200 p-6 lg:p-8 mb-10">
+        <h3 class="font-bold text-2xl text-blue-sefaz-2 mb-1">Perguntas frequentes</h3>
+        <p class="text-gray-500 text-sm mb-5">Filtre por perfil para ver as dúvidas mais comuns:</p>
+
+        <div class="faq-tabs-perfil">
+          <button class="faq-perfil-btn active" data-perfil="cidadão">Cidadão</button>
+          <button class="faq-perfil-btn" data-perfil="mei">MEI / Simples</button>
+          <button class="faq-perfil-btn" data-perfil="empresa">Empresa em geral</button>
+          <button class="faq-perfil-btn" data-perfil="contador">Contador</button>
+          <button class="faq-perfil-btn" data-perfil="gestor">Gestor Público</button>
+        </div>
+
+        <div class="faq-group" data-perfil="cidadão">
+          <details class="faq-item" open>
+            <summary>Os preços vão subir com a reforma?</summary>
+            <div class="faq-answer">A premissa da reforma e a manutenção da carga tributária total sobre o consumo. Mudanças setoriais são esperadas, mas o impacto agregado deve ser neutro, com revisão anual das alíquotas pelo Senado para garantir essa neutralidade.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Como funciona o cashback de tributos para famílias de baixa renda?</summary>
+            <div class="faq-answer">A devolução do imposto (cashback) sera garantida para famílias cadastradas no CadÚnico. Na compra de itens essenciais como gás de cozinha, energia elétrica e alimentos, parte do IBS pago sera devolvida diretamente ao cidadão via conta bancária ou Pix.</div>
+          </details>
+          <details class="faq-item">
+            <summary>O que muda na nota fiscal a partir de 2026?</summary>
+            <div class="faq-answer">Em 2026 o sistema da NFS-e Salvador passa a exigir o preenchimento de campos informativos do IBS e CBS para fins de teste. Não haverá cobrança financeira efetiva neste ano, apenas registro para conferência técnica e adaptação dos sistemas.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Quando o ISS deixa de existir em Salvador?</summary>
+            <div class="faq-answer">O ISS sera totalmente extinto em 1&ordm; de janeiro de 2033. Entre 2029 e 2032 haverá redução gradual da alíquota, com aumento proporcional do IBS no mesmo período, garantindo transição financeira segura para o município.</div>
+          </details>
+          <details class="faq-item">
+            <summary>O que e o Imposto Seletivo e o que ele tributa?</summary>
+            <div class="faq-answer">O Imposto Seletivo (IS) incide sobre bens e serviços prejudiciais a saúde ou ao meio ambiente, como cigarros, bebidas alcoólicas, veículos poluentes e bebidas açucaradas. E de competência federal.</div>
+          </details>
+        </div>
+
+        <div class="faq-group" data-perfil="mei" style="display:none;">
+          <details class="faq-item" open>
+            <summary>Quem e MEI ou optante do Simples precisa mudar alguma coisa?</summary>
+            <div class="faq-answer">O regime do Simples Nacional permanece como opção, mas o optante poderá escolher entre recolher CBS/IBS dentro do DAS unificado (sem repassar créditos) ou recolher por fora, gerando créditos integrais para clientes pessoa jurídica. A escolha sera anual.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Como funcionará o repasse de crédito para meus clientes PJ?</summary>
+            <div class="faq-answer">Caso opte por recolher CBS/IBS por fora do DAS, você destacará o imposto na nota e seu cliente PJ terá crédito integral. E uma vantagem competitiva para fornecedores B2B de empresas do Lucro Real.</div>
+          </details>
+          <details class="faq-item">
+            <summary>O DAS continuará existindo após a reforma?</summary>
+            <div class="faq-answer">Sim. O DAS-MEI e o DAS-Simples permanecem como guia unificada de recolhimento. As mudanças são apenas internas: novos campos para CBS/IBS e simulador para escolha do regime de crédito.</div>
+          </details>
+        </div>
+
+        <div class="faq-group" data-perfil="empresa" style="display:none;">
+          <details class="faq-item" open>
+            <summary>Quais empresas são mais impactadas pela reforma?</summary>
+            <div class="faq-answer">Empresas do Lucro Real e Lucro Presumido terão impacto direto na adaptação de ERPs, processos e fluxos contábeis. Setores com créditos hoje restritos (serviços, comércio) tendem a ganhar com a não-cumulatividade plena.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Preciso adaptar meu sistema de emissão de notas?</summary>
+            <div class="faq-answer">Sim. A partir de 2026 a NFS-e Salvador exigirá novos campos informativos. Em 2027 ha possibilidade de cobrança da CBS. Recomenda-se acionar o fornecedor do ERP ou seguir as Notas Técnicas na aba Área Técnica.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Existe ambiente de homologação para testes?</summary>
+            <div class="faq-answer">Sim. O sandbox da NFS-e Salvador com os campos IBS/CBS estará disponível a partir de 01/08/2026. As credenciais e endpoints estão documentados na aba Área Técnica.</div>
+          </details>
+        </div>
+
+        <div class="faq-group" data-perfil="contador" style="display:none;">
+          <details class="faq-item" open>
+            <summary>Quais Notas Técnicas estão em vigor?</summary>
+            <div class="faq-answer">Atualmente vigentes: NT CGNFS-e n&ordm; 003 (estrutura básica), n&ordm; 004 v2 (regras de validação) e n&ordm; 007 (atualização IBS/CBS, vigente a partir de 09/02/2026). Confira a aba Área Técnica para downloads.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Como simular a melhor opção tributária do meu cliente?</summary>
+            <div class="faq-answer">A Sefaz Salvador disponibilizará simulador online a partir do 2&ordm; semestre de 2026, com possibilidade de comparar regimes (Simples vs Lucro Presumido vs Lucro Real) considerando créditos do novo modelo.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Onde encontro o calendário de obrigações acessórias?</summary>
+            <div class="faq-answer">O calendário técnico 2026-2033 está na aba Área Técnica e e atualizado mensalmente conforme deliberações do CGIBS, CTRIBS e Comsefaz.</div>
+          </details>
+        </div>
+
+        <div class="faq-group" data-perfil="gestor" style="display:none;">
+          <details class="faq-item" open>
+            <summary>Qual o impacto da reforma na arrecadação de Salvador?</summary>
+            <div class="faq-answer">Estudos preliminares do Comsefaz indicam neutralidade arrecadatória global no agregado nacional, mas com efeitos heterogêneos entre municipios. Salvador, por seu perfil de serviços e consumo concentrado, tem projeções positivas no médio prazo.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Como o município participa do CGIBS?</summary>
+            <div class="faq-answer">Salvador participa pelo Comsefaz, com cadeira ativa no Conselho Superior, além de auditores em Câmaras Técnicas (CTRIBS) tratando de operações específicas, regimes diferenciados e tecnologia.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Quais relatórios institucionais já foram publicados?</summary>
+            <div class="faq-answer">Estão disponíveis na aba Publicações os relatórios de acompanhamento trimestral, o estudo de impacto preliminar do IBS sobre receitas municipais e os papers das três vertentes do projeto institucional.</div>
+          </details>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-2xl text-blue-sefaz-2 mb-1">Mitos e Verdades</h3>
+        <p class="text-gray-500 text-sm mb-6">As perguntas que mais circulam, com a resposta oficial da Sefaz Salvador.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="myth-card">
+            <div class="myth-header mito"><span class="myth-icon">!</span> Mito</div>
+            <div class="p-6">
+              <p class="font-bold text-blue-sefaz-2 mb-2 italic leading-snug text-lg">"A reforma vai aumentar o imposto sobre todos os produtos."</p>
+              <p class="text-gray-600 text-sm leading-relaxed">A premissa constitucional e a manutenção da carga tributária total. Haverá revisão anual de alíquotas pelo Senado, com mecanismo de neutralidade arrecadatória.</p>
+            </div>
+          </div>
+          <div class="myth-card">
+            <div class="myth-header verdade"><span class="myth-icon">&#10003;</span> Verdade</div>
+            <div class="p-6">
+              <p class="font-bold text-blue-sefaz-2 mb-2 italic leading-snug text-lg">"Famílias de baixa renda recebem cashback do imposto pago."</p>
+              <p class="text-gray-600 text-sm leading-relaxed">A devolução tributária automática e prevista na Lei Complementar 214/2025 para famílias inscritas no CadÚnico, em itens essenciais como gás de cozinha, energia e alimentos.</p>
+            </div>
+          </div>
+          <div class="myth-card">
+            <div class="myth-header mito"><span class="myth-icon">!</span> Mito</div>
+            <div class="p-6">
+              <p class="font-bold text-blue-sefaz-2 mb-2 italic leading-snug text-lg">"O ISS acaba já em 2026."</p>
+              <p class="text-gray-600 text-sm leading-relaxed">Falso. O ISS só sera extinto em 2033. De 2026 a 2032 ha período de transição, com redução gradual de alíquota.</p>
+            </div>
+          </div>
+          <div class="myth-card">
+            <div class="myth-header verdade"><span class="myth-icon">&#10003;</span> Verdade</div>
+            <div class="p-6">
+              <p class="font-bold text-blue-sefaz-2 mb-2 italic leading-snug text-lg">"Empresas do Simples podem optar por gerar crédito para clientes PJ."</p>
+              <p class="text-gray-600 text-sm leading-relaxed">MEI e Simples poderão escolher anualmente recolher CBS/IBS por fora do DAS, gerando créditos integrais aos clientes pessoa jurídica. Vantagem competitiva para B2B.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABA 3: AREA TECNICA -->
+    <div id="aba-tecnica" class="tab-pane">
+      <div class="mb-10">
+        <div class="section-eyebrow">Para integradores e ERPs</div>
+        <h2 class="text-3xl lg:text-4xl font-extrabold text-blue-sefaz-2 mb-3 tracking-tight">Notas Técnicas, layouts e <span class="text-yellow-smed">calendário técnico</span></h2>
+        <p class="text-gray-600 text-base lg:text-lg max-w-4xl leading-relaxed">Espaço dedicado a fornecedores de software fiscal (ERP) e desenvolvedores que precisam adaptar os sistemas de emissão de NFS-e Salvador ao novo layout nacional.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+        <div class="flex flex-col gap-6">
+          <div class="bg-blue-sefaz-3 border-l-4 border-blue-sefaz p-5 rounded-r-lg shadow-sm">
+            <div class="flex items-start gap-3">
+              <i class="fa-solid fa-circle-info text-blue-sefaz text-xl mt-1"></i>
+              <div>
+                <h4 class="font-bold text-blue-sefaz-2 mb-1 text-lg">Atenção desenvolvedores</h4>
+                <p class="text-gray-700 text-sm leading-relaxed">O ambiente de homologação (sandbox) com as tags informativas de IBS/CBS estará disponível a partir de <strong>01/08/2026</strong>. Solicite suas credenciais com antecedência.</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-blue-sefaz-2 mb-4 text-xl">Documentação técnica vigente</h4>
+            <div class="space-y-3">
+              <a href="#" class="flex items-center gap-4 p-5 bg-white border border-gray-200 rounded-lg shadow-sm hover:border-blue-sefaz transition group">
+                <div class="w-12 h-12 bg-red-50 text-red-600 rounded-lg flex items-center justify-center text-xl"><i class="fa-solid fa-file-pdf"></i></div>
+                <div class="flex-1">
+                  <div class="font-bold text-blue-sefaz-2">Nota Técnica CGNFS-e n&ordm; 007/2026</div>
+                  <div class="text-sm text-gray-500">Atualização IBS/CBS - regras e novos campos</div>
+                </div>
+                <i class="fa-solid fa-download text-blue-sefaz group-hover:translate-y-0.5 transition"></i>
+              </a>
+              <a href="#" class="flex items-center gap-4 p-5 bg-white border border-gray-200 rounded-lg shadow-sm hover:border-blue-sefaz transition group">
+                <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center text-xl"><i class="fa-solid fa-file-code"></i></div>
+                <div class="flex-1">
+                  <div class="font-bold text-blue-sefaz-2">Schemas XML (XSD) atualizados v2.0</div>
+                  <div class="text-sm text-gray-500">Estrutura de dados para integração</div>
+                </div>
+                <i class="fa-solid fa-download text-blue-sefaz group-hover:translate-y-0.5 transition"></i>
+              </a>
+              <a href="#" class="flex items-center gap-4 p-5 bg-white border border-gray-200 rounded-lg shadow-sm hover:border-blue-sefaz transition group">
+                <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-lg flex items-center justify-center text-xl"><i class="fa-solid fa-book"></i></div>
+                <div class="flex-1">
+                  <div class="font-bold text-blue-sefaz-2">Manual WebService Sefaz Salvador</div>
+                  <div class="text-sm text-gray-500">Endpoints, métodos e exemplos</div>
+                </div>
+                <i class="fa-solid fa-download text-blue-sefaz group-hover:translate-y-0.5 transition"></i>
+              </a>
+              <a href="#" class="flex items-center gap-4 p-5 bg-white border border-gray-200 rounded-lg shadow-sm hover:border-blue-sefaz transition group">
+                <div class="w-12 h-12 bg-yellow-50 text-yellow-600 rounded-lg flex items-center justify-center text-xl"><i class="fa-regular fa-calendar"></i></div>
+                <div class="flex-1">
+                  <div class="font-bold text-blue-sefaz-2">Calendário Técnico 2026-2033</div>
+                  <div class="text-sm text-gray-500">Marcos de implementação e prazos</div>
+                </div>
+                <i class="fa-solid fa-download text-blue-sefaz group-hover:translate-y-0.5 transition"></i>
+              </a>
+            </div>
+
+            <div class="mt-6">
+              <a href="#" class="btn-sefaz btn-sefaz-blue">Acessar area técnica completa <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="code-mock">
+          <div class="code-mock-header">
+            <div class="code-mock-dots">
+              <div class="code-mock-dot dot-r"></div>
+              <div class="code-mock-dot dot-y"></div>
+              <div class="code-mock-dot dot-g"></div>
+            </div>
+            <span class="text-gray-400 text-xs bg-gray-800 px-3 py-1 rounded">aviso_tecnico_07_2026.json</span>
+          </div>
+          <span class="label">Documento</span>
+          <div><span class="nt">NT CGNFS-e n&ordm; 007</span> &mdash; Atualização IBS/CBS <span class="new-badge">Novo</span></div>
+          <span class="label">Vigência</span>
+          <div>A partir de 09/02/2026</div>
+          <span class="label">Resumo</span>
+          <div>Inclusão de novos campos IBS e CBS, atualização do Anexo VII, ajustes em PIS/COFINS com regras de arredondamento e tolerância de valores.</div>
+          <span class="label">Aplicação em Salvador</span>
+          <div>Disponível em produção restrita a partir de 09/02/2026. Produção plena conforme cronograma do CGIBS.</div>
+          <span class="label">Endpoints sandbox</span>
+          <div style="font-size: 0.7rem; color: #93c5fd;">https://homol.nfse.sefaz.salvador.ba.gov.br/v2/</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABA 4: CAPACITACOES -->
+    <div id="aba-capacitacoes" class="tab-pane">
+      <div class="mb-10">
+        <div class="section-eyebrow">Escola Fazendária</div>
+        <h2 class="text-3xl lg:text-4xl font-extrabold text-blue-sefaz-2 mb-3 tracking-tight">Agenda de <span class="text-yellow-smed">capacitações</span></h2>
+        <p class="text-gray-600 text-base lg:text-lg max-w-3xl leading-relaxed">A Escola Fazendária de Salvador promove capacitações gratuitas para preparar contribuintes, contadores, desenvolvedores e gestores públicos para o novo regime tributário.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="event-card">
+          <div class="event-card-header live">
+            <span><i class="fa-solid fa-video mr-2"></i> Webinário online</span>
+            <span class="badge">Inscrições abertas</span>
+          </div>
+          <div class="p-6 lg:p-7 flex-1 flex flex-col">
+            <h3 class="text-xl font-bold text-blue-sefaz-2 mb-3 leading-snug">Impactos da Reforma para o Simples Nacional</h3>
+            <p class="text-gray-600 mb-5 flex-1 text-sm leading-relaxed">Evento em parceria com o CRC-BA voltado para profissionais da contabilidade. Entenda como simular a manutenção no regime simplificado.</p>
+            <div class="bg-gray-50 p-4 rounded-lg mb-5 border border-gray-100 space-y-2">
+              <div class="text-blue-sefaz-2 font-semibold flex items-center gap-3 text-sm"><i class="fa-regular fa-calendar text-blue-sefaz w-4"></i> 15 de julho de 2026</div>
+              <div class="text-blue-sefaz-2 font-semibold flex items-center gap-3 text-sm"><i class="fa-regular fa-clock text-blue-sefaz w-4"></i> 14:00 as 17:00</div>
+              <div class="text-blue-sefaz-2 font-semibold flex items-center gap-3 text-sm"><i class="fa-solid fa-users text-blue-sefaz w-4"></i> 380 inscritos</div>
+            </div>
+            <a href="#" class="btn-sefaz w-full justify-center">Garantir vaga <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-card-header live">
+            <span><i class="fa-solid fa-people-group mr-2"></i> Presencial</span>
+            <span class="badge">Vagas limitadas</span>
+          </div>
+          <div class="p-6 lg:p-7 flex-1 flex flex-col">
+            <h3 class="text-xl font-bold text-blue-sefaz-2 mb-3 leading-snug">Workshop NFS-e: novos campos IBS/CBS</h3>
+            <p class="text-gray-600 mb-5 flex-1 text-sm leading-relaxed">Treinamento prático para desenvolvedores e analistas fiscais sobre os novos campos da NFS-e Salvador.</p>
+            <div class="bg-gray-50 p-4 rounded-lg mb-5 border border-gray-100 space-y-2">
+              <div class="text-blue-sefaz-2 font-semibold flex items-center gap-3 text-sm"><i class="fa-regular fa-calendar text-blue-sefaz w-4"></i> 28 de agosto de 2026</div>
+              <div class="text-blue-sefaz-2 font-semibold flex items-center gap-3 text-sm"><i class="fa-solid fa-location-dot text-blue-sefaz w-4"></i> Auditório Sefaz Salvador</div>
+              <div class="text-blue-sefaz-2 font-semibold flex items-center gap-3 text-sm"><i class="fa-solid fa-users text-blue-sefaz w-4"></i> 80 vagas</div>
+            </div>
+            <a href="#" class="btn-sefaz w-full justify-center">Inscrever-se <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="event-card opacity-90">
+          <div class="event-card-header past">
+            <span><i class="fa-solid fa-people-group mr-2"></i> Presencial</span>
+            <span class="badge">Realizado</span>
+          </div>
+          <div class="p-6 lg:p-7 flex-1 flex flex-col">
+            <h3 class="text-xl font-bold text-gray-700 mb-3 leading-snug">A transição da NFS-e para desenvolvedores</h3>
+            <p class="text-gray-600 mb-5 flex-1 text-sm leading-relaxed">Seminário técnico que abordou as atualizações de schema XML e o calendário de integração sistêmica municipal.</p>
+            <div class="bg-gray-50 p-4 rounded-lg mb-5 border border-gray-100 space-y-2">
+              <div class="text-gray-500 font-semibold flex items-center gap-3 text-sm"><i class="fa-regular fa-calendar-check text-gray-400 w-4"></i> Realizado em maio/2026</div>
+              <div class="text-gray-500 font-semibold flex items-center gap-3 text-sm"><i class="fa-solid fa-location-dot text-gray-400 w-4"></i> Auditório Sefaz Salvador</div>
+              <div class="text-gray-500 font-semibold flex items-center gap-3 text-sm"><i class="fa-solid fa-users text-gray-400 w-4"></i> 142 participantes</div>
+            </div>
+            <a href="#" class="w-full justify-center inline-flex items-center gap-2 py-3 px-5 border-2 border-gray-300 text-gray-600 font-bold rounded-lg text-sm uppercase hover:border-blue-sefaz hover:text-blue-sefaz transition">
+              <i class="fa-solid fa-play"></i> Assistir gravação
+            </a>
+          </div>
+        </div>
+
+        <div class="event-card opacity-90">
+          <div class="event-card-header past">
+            <span><i class="fa-solid fa-video mr-2"></i> Webinário online</span>
+            <span class="badge">Realizado</span>
+          </div>
+          <div class="p-6 lg:p-7 flex-1 flex flex-col">
+            <h3 class="text-xl font-bold text-gray-700 mb-3 leading-snug">Regimes específicos do IBS para serviços</h3>
+            <p class="text-gray-600 mb-5 flex-1 text-sm leading-relaxed">Webinário que reuniu 380 contadores e auditores discutindo as principais novidades dos regimes específicos.</p>
+            <div class="bg-gray-50 p-4 rounded-lg mb-5 border border-gray-100 space-y-2">
+              <div class="text-gray-500 font-semibold flex items-center gap-3 text-sm"><i class="fa-regular fa-calendar-check text-gray-400 w-4"></i> 22 de abril de 2026</div>
+              <div class="text-gray-500 font-semibold flex items-center gap-3 text-sm"><i class="fa-solid fa-globe text-gray-400 w-4"></i> Online (parceria CRC-BA)</div>
+              <div class="text-gray-500 font-semibold flex items-center gap-3 text-sm"><i class="fa-solid fa-users text-gray-400 w-4"></i> 380 participantes</div>
+            </div>
+            <a href="#" class="w-full justify-center inline-flex items-center gap-2 py-3 px-5 border-2 border-gray-300 text-gray-600 font-bold rounded-lg text-sm uppercase hover:border-blue-sefaz hover:text-blue-sefaz transition">
+              <i class="fa-solid fa-play"></i> Assistir gravação
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABA 5: PUBLICACOES -->
+    <div id="aba-publicacoes" class="tab-pane">
+      <div class="mb-8">
+        <div class="section-eyebrow">Notícias, guias e materiais oficiais</div>
+        <h2 class="text-3xl lg:text-4xl font-extrabold text-blue-sefaz-2 mb-3 tracking-tight">Biblioteca da <span class="text-yellow-smed">Reforma Tributária</span></h2>
+        <p class="text-gray-600 text-base lg:text-lg max-w-3xl leading-relaxed">Notícias institucionais, cartilhas, ebooks, relatórios técnicos e gravações de eventos produzidos pela Secretaria Municipal da Fazenda.</p>
+      </div>
+
+      <!-- Filtros + busca -->
+      <div class="bg-white border border-gray-200 rounded-xl p-4 mb-6 flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between sticky top-[68px] z-30 shadow-sm">
+        <div class="flex flex-wrap gap-2" id="pub-filters">
+          <button class="pub-filter-btn active" data-cat="todos">Todos <span class="pub-count">12</span></button>
+          <button class="pub-filter-btn" data-cat="noticia">Notícias <span class="pub-count">5</span></button>
+          <button class="pub-filter-btn" data-cat="cartilha">Cartilhas <span class="pub-count">3</span></button>
+          <button class="pub-filter-btn" data-cat="relatorio">Relatórios <span class="pub-count">2</span></button>
+          <button class="pub-filter-btn" data-cat="video">Vídeos <span class="pub-count">2</span></button>
+        </div>
+        <div class="relative w-full lg:w-72">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+          <input id="pub-search" type="search" placeholder="Buscar publicação..." class="w-full h-10 pl-9 pr-3 bg-gray-50 border border-gray-200 rounded-lg text-sm placeholder:text-gray-400 focus:outline-none focus:border-blue-sefaz focus:bg-white transition">
+        </div>
+      </div>
+
+      <!-- Grid de publicações -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8" id="pub-grid">
+
+        <a href="pages/noticia/portal-equipe-tecnica.html" class="pub-card" data-cat="noticia" data-page="1">
+          <div class="pub-img"><img src="https://images.unsplash.com/photo-1541872575897-5610f920f66e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"></div>
+          <div class="pub-meta"><span class="pub-tag pub-tag-noticia">Notícia</span><span class="pub-date">06/05/2026</span></div>
+          <h4 class="pub-title">Sefaz Salvador apresenta portal da reforma à equipe técnica</h4>
+          <p class="pub-excerpt">Modelo de governança em três vertentes consolidado em reunião interna.</p>
+          <span class="pub-link">Ler matéria <i class="fa-solid fa-arrow-right text-xs"></i></span>
+        </a>
+
+        <a href="pages/noticia/regulamento-ibs-617-artigos.html" class="pub-card" data-cat="noticia" data-page="1">
+          <div class="pub-img"><img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"></div>
+          <div class="pub-meta"><span class="pub-tag pub-tag-noticia">Notícia</span><span class="pub-date">30/04/2026</span></div>
+          <h4 class="pub-title">Regulamento do IBS é publicado pelo CGIBS com 617 artigos</h4>
+          <p class="pub-excerpt">Servidores da Sefaz Salvador participaram da elaboração do texto.</p>
+          <span class="pub-link">Ler matéria <i class="fa-solid fa-arrow-right text-xs"></i></span>
+        </a>
+
+        <a href="pages/noticia/webinar-regimes-especificos.html" class="pub-card" data-cat="noticia" data-page="1">
+          <div class="pub-img"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"></div>
+          <div class="pub-meta"><span class="pub-tag pub-tag-noticia">Notícia</span><span class="pub-date">22/04/2026</span></div>
+          <h4 class="pub-title">Webinar sobre regimes específicos do IBS reúne 380 contadores</h4>
+          <p class="pub-excerpt">Evento em parceria com o CRC-BA discutiu as principais novidades.</p>
+          <span class="pub-link">Ler matéria <i class="fa-solid fa-arrow-right text-xs"></i></span>
+        </a>
+
+        <a href="pages/publicacao/cartilha-cidada.html" class="pub-card" data-cat="cartilha" data-page="1">
+          <div class="pub-img pub-img-doc pub-img-pdf">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span class="pub-doc-size">PDF · 4,2 MB</span>
+          </div>
+          <div class="pub-meta"><span class="pub-tag pub-tag-cartilha">Cartilha</span><span class="pub-date">15/04/2026</span></div>
+          <h4 class="pub-title">Cartilha Cidadã: Entendendo o IBS em Salvador</h4>
+          <p class="pub-excerpt">Guia ilustrado com linguagem simples sobre as mudanças e o cashback.</p>
+          <span class="pub-link"><i class="fa-solid fa-download text-xs"></i> Baixar PDF</span>
+        </a>
+
+        <a href="pages/publicacao/manual-contador.html" class="pub-card" data-cat="cartilha" data-page="2">
+          <div class="pub-img pub-img-doc pub-img-ebook">
+            <i class="fa-solid fa-book"></i>
+            <span class="pub-doc-size">eBook · 8,1 MB</span>
+          </div>
+          <div class="pub-meta"><span class="pub-tag pub-tag-cartilha">eBook</span><span class="pub-date">02/04/2026</span></div>
+          <h4 class="pub-title">Manual do Contador para a Reforma Tributária</h4>
+          <p class="pub-excerpt">Guia técnico com calendário, simuladores e procedimentos contábeis.</p>
+          <span class="pub-link"><i class="fa-solid fa-download text-xs"></i> Baixar eBook</span>
+        </a>
+
+        <a href="pages/publicacao/estudo-impacto.html" class="pub-card" data-cat="relatorio" data-page="2">
+          <div class="pub-img pub-img-doc pub-img-relat">
+            <i class="fa-solid fa-chart-line"></i>
+            <span class="pub-doc-size">Relatório · 2,8 MB</span>
+          </div>
+          <div class="pub-meta"><span class="pub-tag pub-tag-relat">Relatório</span><span class="pub-date">28/03/2026</span></div>
+          <h4 class="pub-title">Estudo de Impacto da Reforma em Salvador</h4>
+          <p class="pub-excerpt">Projeções da arrecadação municipal de 2026 a 2033.</p>
+          <span class="pub-link"><i class="fa-solid fa-download text-xs"></i> Baixar relatório</span>
+        </a>
+
+        <a href="#" class="pub-card" data-cat="video" data-page="2">
+          <div class="pub-img pub-img-doc pub-img-video">
+            <i class="fa-solid fa-circle-play"></i>
+            <span class="pub-doc-size">Vídeo · 42 min</span>
+          </div>
+          <div class="pub-meta"><span class="pub-tag pub-tag-video">Vídeo</span><span class="pub-date">22/03/2026</span></div>
+          <h4 class="pub-title">Aula 01: O que é a Reforma Tributária do Consumo?</h4>
+          <p class="pub-excerpt">Primeira aula da série didática produzida pela Escola Fazendária.</p>
+          <span class="pub-link"><i class="fa-solid fa-play text-xs"></i> Assistir</span>
+        </a>
+
+        <a href="#" class="pub-card" data-cat="noticia" data-page="2">
+          <div class="pub-img"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"></div>
+          <div class="pub-meta"><span class="pub-tag pub-tag-noticia">Notícia</span><span class="pub-date">12/03/2026</span></div>
+          <h4 class="pub-title">Sefaz integra grupo de trabalho do Comsefaz para o split payment</h4>
+          <p class="pub-excerpt">Operação financeira automatizada do IBS é tema de novo grupo.</p>
+          <span class="pub-link">Ler matéria <i class="fa-solid fa-arrow-right text-xs"></i></span>
+        </a>
+
+        <a href="#" class="pub-card" data-cat="cartilha" data-page="2">
+          <div class="pub-img pub-img-doc pub-img-pdf">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span class="pub-doc-size">PDF · 1,8 MB</span>
+          </div>
+          <div class="pub-meta"><span class="pub-tag pub-tag-cartilha">Cartilha</span><span class="pub-date">05/03/2026</span></div>
+          <h4 class="pub-title">Guia Rápido: Cashback do IBS para o CadÚnico</h4>
+          <p class="pub-excerpt">Como solicitar e receber a devolução do imposto pago.</p>
+          <span class="pub-link"><i class="fa-solid fa-download text-xs"></i> Baixar PDF</span>
+        </a>
+
+        <a href="#" class="pub-card" data-cat="noticia" data-page="3">
+          <div class="pub-img"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80&sat=-100" alt="" loading="lazy"></div>
+          <div class="pub-meta"><span class="pub-tag pub-tag-noticia">Notícia</span><span class="pub-date">28/02/2026</span></div>
+          <h4 class="pub-title">Salvador inicia testes da NFS-e com novos campos IBS/CBS</h4>
+          <p class="pub-excerpt">Sandbox da Sefaz Salvador agora aceita as tags experimentais.</p>
+          <span class="pub-link">Ler matéria <i class="fa-solid fa-arrow-right text-xs"></i></span>
+        </a>
+
+        <a href="#" class="pub-card" data-cat="relatorio" data-page="3">
+          <div class="pub-img pub-img-doc pub-img-relat">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span class="pub-doc-size">Relatório · 5,4 MB</span>
+          </div>
+          <div class="pub-meta"><span class="pub-tag pub-tag-relat">Relatório</span><span class="pub-date">15/02/2026</span></div>
+          <h4 class="pub-title">Boletim Trimestral do Projeto Reforma Tributária — 1º Tri/2026</h4>
+          <p class="pub-excerpt">Indicadores das três vertentes do projeto institucional.</p>
+          <span class="pub-link"><i class="fa-solid fa-download text-xs"></i> Baixar relatório</span>
+        </a>
+
+        <a href="#" class="pub-card" data-cat="video" data-page="3">
+          <div class="pub-img pub-img-doc pub-img-video">
+            <i class="fa-solid fa-circle-play"></i>
+            <span class="pub-doc-size">Vídeo · 1h 12min</span>
+          </div>
+          <div class="pub-meta"><span class="pub-tag pub-tag-video">Vídeo</span><span class="pub-date">02/02/2026</span></div>
+          <h4 class="pub-title">Mesa-redonda: Impactos do IBS no comércio soteropolitano</h4>
+          <p class="pub-excerpt">Debate gravado entre Sefaz, Fecomércio-BA e CDL Salvador.</p>
+          <span class="pub-link"><i class="fa-solid fa-play text-xs"></i> Assistir</span>
+        </a>
+
+      </div>
+
+      <!-- Paginação -->
+      <nav class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white border border-gray-200 rounded-xl p-4" aria-label="Paginação de publicações">
+        <span class="text-sm text-gray-500" id="pub-info">Mostrando <strong class="text-blue-sefaz-2">1-4</strong> de <strong class="text-blue-sefaz-2">12</strong> publicações</span>
+        <div class="flex items-center gap-1" id="pub-pagination">
+          <button class="pub-page-btn" data-page="prev" aria-label="Página anterior" disabled><i class="fa-solid fa-chevron-left text-xs"></i></button>
+          <button class="pub-page-btn active" data-page="1">1</button>
+          <button class="pub-page-btn" data-page="2">2</button>
+          <button class="pub-page-btn" data-page="3">3</button>
+          <button class="pub-page-btn" data-page="next" aria-label="Próxima página"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- ABA 6: PROJETO INSTITUCIONAL -->
+    <div id="aba-projeto" class="tab-pane">
+      <div class="mb-10">
+        <div class="section-eyebrow">Governança do projeto</div>
+        <h2 class="text-3xl lg:text-4xl font-extrabold text-blue-sefaz-2 mb-3 tracking-tight">Um projeto estruturado em <span class="text-yellow-smed">três vertentes</span></h2>
+        <p class="text-gray-600 text-base lg:text-lg max-w-4xl leading-relaxed">A Sefaz Salvador conduz a adaptação a reforma tributária por meio de três frentes complementares de trabalho, cada qual com objetivos próprios e indicadores específicos.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <div class="vertente-card">
+          <div class="vertente-num">I</div>
+          <div class="vertente-icon"><i class="fa-solid fa-chess-knight"></i></div>
+          <h3 class="text-xl font-extrabold text-blue-sefaz-2 mb-3">Vertente Estratégica</h3>
+          <p class="text-gray-600 text-sm leading-relaxed mb-5">Coordenação da participação dos representantes da Sefaz nos grupos de trabalho do CGIBS, no Conselho Superior e nos espaços técnicos nacionais. Defesa dos interesses do município.</p>
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-gray-100">
+            <span class="tag">CGIBS</span>
+            <span class="tag">Comsefaz</span>
+            <span class="tag">CTRIBS</span>
+            <span class="tag">Conselho Superior</span>
+          </div>
+        </div>
+        <div class="vertente-card">
+          <div class="vertente-num">II</div>
+          <div class="vertente-icon"><i class="fa-solid fa-gears"></i></div>
+          <h3 class="text-xl font-extrabold text-blue-sefaz-2 mb-3">Vertente Orgânica</h3>
+          <p class="text-gray-600 text-sm leading-relaxed mb-5">Adaptação interna da Sefaz Salvador: planejamento estratégico, estrutura organizacional, processos, sistemas e capacitação da equipe para o novo regime.</p>
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-gray-100">
+            <span class="tag">NFS-e</span>
+            <span class="tag">Notas Técnicas</span>
+            <span class="tag">Sistemas</span>
+            <span class="tag">Capacitação</span>
+          </div>
+        </div>
+        <div class="vertente-card">
+          <div class="vertente-num">III</div>
+          <div class="vertente-icon"><i class="fa-solid fa-bullhorn"></i></div>
+          <h3 class="text-xl font-extrabold text-blue-sefaz-2 mb-3">Vertente Social</h3>
+          <p class="text-gray-600 text-sm leading-relaxed mb-5">Comunicação com contribuintes, contadores, empresas, vereadores e a sociedade civil. Educação fiscal e relacionamento operacional permanente.</p>
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-gray-100">
+            <span class="tag">FAQ</span>
+            <span class="tag">Capacitações</span>
+            <span class="tag">Eventos</span>
+            <span class="tag">Cartilhas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-gray-200 p-6 lg:p-10 shadow-sm">
+        <h3 class="font-bold text-2xl text-blue-sefaz-2 mb-2">Números do projeto</h3>
+        <p class="text-gray-500 text-sm mb-8">Indicadores acumulados desde o início dos trabalhos em 2024.</p>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="text-center p-4 bg-blue-sefaz-3 rounded-lg">
+            <div class="text-3xl lg:text-4xl font-extrabold text-blue-sefaz-2">42</div>
+            <div class="text-sm text-blue-sefaz font-semibold mt-1">Auditores em Câmaras Técnicas</div>
+          </div>
+          <div class="text-center p-4 bg-blue-sefaz-3 rounded-lg">
+            <div class="text-3xl lg:text-4xl font-extrabold text-blue-sefaz-2">617</div>
+            <div class="text-sm text-blue-sefaz font-semibold mt-1">Artigos do Regulamento IBS</div>
+          </div>
+          <div class="text-center p-4 bg-blue-sefaz-3 rounded-lg">
+            <div class="text-3xl lg:text-4xl font-extrabold text-blue-sefaz-2">12</div>
+            <div class="text-sm text-blue-sefaz font-semibold mt-1">Capacitações realizadas</div>
+          </div>
+          <div class="text-center p-4 bg-blue-sefaz-3 rounded-lg">
+            <div class="text-3xl lg:text-4xl font-extrabold text-blue-sefaz-2">+1.2k</div>
+            <div class="text-sm text-blue-sefaz font-semibold mt-1">Profissionais capacitados</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</main>
+
+<footer class="bg-gray-100 pt-12 pb-8 border-t border-gray-200">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-8">
+      <div class="md:col-span-6 flex flex-col gap-4 items-center md:items-start">
+        <a href="#" class="block max-w-[260px]">
+          <img class="w-full" src="https://www2.sefaz.salvador.ba.gov.br/img/logo-prefeitura.svg" alt="Logo Prefeitura Salvador">
+        </a>
+        <div class="text-blue-sefaz-2 font-medium text-sm text-center md:text-left">
+          Posto Central &mdash; Rua das Vassouras, n&ordm; 01 &mdash; Centro Histórico<br>
+          CEP 40020-010 &mdash; Salvador, Bahia
+        </div>
+        <div class="flex flex-col sm:flex-row gap-4 mt-2">
+          <div class="flex items-center gap-3">
+            <div class="w-[40px] h-[40px] bg-white shadow-sm rounded-lg flex items-center justify-center text-blue-sefaz">
+              <i class="fa-solid fa-phone"></i>
+            </div>
+            <div>
+              <div class="text-blue-sefaz-2 text-2xs uppercase tracking-wider font-semibold">Central de atendimento</div>
+              <div class="text-blue-sefaz font-bold">(71) 3202-8200</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-[40px] h-[40px] bg-white shadow-sm rounded-lg flex items-center justify-center text-blue-sefaz">
+              <i class="fa-regular fa-clock"></i>
+            </div>
+            <div>
+              <div class="text-blue-sefaz-2 text-2xs uppercase tracking-wider font-semibold">Horário</div>
+              <div class="text-blue-sefaz font-bold text-sm">Seg. a sex., 09h as 16h</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-6 flex flex-col gap-3 items-center md:items-end">
+        <div class="flex flex-row gap-2">
+          <a href="#" target="_blank" class="w-10 h-10 bg-blue-sefaz text-white flex items-center justify-center rounded shadow-sm hover:bg-blue-sefaz-2 transition" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+          <a href="#" target="_blank" class="w-10 h-10 bg-blue-sefaz text-white flex items-center justify-center rounded shadow-sm hover:bg-blue-sefaz-2 transition" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" target="_blank" class="w-10 h-10 bg-blue-sefaz text-white flex items-center justify-center rounded shadow-sm hover:bg-blue-sefaz-2 transition" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" target="_blank" class="w-10 h-10 bg-blue-sefaz text-white flex items-center justify-center rounded shadow-sm hover:bg-blue-sefaz-2 transition" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" target="_blank" class="w-10 h-10 bg-blue-sefaz text-white flex items-center justify-center rounded shadow-sm hover:bg-blue-sefaz-2 transition" aria-label="Twitter X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" target="_blank" class="w-10 h-10 bg-blue-sefaz text-white flex items-center justify-center rounded shadow-sm hover:bg-blue-sefaz-2 transition" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+        <div class="text-blue-sefaz text-lg font-bold mt-2">A SEFAZ quer ouvir você</div>
+        <a href="#" class="bg-yellow-smed hover:bg-amber-500 transition text-blue-sefaz-2 font-bold rounded py-3 px-6 uppercase text-2xs tracking-widest shadow-sm">
+          Avalie a Sefaz
+        </a>
+      </div>
+    </div>
+
+    <div class="h-px bg-gray-300 w-full mb-6"></div>
+
+    <ul class="flex flex-wrap gap-4 md:gap-7 items-center justify-center text-sm font-bold mb-5">
+      <li><a class="text-blue-sefaz hover:text-yellow-smed transition" href="#">Ouvidoria</a></li>
+      <li><a class="text-blue-sefaz hover:text-yellow-smed transition" href="#">Links Gerais</a></li>
+      <li><a class="text-blue-sefaz hover:text-yellow-smed transition" href="#">Transparência</a></li>
+      <li><a class="text-blue-sefaz hover:text-yellow-smed transition" href="#">Diário Oficial</a></li>
+      <li><a class="text-blue-sefaz hover:text-yellow-smed transition" href="#">Nota Salvador</a></li>
+      <li><a class="text-blue-sefaz hover:text-yellow-smed transition" href="#">Carta de Serviços</a></li>
+      <li><a class="text-blue-sefaz hover:text-yellow-smed transition" href="#">Acessibilidade</a></li>
+      <li><a class="text-blue-sefaz hover:text-yellow-smed transition" href="#">LGPD</a></li>
+    </ul>
+
+    <div class="text-center text-xs text-gray-500 border-t border-gray-200 pt-5">
+      &copy; 2026 Prefeitura Municipal de Salvador &middot; Secretaria Municipal da Fazenda &middot; Todos os direitos reservados
+    </div>
+  </div>
+</footer>
+
+<a id="back-to-top" href="#top" class="fixed bottom-5 right-5 z-50 w-12 h-12 rounded-lg flex justify-center items-center text-white bg-blue-sefaz hover:bg-blue-sefaz-2 shadow-lg opacity-0 pointer-events-none transition-opacity duration-300" aria-label="Voltar ao topo">
+  <i class="fa-solid fa-arrow-up"></i>
+</a>
+
+<script src="assets/js/portal.js"></script>
+</body>
+</html>
