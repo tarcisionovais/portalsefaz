@@ -1003,18 +1003,11 @@ body {
 .page-band-inner {
   max-width: var(--sefaz-container);
   margin: 0 auto;
-  padding: 0 15px;
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  align-items: center;
-  min-height: 136px;
+  padding: 0;
+  display: block;
 }
 .page-band-side {
-  position: absolute;
-  left: 0;
-  top: 0;
-  height: 100%;
-  width: var(--sefaz-side-w);
+  width: 100%;
   background: var(--sefaz-side-head);
   display: flex;
   flex-direction: column;
@@ -1039,13 +1032,12 @@ body {
   font-size: 0.78rem;
 }
 .page-band-main {
-  grid-column: 2 / -1;
   min-width: 0;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding: 1.5rem 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 1.25rem 1rem;
 }
 .page-band-title {
   color: #fff;
@@ -1076,36 +1068,27 @@ body {
    (pintada no fundo do shell), enquanto o conteúdo fica no container centralizado. */
 .int-shell {
   position: relative;
-  min-height: 420px;
-  background: linear-gradient(
-    to right,
-    var(--sefaz-side-bg) 0,
-    var(--sefaz-side-bg) var(--sefaz-side-w),
-    #fff var(--sefaz-side-w),
-    #fff 100%
-  );
+  background: var(--sefaz-side-bg);
 }
 .int-shell-inner {
   max-width: var(--sefaz-container);
   margin: 0 auto;
-  padding: 0 15px;
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
+  padding: 0;
+  display: block;
 }
 .int-side {
-  position: absolute;
-  left: 0;
-  top: 0;
-  height: 100%;
-  width: var(--sefaz-side-w);
-  padding: 1.75rem 1rem 3rem;
-  overflow-y: auto;
+  width: 100%;
+  padding: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 .int-side > .int-side-link:first-child { margin-top: 0; }
 .int-side-link {
   display: block;
-  width: 100%;
-  margin-top: 0.75rem;
+  width: auto;
+  flex: 1 1 auto;
+  margin-top: 0;
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--sefaz-band);
   border-radius: 8px;
@@ -1127,8 +1110,9 @@ body {
 }
 /* Segundo grupo do menu lateral (navegação interna da seção) */
 .int-side-group {
-  margin-top: 1.5rem;
-  padding-top: 1rem;
+  flex: 1 1 100%;
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
   border-top: 1px solid #dfe3e8;
 }
 .int-side-group-title {
@@ -1163,7 +1147,8 @@ body {
 }
 .int-side-back {
   display: block;
-  margin-top: 1.5rem;
+  width: 100%;
+  margin-top: 0.5rem;
   padding-top: 1rem;
   border-top: 1px solid #dfe3e8;
   color: var(--blue-sefaz);
@@ -1173,9 +1158,9 @@ body {
 }
 .int-side-back:hover { color: var(--blue-sefaz-2); text-decoration: underline; }
 .int-main {
-  grid-column: 2 / -1;
   min-width: 0;
-  padding: 0 0 3rem;
+  background: #fff;
+  padding: 0 1rem 2rem;
 }
 /* último filho não acumula margem própria com o respiro final da coluna */
 .int-main > *:last-child { margin-bottom: 0; }
@@ -1190,20 +1175,53 @@ body .int-main .container {
   padding-right: 0;
 }
 
-@media (max-width: 900px) {
-  /* abaixo de 900px o menu volta ao fluxo: nada de bloco absoluto nem grid de 12 colunas */
-  .page-band-inner { display: block; min-height: 0; padding: 0; }
-  .page-band-side { position: static; width: 100%; height: auto; padding: 0.9rem 1rem; }
-  .page-band-main { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; padding: 1.25rem 1rem; }
-  .page-band-crumb { font-size: 0.75rem; white-space: normal; }
-  .int-shell { background: var(--sefaz-side-bg); min-height: 0; }
-  .int-shell-inner { display: block; padding: 0; }
-  .int-side { position: static; width: 100%; height: auto; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 1rem; }
-  .int-main { background: #fff; padding: 0 1rem 2rem; }
-  .int-side-link { width: auto; margin-top: 0; flex: 1 1 auto; }
-  .int-side-group { flex: 1 1 100%; margin-top: 0.5rem; padding-top: 0.75rem; }
-  .int-side-sublink { margin-top: 0.5rem; }
-  .int-side-back { width: 100%; margin-top: 0.5rem; }
+/* A partir de 768px o layout vira o do site institucional: menu absoluto
+   sangrando à esquerda e conteúdo dentro do container de 1200px. O recuo do
+   conteúdo acompanha os mesmos breakpoints do original
+   (md:col-start-5 · lg/xl:col-start-4 · 2xl:col-start-2). */
+@media (min-width: 768px) {
+  .page-band-inner,
+  .int-shell-inner { padding: 0 15px; display: grid; grid-template-columns: repeat(12, 1fr); }
+  .page-band-inner { align-items: center; min-height: 136px; }
+
+  .page-band-side,
+  .int-side { position: absolute; left: 0; top: 0; height: 100%; width: var(--sefaz-side-w); }
+  .page-band-side { padding: 0 1rem; }
+  .int-side { display: block; padding: 1.75rem 1rem 3rem; overflow-y: auto; }
+  .int-side-link { width: 100%; flex: none; margin-top: 0.75rem; }
+  .int-side > .int-side-link:first-child { margin-top: 0; }
+  .int-side-group { margin-top: 1.5rem; padding-top: 1rem; }
+  .int-side-back { margin-top: 1.5rem; }
+
+  .int-shell {
+    min-height: 420px;
+    background: linear-gradient(
+      to right,
+      var(--sefaz-side-bg) 0,
+      var(--sefaz-side-bg) var(--sefaz-side-w),
+      #fff var(--sefaz-side-w),
+      #fff 100%
+    );
+  }
+  .int-main { background: transparent; padding: 0 0 3rem; }
+
+  .page-band-main {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+  }
+  /* md: o conteúdo começa na 5ª coluna */
+  .page-band-main, .int-main { grid-column: 5 / -1; }
+}
+@media (min-width: 1024px) {
+  /* lg e xl: 4ª coluna */
+  .page-band-main, .int-main { grid-column: 4 / -1; }
+}
+@media (min-width: 1536px) {
+  /* 2xl: 2ª coluna */
+  .page-band-main, .int-main { grid-column: 2 / -1; }
 }
 
 /* --- Abertura do conteúdo (substitui o hero antigo) --- */
