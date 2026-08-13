@@ -4,37 +4,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Para o Contador · Reforma Tributária · Sefaz Salvador</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="https://www2.sefaz.salvador.ba.gov.br/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = { theme: { extend: { colors: { 'blue-sefaz':'#005aa9','blue-sefaz-2':'#004080','blue-sefaz-3':'#e6f0fa','blue-sefaz-4':'#003366','yellow-smed':'#fbbf24','yellow-smed-dark':'#f59e0b' }, fontFamily:{sans:['Inter','sans-serif']}, fontSize:{'2xs':'0.7rem'} } } };
+    tailwind.config = { theme: { extend: { colors: { 'blue-sefaz':'#005aa9','blue-sefaz-2':'#004080','blue-sefaz-3':'#e6f0fa','blue-sefaz-4':'#003366','yellow-smed':'#fbbf24','yellow-smed-dark':'#f59e0b' }, fontFamily:{sans:['Lato','sans-serif']}, fontSize:{'2xs':'0.65rem'} } } };
   </script>
   <link rel="stylesheet" href="../../assets/css/portal.css">
 </head>
-<body class="bg-gray-50" data-base="../../">
+<body class="bg-gray-50" data-base="../../" data-secao="contribuinte" data-titulo="Espaço técnico do contador">
 
 <div id="site-header"></div>
 
-<section class="page-hero">
-  <div class="container mx-auto px-4">
-    <nav class="breadcrumb text-white/80 mb-2" aria-label="breadcrumb">
-      <a href="../../index.html" class="text-yellow-smed">Início</a>
+<nav class="breadcrumb" aria-label="breadcrumb">
+      <a href="../../index.html">Início</a>
       <span class="breadcrumb-sep"><i class="fa-solid fa-chevron-right"></i></span>
-      <a href="../../index.html#aba-contribuinte" class="text-yellow-smed">Para o Contribuinte</a>
+      <a href="../../index.html#aba-contribuinte">Para o Contribuinte</a>
       <span class="breadcrumb-sep"><i class="fa-solid fa-chevron-right"></i></span>
-      <span class="breadcrumb-current text-white">Contador</span>
+      <span class="breadcrumb-current">Contador</span>
     </nav>
 
-    <span class="page-hero-eyebrow"><i class="fa-solid fa-calculator"></i> Perfil Contador</span>
-    <h1>Espaço técnico do contador</h1>
-    <p class="lead">Notas Técnicas atualizadas, calendário de obrigações, alíquotas de referência e canais oficiais para que você guie seus clientes com segurança durante toda a transição.</p>
-
-    <div class="flex flex-wrap gap-2 mt-6 text-xs">
-      <span class="px-3 py-1.5 bg-white/15 rounded-full backdrop-blur-sm border border-white/20"><i class="fa-solid fa-check text-yellow-smed mr-1"></i> NTs CGNFS-e</span>
-      <span class="px-3 py-1.5 bg-white/15 rounded-full backdrop-blur-sm border border-white/20"><i class="fa-solid fa-check text-yellow-smed mr-1"></i> Sandbox</span>
-      <span class="px-3 py-1.5 bg-white/15 rounded-full backdrop-blur-sm border border-white/20"><i class="fa-solid fa-check text-yellow-smed mr-1"></i> Capacitação CRC-BA</span>
-    </div>
+<section class="page-intro">
+  <div class="container mx-auto px-4">
+    <span class="page-intro-eyebrow"><i class="fa-solid fa-calculator"></i> Perfil Contador</span>
+    <p class="lead">Notas Técnicas atualizadas, calendário de obrigações e canais oficiais para que você guie seus clientes com segurança durante toda a transição.</p>
+      <div class="page-intro-chips">
+        <span><i class="fa-solid fa-check text-yellow-smed mr-1"></i> NTs CGNFS-e</span>
+        <span><i class="fa-solid fa-check text-yellow-smed mr-1"></i> Calendário de obrigações</span>
+      </div>
   </div>
 </section>
 
@@ -43,24 +43,13 @@
     <article class="article-body">
 
       <h2><i class="fa-solid fa-file-lines text-blue-sefaz mr-2"></i>Notas Técnicas vigentes</h2>
-      <p>Acompanhe as Notas Técnicas do <strong>Comitê Gestor da NFS-e (CGNFS-e)</strong> que tratam dos novos campos do IBS/CBS na nota fiscal de serviços eletrônica:</p>
+      <p>As Notas Técnicas do <strong>Comitê Gestor da NFS-e (CGNFS-e)</strong> que tratam dos novos campos do IBS/CBS na nota fiscal de serviços eletrônica são publicadas e mantidas no repositório oficial. Consulte sempre a fonte oficial para garantir que está trabalhando com a versão vigente:</p>
 
-      <table class="table-clean">
-        <thead>
-          <tr>
-            <th>NT</th>
-            <th>Tema</th>
-            <th>Vigência</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>003/2025</strong></td><td>Campos informativos do IBS</td><td>01/01/2026</td><td><span class="tag-status tag-status-ok">Ativa</span></td></tr>
-          <tr><td><strong>004/2026 v2</strong></td><td>Tratamento da CBS no leiaute</td><td>01/03/2026</td><td><span class="tag-status tag-status-ok">Ativa</span></td></tr>
-          <tr><td><strong>007/2026</strong></td><td>Regimes específicos e split payment</td><td>01/08/2026</td><td><span class="tag-status tag-status-pend">Em homologação</span></td></tr>
-          <tr><td><strong>011/2026</strong></td><td>Cashback CadÚnico — operação</td><td>Prevista 11/2026</td><td><span class="tag-status tag-status-info">Prevista</span></td></tr>
-        </tbody>
-      </table>
+      <p>
+        <a href="https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc" target="_blank" rel="noopener" class="btn-sefaz btn-sefaz-blue">
+          <i class="fa-solid fa-up-right-from-square"></i> Acessar Notas Técnicas do CGNFS-e
+        </a>
+      </p>
 
       <h2><i class="fa-solid fa-calendar-days text-blue-sefaz mr-2"></i>Calendário de obrigações 2026</h2>
 
@@ -73,103 +62,16 @@
           </tr>
         </thead>
         <tbody>
-          <tr><td>Mensal</td><td>NFS-e Salvador (com novos campos informativos)</td><td>Dia 10</td></tr>
-          <tr><td>Mensal</td><td>DAS-MEI / DAS Simples</td><td>Dia 20</td></tr>
-          <tr><td>Trimestral</td><td>Apuração ISS — convivência</td><td>Conforme calendário</td></tr>
-          <tr><td>Anual</td><td>DASN-Simples</td><td>31/03</td></tr>
-          <tr><td>Trimestral</td><td>Reunião setorial Sefaz × CRC-BA</td><td>Última sex do trimestre</td></tr>
+          <tr><td colspan="3" class="text-center text-gray-400 italic">Conteúdo em validação com a equipe da Nota Salvador. Será publicado após aprovação.</td></tr>
         </tbody>
       </table>
-
-      <h2><i class="fa-solid fa-percent text-blue-sefaz mr-2"></i>Alíquotas de referência (CGIBS)</h2>
-      <p>As alíquotas de referência fixadas pelo Comitê Gestor do IBS para 2026 e a curva de transição até 2033:</p>
-
-      <table class="table-clean">
-        <thead>
-          <tr>
-            <th>Ano</th>
-            <th>IBS</th>
-            <th>CBS</th>
-            <th>ICMS Bahia</th>
-            <th>ISS Salvador</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>2026</strong></td><td>0% (informativo)</td><td>0% (informativo)</td><td>20,5%</td><td>5%</td></tr>
-          <tr><td><strong>2027</strong></td><td>0,1%</td><td>9,3%</td><td>20,5%</td><td>5%</td></tr>
-          <tr><td><strong>2029</strong></td><td>~1,8%</td><td>~9,3%</td><td>~18,4%</td><td>~4,5%</td></tr>
-          <tr><td><strong>2032</strong></td><td>~7,2%</td><td>~9,3%</td><td>~12,3%</td><td>~3%</td></tr>
-          <tr><td><strong>2033</strong></td><td>~17,7%</td><td>~9,3%</td><td>0% (extinto)</td><td>0% (extinto)</td></tr>
-        </tbody>
-      </table>
-
-      <div class="article-callout">
-        <div class="article-callout-title"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Atenção</div>
-        Os percentuais de IBS para 2029-2033 são <strong>projeções</strong> baseadas no atual cenário e podem ser ajustados pelo CGIBS. Sempre consulte os valores atualizados em sua próxima apuração.
-      </div>
-
-      <h2><i class="fa-solid fa-flask text-blue-sefaz mr-2"></i>Sandbox da Sefaz Salvador</h2>
-      <p>O ambiente de homologação da Sefaz Salvador permite que você emita notas-teste com os novos campos sem efeitos fiscais. Recomenda-se:</p>
-      <ul>
-        <li>Solicitar credencial de acesso pelo DET (Domicílio Eletrônico Tributário).</li>
-        <li>Realizar pelo menos <strong>50 emissões-teste</strong> antes de operar em produção.</li>
-        <li>Validar cenários com clientes do Simples, Lucro Presumido e Lucro Real.</li>
-        <li>Reportar bugs encontrados no canal técnico (cgnfs-e@sefaz.salvador.ba.gov.br).</li>
-      </ul>
-
-      <h2><i class="fa-solid fa-graduation-cap text-blue-sefaz mr-2"></i>Capacitação continuada</h2>
-      <p>A Sefaz Salvador, em parceria com o <strong>CRC-BA</strong>, oferece trilha de capacitação gratuita para profissionais da contabilidade:</p>
-      <ul>
-        <li><strong>Trilha Básica</strong> (8h, EAD) — Conceitos da reforma e timeline</li>
-        <li><strong>Trilha Intermediária</strong> (16h, híbrido) — Apuração e creditamento</li>
-        <li><strong>Trilha Avançada</strong> (24h, presencial) — Regimes específicos e setores especiais</li>
-        <li><strong>Webinars mensais</strong> — Atualização das NTs em tempo real</li>
-      </ul>
     </article>
 
     <aside>
-      <div class="aside-card">
-        <div class="aside-card-head"><i class="fa-solid fa-bolt mr-1"></i> Recursos do contador</div>
-        <div class="aside-card-body">
-          <div class="aside-list">
-            <a href="../publicacao/manual-contador.html"><i class="fa-solid fa-book"></i> Manual do Contador</a>
-            <a href="../../index.html#aba-tecnica" class="tab-link" data-target="#aba-tecnica"><i class="fa-solid fa-flask"></i> Acessar sandbox</a>
-            <a href="../../index.html#aba-tecnica" class="tab-link" data-target="#aba-tecnica"><i class="fa-solid fa-file-pdf"></i> Baixar todas as NTs</a>
-            <a href="#"><i class="fa-solid fa-graduation-cap"></i> Trilhas CRC-BA</a>
-            <a href="#"><i class="fa-solid fa-bell"></i> Inscrever-se em alertas</a>
-          </div>
-        </div>
-      </div>
-
-      <a href="#" class="profile-cta">
-        <div class="profile-cta-icon"><i class="fa-solid fa-headset"></i></div>
-        <strong class="text-lg leading-tight">Canal exclusivo de auditoria</strong>
-        <p class="text-sm opacity-90 leading-relaxed mb-1">Linha direta com auditores especializados da Sefaz para profissionais habilitados.</p>
-        <span class="text-xs font-bold inline-flex items-center gap-1 mt-2">Solicitar habilitação <i class="fa-solid fa-arrow-right text-2xs"></i></span>
-      </a>
-
-      <div class="aside-card">
-        <div class="aside-card-head" style="background: var(--blue-sefaz-2);"><i class="fa-solid fa-bullhorn mr-1"></i> Avisos recentes</div>
-        <div class="aside-card-body text-sm space-y-3">
-          <div>
-            <div class="text-xs text-gray-400 font-semibold">06/05/2026</div>
-            <a href="../noticia/portal-equipe-tecnica.html" class="font-bold text-blue-sefaz-2 hover:text-blue-sefaz">Apresentação técnica do portal — confira slides</a>
-          </div>
-          <div>
-            <div class="text-xs text-gray-400 font-semibold">30/04/2026</div>
-            <a href="../noticia/regulamento-ibs-617-artigos.html" class="font-bold text-blue-sefaz-2 hover:text-blue-sefaz">Regulamento do IBS publicado pelo CGIBS</a>
-          </div>
-          <div>
-            <div class="text-xs text-gray-400 font-semibold">22/04/2026</div>
-            <a href="../noticia/webinar-regimes-especificos.html" class="font-bold text-blue-sefaz-2 hover:text-blue-sefaz">Gravação do webinar disponível</a>
-          </div>
-        </div>
-      </div>
     </aside>
   </div>
 
-  <section class="my-12 pt-10 border-t border-gray-200">
-    <h3 class="text-xl font-extrabold text-blue-sefaz-2 mb-1">Você está no perfil <span class="text-yellow-smed-dark">Contador</span></h3>
+  <section class="mt-12 pt-10 border-t border-gray-200">
     <p class="text-gray-500 text-sm mb-5">Veja conteúdo dedicado a outros perfis:</p>
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
       <a href="cidadao.html" class="bg-white border border-gray-200 rounded-lg p-4 hover:border-blue-sefaz transition flex items-center gap-3"><i class="fa-solid fa-user text-blue-sefaz"></i><span class="font-bold text-sm text-blue-sefaz-2">Cidadão</span></a>

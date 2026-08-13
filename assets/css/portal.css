@@ -19,10 +19,22 @@
   --red-attention: #dc2626;
 }
 
+/* Container único de 1200px, centralizado — a mesma medida do site institucional
+   (www2.sefaz.salvador.ba.gov.br usa .container{max-width:1200px;padding:0 15px}).
+   Sobrescreve o .container do Tailwind, que abre até 1536px no 2xl. */
+body .container {
+  width: 100%;
+  max-width: var(--sefaz-container);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
 /* Tipografia base */
 html { scroll-behavior: smooth; }
 body {
-  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-family: 'Lato', ui-sans-serif, system-ui, -apple-system, sans-serif;
   color: var(--gray-texto);
   -webkit-font-smoothing: antialiased;
 }
@@ -56,8 +68,13 @@ body {
 /* Tab links */
 .tab-link {
   position: relative;
-  white-space: nowrap;
   transition: all 0.2s ease;
+}
+/* Somente os itens da barra de abas não quebram linha —
+   cards de acesso rápido também usam .tab-link e precisam quebrar. */
+#rt-tabs-desktop .tab-link,
+#rt-tabs-mobile .tab-link {
+  white-space: nowrap;
 }
 .tab-link.active {
   color: var(--blue-sefaz) !important;
@@ -160,7 +177,8 @@ body {
 }
 .timeline-line {
   position: absolute;
-  top: 30px;
+  /* centro do marcador = padding-top (1.5rem) + metade dos 16px do marcador */
+  top: calc(1.5rem + 8px - 1.5px);
   left: 5%;
   right: 5%;
   height: 3px;
@@ -181,6 +199,13 @@ body {
   z-index: 2;
 }
 .timeline-point {
+  /* <button> centraliza o conteúdo verticalmente quando sobra altura na grade —
+     isso derrubava o marcador dos marcos com legenda de uma linha só.
+     O flex-column com flex-start ancora todos os marcadores no topo. */
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
   text-align: center;
   background: transparent;
   padding: 0;
@@ -191,12 +216,25 @@ body {
   outline: none;
   transition: transform 0.2s ease;
 }
+/* o marcador ativo cresce de 16 para 22px sem empurrar o que vem abaixo */
+.timeline-point .timeline-marker { flex: 0 0 auto; }
 .timeline-point:hover { transform: translateY(-3px); }
 .timeline-point:hover .timeline-marker {
   border-color: var(--yellow-smed-dark);
   box-shadow: 0 0 0 5px rgba(251, 191, 36, 0.2);
 }
-.timeline-point:focus-visible { outline: 2px solid var(--yellow-smed); outline-offset: 6px; border-radius: 4px; }
+.timeline-point:focus-visible,
+.tab-link:focus-visible,
+.quick-card:focus-visible,
+.int-side-link:focus-visible,
+.int-side-sublink:focus-visible,
+.int-side-back:focus-visible,
+.faq-item summary:focus-visible,
+.faq-perfil-btn:focus-visible,
+.pub-filter-btn:focus-visible,
+.pub-page-btn:focus-visible,
+.back-to-top:focus-visible { outline: 2px solid var(--yellow-smed); outline-offset: 3px; border-radius: 4px; }
+.timeline-point:focus-visible { outline-offset: 6px; }
 
 .timeline-vert-btn {
   width: 100%;
@@ -539,7 +577,7 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   margin-top: 0.85rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lato', sans-serif;
   font-weight: 600;
 }
 .code-mock .label:first-of-type { margin-top: 0; }
@@ -552,7 +590,7 @@ body {
   padding: 0.15rem 0.45rem;
   border-radius: 3px;
   margin-left: 0.4rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lato', sans-serif;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -889,6 +927,29 @@ body {
 }
 .nav-pill:hover { background: var(--blue-sefaz-3); color: var(--blue-sefaz); }
 
+/* ===== Botão voltar ao topo (páginas internas) ===== */
+.back-to-top {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 50;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: var(--blue-sefaz);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, background 0.15s;
+}
+.back-to-top:hover { background: var(--blue-sefaz-2); }
+.back-to-top.visible { opacity: 1; pointer-events: auto; }
+
 /* Breadcrumb */
 .breadcrumb {
   display: flex;
@@ -906,60 +967,291 @@ body {
 }
 .breadcrumb a:hover { color: var(--blue-sefaz-2); text-decoration: underline; }
 .breadcrumb-sep {
-  color: var(--gray-borda);
+  color: rgba(0, 90, 169, 0.4);
   font-size: 0.6rem;
 }
 .breadcrumb-current {
-  color: var(--gray-texto);
+  color: var(--blue-sefaz-2);
   font-weight: 700;
 }
 
-/* Hero das páginas internas */
-.page-hero {
-  background: linear-gradient(135deg, var(--blue-sefaz-2) 0%, var(--blue-sefaz-4) 100%);
-  color: #fff;
-  padding: 2.5rem 0 3rem;
+/* =================================================================
+   Layout das páginas internas — replica o padrão do site institucional
+   (www2.sefaz.salvador.ba.gov.br/servico/...): faixa azul com título +
+   breadcrumb à direita e menu lateral em pílulas à esquerda.
+   ================================================================= */
+:root {
+  --sefaz-band: #147bd1;        /* faixa azul do título */
+  --sefaz-side-head: #233876;   /* bloco escuro do topo do menu lateral */
+  --sefaz-side-bg: #f3f4f6;     /* fundo da coluna do menu */
+  --sefaz-pill-bg: #e1effe;     /* pílula inativa */
+  --sefaz-pill-text: #005ca8;
+  --sefaz-pill-active: #1c64f2; /* pílula ativa */
+  --sefaz-side-w: 256px;
+  --sefaz-container: 1200px;   /* = .container do site institucional */
+}
+
+/* --- Faixa azul do título ---
+   Estrutura idêntica à do site institucional: a faixa sangra de ponta a ponta,
+   mas o título e o breadcrumb vivem dentro do container de 1200px centralizado
+   (grid de 12 colunas, conteúdo a partir da 2ª coluna). O bloco escuro do menu
+   é absoluto e encosta na borda esquerda da tela. */
+.page-band {
+  background: var(--sefaz-band);
   position: relative;
-  overflow: hidden;
 }
-.page-hero::after {
-  content: '';
+.page-band-inner {
+  max-width: var(--sefaz-container);
+  margin: 0 auto;
+  padding: 0 15px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: center;
+  min-height: 136px;
+}
+.page-band-side {
   position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 90% 0%, rgba(251, 191, 36, 0.18), transparent 40%),
-    radial-gradient(circle at 0% 100%, rgba(0, 90, 169, 0.5), transparent 50%);
-  pointer-events: none;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: var(--sefaz-side-w);
+  background: var(--sefaz-side-head);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0 1rem;
 }
-.page-hero > * { position: relative; z-index: 1; }
-.page-hero-eyebrow {
-  display: inline-flex;
+.page-band-side-title {
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.page-band-side-search {
+  display: flex;
   align-items: center;
   gap: 0.5rem;
-  background: rgba(251, 191, 36, 0.15);
-  color: var(--yellow-smed);
-  border: 1px solid rgba(251, 191, 36, 0.4);
-  padding: 0.35rem 0.85rem;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 999px;
-  font-size: 0.7rem;
+  padding: 0.4rem 0.85rem;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.78rem;
+}
+.page-band-main {
+  grid-column: 2 / -1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+}
+.page-band-title {
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0;
+}
+.page-band-crumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 1;
+  min-width: 0;
+  color: #fff;
+  opacity: 0.85;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: normal;
+}
+.page-band-crumb a:hover { opacity: 0.85; text-decoration: underline; }
+.page-band-crumb .sep { font-size: 0.8rem; }
+
+/* --- Corpo: menu lateral + conteúdo ---
+   Mesmo princípio da faixa: a coluna cinza do menu sangra até a borda esquerda
+   (pintada no fundo do shell), enquanto o conteúdo fica no container centralizado. */
+.int-shell {
+  position: relative;
+  min-height: 420px;
+  background: linear-gradient(
+    to right,
+    var(--sefaz-side-bg) 0,
+    var(--sefaz-side-bg) var(--sefaz-side-w),
+    #fff var(--sefaz-side-w),
+    #fff 100%
+  );
+}
+.int-shell-inner {
+  max-width: var(--sefaz-container);
+  margin: 0 auto;
+  padding: 0 15px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+}
+.int-side {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: var(--sefaz-side-w);
+  padding: 1.75rem 1rem 3rem;
+  overflow-y: auto;
+}
+.int-side > .int-side-link:first-child { margin-top: 0; }
+.int-side-link {
+  display: block;
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--sefaz-band);
+  border-radius: 8px;
+  background: var(--sefaz-pill-bg);
+  color: var(--sefaz-pill-text);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: center;
+  transition: all 0.15s;
+}
+.int-side-link:hover {
+  background: #cfe4fd;
+  border-color: var(--blue-sefaz-2);
+}
+.int-side-link.active {
+  background: var(--sefaz-pill-active);
+  border-color: var(--sefaz-pill-active);
+  color: #fff;
+}
+/* Segundo grupo do menu lateral (navegação interna da seção) */
+.int-side-group {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #dfe3e8;
+}
+.int-side-group-title {
+  font-size: 0.65rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  margin-bottom: 1rem;
+  color: var(--gray-medio);
+  text-align: center;
+  margin-bottom: 0.25rem;
 }
-.page-hero h1 {
-  font-size: clamp(1.85rem, 4vw, 3rem);
-  line-height: 1.1;
+.int-side-sublink {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--sefaz-pill-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.15s;
+}
+.int-side-sublink:hover { background: var(--sefaz-pill-bg); border-color: var(--sefaz-band); }
+.int-side-sublink.active {
+  background: #fff;
+  border-color: var(--sefaz-pill-active);
+  color: var(--sefaz-pill-active);
   font-weight: 800;
-  letter-spacing: -0.02em;
-  margin-bottom: 0.85rem;
 }
-.page-hero p.lead {
-  font-size: 1.05rem;
-  line-height: 1.6;
-  opacity: 0.92;
-  max-width: 780px;
+.int-side-back {
+  display: block;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #dfe3e8;
+  color: var(--blue-sefaz);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
 }
+.int-side-back:hover { color: var(--blue-sefaz-2); text-decoration: underline; }
+.int-main {
+  grid-column: 2 / -1;
+  min-width: 0;
+  padding: 0 0 3rem;
+}
+/* último filho não acumula margem própria com o respiro final da coluna */
+.int-main > *:last-child { margin-bottom: 0; }
+.int-main main > *:last-child { margin-bottom: 0; }
+/* dentro da coluna de conteúdo o container ocupa toda a largura disponível */
+.int-main .container,
+body .int-main .container {
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+@media (max-width: 900px) {
+  /* abaixo de 900px o menu volta ao fluxo: nada de bloco absoluto nem grid de 12 colunas */
+  .page-band-inner { display: block; min-height: 0; padding: 0; }
+  .page-band-side { position: static; width: 100%; height: auto; padding: 0.9rem 1rem; }
+  .page-band-main { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; padding: 1.25rem 1rem; }
+  .page-band-crumb { font-size: 0.75rem; white-space: normal; }
+  .int-shell { background: var(--sefaz-side-bg); min-height: 0; }
+  .int-shell-inner { display: block; padding: 0; }
+  .int-side { position: static; width: 100%; height: auto; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 1rem; }
+  .int-main { background: #fff; padding: 0 1rem 2rem; }
+  .int-side-link { width: auto; margin-top: 0; flex: 1 1 auto; }
+  .int-side-group { flex: 1 1 100%; margin-top: 0.5rem; padding-top: 0.75rem; }
+  .int-side-sublink { margin-top: 0.5rem; }
+  .int-side-back { width: 100%; margin-top: 0.5rem; }
+}
+
+/* --- Abertura do conteúdo (substitui o hero antigo) --- */
+.page-intro {
+  border-bottom: 1px solid var(--gray-borda);
+  padding: 1.75rem 0 1.5rem;
+}
+.page-intro-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--blue-sefaz-3);
+  color: var(--blue-sefaz);
+  border: 1px solid rgba(0, 90, 169, 0.25);
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+.page-intro .lead {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--gray-texto);
+  max-width: 820px;
+}
+.page-intro-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+}
+.page-intro-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--blue-sefaz-3);
+  color: var(--blue-sefaz-2);
+  border: 1px solid rgba(0, 90, 169, 0.18);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.page-intro-chips i { color: var(--yellow-smed); margin-right: 0; }
 
 /* Layout artigo */
 .article-grid {
@@ -1010,6 +1302,11 @@ body {
 }
 .article-body a { color: var(--blue-sefaz); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .article-body a:hover { color: var(--blue-sefaz-2); }
+/* Botões dentro do corpo do artigo mantêm o estilo de botão, não de link */
+.article-body a.btn-sefaz,
+.article-body a.btn-sefaz:hover { text-decoration: none; }
+.article-body a.btn-sefaz-blue,
+.article-body a.btn-sefaz-blue:hover { color: #fff; }
 
 .article-callout {
   background: var(--blue-sefaz-3);
@@ -1146,6 +1443,32 @@ body {
 .table-clean tr:last-child td { border-bottom: 0; }
 .table-clean tr:hover td { background: #fafbfd; }
 
+/* Botão de material ainda não produzido — mantém o desenho do botão, sem link morto */
+.btn-indisponivel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.75rem 1.25rem;
+  border: 1px dashed var(--gray-borda);
+  border-radius: 0.5rem;
+  background: #f9fafb;
+  color: var(--gray-medio);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: not-allowed;
+}
+.btn-indisponivel::after {
+  content: '· em produção';
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  opacity: 0.8;
+}
+
 /* Tag de status */
 .tag-status {
   display: inline-flex;
@@ -1164,5 +1487,8 @@ body {
 
 /* ===== Print ===== */
 @media print {
-  .mockup-banner, nav, footer, .hero-rt::before { display: none !important; }
+  .mockup-banner, nav, footer, .hero-rt::before,
+  .page-band-side, .int-side, .back-to-top { display: none !important; }
+  .int-shell { display: block; }
+  .int-main .container { max-width: 100%; padding: 0; }
 }

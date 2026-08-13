@@ -4,37 +4,38 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Para a Empresa · Reforma Tributária · Sefaz Salvador</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="https://www2.sefaz.salvador.ba.gov.br/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = { theme: { extend: { colors: { 'blue-sefaz':'#005aa9','blue-sefaz-2':'#004080','blue-sefaz-3':'#e6f0fa','blue-sefaz-4':'#003366','yellow-smed':'#fbbf24','yellow-smed-dark':'#f59e0b' }, fontFamily:{sans:['Inter','sans-serif']}, fontSize:{'2xs':'0.7rem'} } } };
+    tailwind.config = { theme: { extend: { colors: { 'blue-sefaz':'#005aa9','blue-sefaz-2':'#004080','blue-sefaz-3':'#e6f0fa','blue-sefaz-4':'#003366','yellow-smed':'#fbbf24','yellow-smed-dark':'#f59e0b' }, fontFamily:{sans:['Lato','sans-serif']}, fontSize:{'2xs':'0.65rem'} } } };
   </script>
   <link rel="stylesheet" href="../../assets/css/portal.css">
 </head>
-<body class="bg-gray-50" data-base="../../">
+<body class="bg-gray-50" data-base="../../" data-secao="contribuinte" data-titulo="Para empresas no Lucro Real e Presumido">
 
 <div id="site-header"></div>
 
-<section class="page-hero">
-  <div class="container mx-auto px-4">
-    <nav class="breadcrumb text-white/80 mb-2" aria-label="breadcrumb">
-      <a href="../../index.html" class="text-yellow-smed">Início</a>
+<nav class="breadcrumb" aria-label="breadcrumb">
+      <a href="../../index.html">Início</a>
       <span class="breadcrumb-sep"><i class="fa-solid fa-chevron-right"></i></span>
-      <a href="../../index.html#aba-contribuinte" class="text-yellow-smed">Para o Contribuinte</a>
+      <a href="../../index.html#aba-contribuinte">Para o Contribuinte</a>
       <span class="breadcrumb-sep"><i class="fa-solid fa-chevron-right"></i></span>
-      <span class="breadcrumb-current text-white">Empresa</span>
+      <span class="breadcrumb-current">Empresa</span>
     </nav>
 
-    <span class="page-hero-eyebrow"><i class="fa-solid fa-building"></i> Perfil Empresa</span>
-    <h1>Para empresas no Lucro Real e Presumido</h1>
+<section class="page-intro">
+  <div class="container mx-auto px-4">
+    <span class="page-intro-eyebrow"><i class="fa-solid fa-building"></i> Perfil Empresa</span>
     <p class="lead">Da adaptação dos sistemas de gestão à apuração dos novos tributos. Veja o roadmap completo de adequação para empresas estabelecidas em Salvador.</p>
-
-    <div class="flex flex-wrap gap-2 mt-6 text-xs">
-      <span class="px-3 py-1.5 bg-white/15 rounded-full backdrop-blur-sm border border-white/20"><i class="fa-solid fa-check text-yellow-smed mr-1"></i> Não-cumulatividade plena</span>
-      <span class="px-3 py-1.5 bg-white/15 rounded-full backdrop-blur-sm border border-white/20"><i class="fa-solid fa-check text-yellow-smed mr-1"></i> Split payment</span>
-      <span class="px-3 py-1.5 bg-white/15 rounded-full backdrop-blur-sm border border-white/20"><i class="fa-solid fa-check text-yellow-smed mr-1"></i> ERP atualizado</span>
-    </div>
+      <div class="page-intro-chips">
+        <span><i class="fa-solid fa-check text-yellow-smed mr-1"></i> Não-cumulatividade plena</span>
+        <span><i class="fa-solid fa-check text-yellow-smed mr-1"></i> Split payment</span>
+        <span><i class="fa-solid fa-check text-yellow-smed mr-1"></i> ERP atualizado</span>
+      </div>
   </div>
 </section>
 
@@ -96,12 +97,6 @@
         </li>
         <li class="step-item">
           <div>
-            <strong class="text-blue-sefaz-2 block">Testes no ambiente de sandbox</strong>
-            <span class="text-sm text-gray-600">A Sefaz Salvador disponibilizou ambiente de homologação a partir de 01/08/2026.</span>
-          </div>
-        </li>
-        <li class="step-item">
-          <div>
             <strong class="text-blue-sefaz-2 block">Capacitação da equipe</strong>
             <span class="text-sm text-gray-600">Equipe fiscal, contábil e de TI precisam estar alinhadas. Cursos gratuitos disponíveis.</span>
           </div>
@@ -119,40 +114,12 @@
     </article>
 
     <aside>
-      <div class="aside-card">
-        <div class="aside-card-head"><i class="fa-solid fa-bolt mr-1"></i> Atalhos para a empresa</div>
-        <div class="aside-card-body">
-          <div class="aside-list">
-            <a href="#"><i class="fa-solid fa-calculator"></i> Simulador IBS/CBS x ICMS/ISS</a>
-            <a href="../publicacao/manual-contador.html"><i class="fa-solid fa-book"></i> Manual técnico para empresas</a>
-            <a href="../../index.html#aba-tecnica" class="tab-link" data-target="#aba-tecnica"><i class="fa-solid fa-flask"></i> Sandbox de testes</a>
-            <a href="#"><i class="fa-solid fa-graduation-cap"></i> Capacitação para equipes fiscais</a>
-          </div>
-        </div>
-      </div>
 
-      <a href="#" class="profile-cta">
-        <div class="profile-cta-icon"><i class="fa-solid fa-handshake"></i></div>
-        <strong class="text-lg leading-tight">Reuniões setoriais</strong>
-        <p class="text-sm opacity-90 leading-relaxed mb-1">Inscreva sua empresa nas reuniões mensais por setor com auditores da Sefaz.</p>
-        <span class="text-xs font-bold inline-flex items-center gap-1 mt-2">Inscrever <i class="fa-solid fa-arrow-right text-2xs"></i></span>
-      </a>
 
-      <div class="aside-card">
-        <div class="aside-card-head" style="background: var(--blue-sefaz-2);"><i class="fa-solid fa-newspaper mr-1"></i> Notícias relevantes</div>
-        <div class="aside-card-body">
-          <div class="aside-list">
-            <a href="../noticia/regulamento-ibs-617-artigos.html"><i class="fa-solid fa-arrow-right"></i> Regulamento do IBS publicado com 617 artigos</a>
-            <a href="../noticia/webinar-regimes-especificos.html"><i class="fa-solid fa-arrow-right"></i> Webinar sobre regimes específicos</a>
-            <a href="../noticia/portal-equipe-tecnica.html"><i class="fa-solid fa-arrow-right"></i> Portal da reforma é apresentado</a>
-          </div>
-        </div>
-      </div>
     </aside>
   </div>
 
-  <section class="my-12 pt-10 border-t border-gray-200">
-    <h3 class="text-xl font-extrabold text-blue-sefaz-2 mb-1">Você está no perfil <span class="text-yellow-smed-dark">Empresa</span></h3>
+  <section class="mt-12 pt-10 border-t border-gray-200">
     <p class="text-gray-500 text-sm mb-5">Veja conteúdo dedicado a outros perfis:</p>
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
       <a href="cidadao.html" class="bg-white border border-gray-200 rounded-lg p-4 hover:border-blue-sefaz transition flex items-center gap-3"><i class="fa-solid fa-user text-blue-sefaz"></i><span class="font-bold text-sm text-blue-sefaz-2">Cidadão</span></a>

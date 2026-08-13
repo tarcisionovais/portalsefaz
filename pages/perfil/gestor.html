@@ -4,52 +4,48 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Para o Gestor Público · Reforma Tributária · Sefaz Salvador</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="https://www2.sefaz.salvador.ba.gov.br/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = { theme: { extend: { colors: { 'blue-sefaz':'#005aa9','blue-sefaz-2':'#004080','blue-sefaz-3':'#e6f0fa','blue-sefaz-4':'#003366','yellow-smed':'#fbbf24','yellow-smed-dark':'#f59e0b' }, fontFamily:{sans:['Inter','sans-serif']}, fontSize:{'2xs':'0.7rem'} } } };
+    tailwind.config = { theme: { extend: { colors: { 'blue-sefaz':'#005aa9','blue-sefaz-2':'#004080','blue-sefaz-3':'#e6f0fa','blue-sefaz-4':'#003366','yellow-smed':'#fbbf24','yellow-smed-dark':'#f59e0b' }, fontFamily:{sans:['Lato','sans-serif']}, fontSize:{'2xs':'0.65rem'} } } };
   </script>
   <link rel="stylesheet" href="../../assets/css/portal.css">
 </head>
-<body class="bg-gray-50" data-base="../../">
+<body class="bg-gray-50" data-base="../../" data-secao="contribuinte" data-titulo="Análise institucional da reforma para Salvador">
 
 <div id="site-header"></div>
 
-<section class="page-hero">
-  <div class="container mx-auto px-4">
-    <nav class="breadcrumb text-white/80 mb-2" aria-label="breadcrumb">
-      <a href="../../index.html" class="text-yellow-smed">Início</a>
+<nav class="breadcrumb" aria-label="breadcrumb">
+      <a href="../../index.html">Início</a>
       <span class="breadcrumb-sep"><i class="fa-solid fa-chevron-right"></i></span>
-      <a href="../../index.html#aba-projeto" class="text-yellow-smed">Projeto Institucional</a>
+      <a href="../../index.html#aba-contribuinte">Para o Contribuinte</a>
       <span class="breadcrumb-sep"><i class="fa-solid fa-chevron-right"></i></span>
-      <span class="breadcrumb-current text-white">Gestor Público</span>
+      <span class="breadcrumb-current">Gestor Público</span>
     </nav>
 
-    <span class="page-hero-eyebrow"><i class="fa-solid fa-landmark"></i> Perfil Gestor Público</span>
-    <h1>Análise institucional da reforma para Salvador</h1>
-    <p class="lead">Indicadores estratégicos, projeções de arrecadação, princípio do destino e os efeitos da migração ICMS/ISS → IBS sobre as finanças do município.</p>
-
-    <div class="flex flex-wrap gap-2 mt-6 text-xs">
-      <span class="px-3 py-1.5 bg-white/15 rounded-full backdrop-blur-sm border border-white/20"><i class="fa-solid fa-check text-yellow-smed mr-1"></i> Princípio do destino</span>
-      <span class="px-3 py-1.5 bg-white/15 rounded-full backdrop-blur-sm border border-white/20"><i class="fa-solid fa-check text-yellow-smed mr-1"></i> Fundo de Compensação</span>
-      <span class="px-3 py-1.5 bg-white/15 rounded-full backdrop-blur-sm border border-white/20"><i class="fa-solid fa-check text-yellow-smed mr-1"></i> Boletins trimestrais</span>
-    </div>
+<section class="page-intro">
+  <div class="container mx-auto px-4">
+    <span class="page-intro-eyebrow"><i class="fa-solid fa-landmark"></i> Perfil Gestor Público</span>
+    <p class="lead">Indicadores estratégicos, princípio do destino e os efeitos da migração ICMS/ISS → IBS sobre as finanças do município, além da governança do projeto institucional da Sefaz Salvador.</p>
+      <div class="page-intro-chips">
+        <span><i class="fa-solid fa-check text-yellow-smed mr-1"></i> Princípio do destino</span>
+        <span><i class="fa-solid fa-check text-yellow-smed mr-1"></i> Governança do projeto</span>
+        <span><i class="fa-solid fa-check text-yellow-smed mr-1"></i> Comitê Gestor</span>
+      </div>
   </div>
 </section>
 
 <main class="container mx-auto px-4">
   <!-- Indicadores chave -->
-  <section class="grid grid-cols-2 md:grid-cols-4 gap-4 -mt-10 relative z-10">
+  <section class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">
     <div class="bg-white rounded-xl shadow-md border border-gray-200 p-5">
       <div class="text-2xs font-bold uppercase tracking-wider text-blue-sefaz mb-1">Receita atual ISS</div>
       <div class="text-2xl lg:text-3xl font-extrabold text-blue-sefaz-2">R$ 2,4 bi</div>
       <div class="text-xs text-gray-500 mt-1">Estimativa 2025</div>
-    </div>
-    <div class="bg-white rounded-xl shadow-md border border-gray-200 p-5">
-      <div class="text-2xs font-bold uppercase tracking-wider text-blue-sefaz mb-1">Receita projetada IBS 2033</div>
-      <div class="text-2xl lg:text-3xl font-extrabold text-blue-sefaz-2">R$ 2,9 bi</div>
-      <div class="text-xs text-emerald-600 mt-1 font-bold"><i class="fa-solid fa-arrow-up"></i> +21% nominal</div>
     </div>
     <div class="bg-white rounded-xl shadow-md border border-gray-200 p-5">
       <div class="text-2xs font-bold uppercase tracking-wider text-blue-sefaz mb-1">Famílias no cashback</div>
@@ -67,53 +63,69 @@
     <article class="article-body">
 
       <h2><i class="fa-solid fa-compass text-blue-sefaz mr-2"></i>O princípio do destino</h2>
-      <p>Salvador, por concentrar consumo de uma região metropolitana de 4 milhões de pessoas, tende a se beneficiar do <strong>princípio do destino</strong>: o IBS é arrecadado para o ente onde o consumo acontece, não onde a empresa está sediada.</p>
+      <p>Um dos pilares da reforma tributária é o <strong>princípio do destino</strong>, que preceitua que a tributação sobre o consumo deve ocorrer no local onde o bem ou serviço é efetivamente consumido (destinado), e não no seu local de origem ou produção. Assim, em tese, cidades como Salvador, que abrigam uma grande massa de consumidores / residentes, tendem a estar bem posicionadas para as mudanças estruturais de arrecadação resultantes da reforma.</p>
 
-      <p>Isso reverte a lógica atual do ICMS, que privilegia estados produtores. Para municípios como Salvador, com forte vocação consumidora e setor de serviços, a tendência é de <strong>aumento estrutural da receita</strong>.</p>
-
-      <div class="article-callout">
-        <div class="article-callout-title"><i class="fa-solid fa-chart-simple mr-1"></i> Projeção da Sefaz</div>
-        Estudo institucional da Sefaz Salvador estima ganho médio de <strong>+18% a +22%</strong> de receita real entre 2030 e 2035, considerando a maturação do princípio do destino.
-      </div>
-
-      <h2><i class="fa-solid fa-coins text-blue-sefaz mr-2"></i>Fundo de Compensação</h2>
-      <p>O Fundo de Compensação de Benefícios Fiscais é o mecanismo que garante a manutenção, até 2032, dos benefícios concedidos por estados e municípios antes da reforma. Salvador tem hoje:</p>
-      <ul>
-        <li>23 incentivos do ISS (turismo, tecnologia, audiovisual)</li>
-        <li>Estimativa de R$ 180 milhões/ano em renúncia fiscal</li>
-        <li>Compensação federal mantida até 31/12/2032</li>
-      </ul>
-
-      <h2><i class="fa-solid fa-arrow-trend-up text-blue-sefaz mr-2"></i>Linha de transição financeira</h2>
-      <table class="table-clean">
-        <thead>
-          <tr><th>Ano</th><th>ICMS+ISS (R$ bi)</th><th>IBS (R$ bi)</th><th>Total (R$ bi)</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>2026</td><td>2,4</td><td>0,0</td><td>2,4</td></tr>
-          <tr><td>2027</td><td>2,4</td><td>0,01</td><td>2,4</td></tr>
-          <tr><td>2029</td><td>2,2</td><td>0,3</td><td>2,5</td></tr>
-          <tr><td>2032</td><td>1,4</td><td>1,2</td><td>2,6</td></tr>
-          <tr><td>2033</td><td>0,0</td><td>2,9</td><td>2,9</td></tr>
-        </tbody>
-      </table>
-
-      <h2><i class="fa-solid fa-puzzle-piece text-blue-sefaz mr-2"></i>Riscos institucionais a monitorar</h2>
-      <ol>
-        <li><strong>Fluxo de caixa na transição</strong> — perda gradual do ISS antes da maturação do IBS.</li>
-        <li><strong>Capacidade técnica</strong> — fiscalização do IBS em modelo compartilhado entre estados e municípios.</li>
-        <li><strong>Litígios remanescentes</strong> — passivo do ISS que continuará tramitando após 2033.</li>
-        <li><strong>Adesão das empresas</strong> — necessidade de comunicação ativa para evitar passivos.</li>
-        <li><strong>Conformidade do split payment</strong> — depende de adesão dos meios de pagamento.</li>
-      </ol>
+      <p>De qualquer modo, para se chegar a qualquer conclusão referente ao impacto da reforma na arrecadação de Salvador, é preciso realizar estudos mais aprofundados sobre as peculiaridades de cada setor, assim como sobre o impacto da transição federativa.</p>
 
       <h2><i class="fa-solid fa-flag text-blue-sefaz mr-2"></i>Posicionamento estratégico de Salvador</h2>
-      <p>A Sefaz Salvador estruturou três vertentes complementares:</p>
-      <ul>
-        <li><strong>Vertente 1 — Adequação interna</strong>: modernização de sistemas, capacitação de servidores e adaptação dos processos.</li>
-        <li><strong>Vertente 2 — Projeto Externo</strong>: comunicação com contribuintes, capacitação setorial e portal informativo.</li>
-        <li><strong>Vertente 3 — Articulação federativa</strong>: participação no CGIBS, no Comsefaz e nos grupos técnicos nacionais.</li>
-      </ul>
+      <p>A Sefaz Salvador conduz a adaptação à reforma tributária por meio de <strong>três frentes complementares de trabalho</strong>, cada qual com objetivos próprios e indicadores específicos.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 my-8 not-prose">
+        <div class="vertente-card">
+          <div class="vertente-num">I</div>
+          <div class="vertente-icon"><i class="fa-solid fa-chess-knight"></i></div>
+          <h3 class="text-lg font-extrabold text-blue-sefaz-2 mb-3 mt-0">Vertente Estratégica</h3>
+          <p class="text-gray-600 text-sm leading-relaxed mb-5">Coordenação da participação dos representantes da Sefaz nos grupos de trabalho do CGIBS, no Conselho Superior e nos espaços técnicos nacionais. Defesa dos interesses do município.</p>
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-gray-100">
+            <span class="tag">CGIBS</span>
+            <span class="tag">Comsefaz</span>
+            <span class="tag">CTRIBS</span>
+            <span class="tag">Conselho Superior</span>
+          </div>
+        </div>
+        <div class="vertente-card">
+          <div class="vertente-num">II</div>
+          <div class="vertente-icon"><i class="fa-solid fa-gears"></i></div>
+          <h3 class="text-lg font-extrabold text-blue-sefaz-2 mb-3 mt-0">Vertente Orgânica</h3>
+          <p class="text-gray-600 text-sm leading-relaxed mb-5">Adaptação interna da Sefaz Salvador: planejamento estratégico, estrutura organizacional, processos, sistemas e capacitação da equipe para o novo regime.</p>
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-gray-100">
+            <span class="tag">NFS-e</span>
+            <span class="tag">Notas Técnicas</span>
+            <span class="tag">Sistemas</span>
+            <span class="tag">Capacitação</span>
+          </div>
+        </div>
+        <div class="vertente-card">
+          <div class="vertente-num">III</div>
+          <div class="vertente-icon"><i class="fa-solid fa-bullhorn"></i></div>
+          <h3 class="text-lg font-extrabold text-blue-sefaz-2 mb-3 mt-0">Vertente Social</h3>
+          <p class="text-gray-600 text-sm leading-relaxed mb-5">Comunicação com contribuintes, contadores, empresas, vereadores e a sociedade civil. Educação fiscal e relacionamento operacional permanente.</p>
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-gray-100">
+            <span class="tag">FAQ</span>
+            <span class="tag">Capacitações</span>
+            <span class="tag">Eventos</span>
+            <span class="tag">Cartilhas</span>
+          </div>
+        </div>
+      </div>
+
+      <h2><i class="fa-solid fa-chart-column text-blue-sefaz mr-2"></i>Números do projeto</h2>
+      <p>Indicadores acumulados desde o início dos trabalhos. <em class="text-gray-400">Números em validação pelo GT — serão publicados após aprovação.</em></p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 my-6 not-prose">
+        <div class="text-center p-5 bg-blue-sefaz-3 rounded-lg">
+          <div class="text-3xl lg:text-4xl font-extrabold text-blue-sefaz-2">&mdash;</div>
+          <div class="text-sm text-blue-sefaz font-semibold mt-1">Colaboradores em grupos técnicos</div>
+        </div>
+        <div class="text-center p-5 bg-blue-sefaz-3 rounded-lg">
+          <div class="text-3xl lg:text-4xl font-extrabold text-blue-sefaz-2">&mdash;</div>
+          <div class="text-sm text-blue-sefaz font-semibold mt-1">Capacitações realizadas</div>
+        </div>
+        <div class="text-center p-5 bg-blue-sefaz-3 rounded-lg">
+          <div class="text-3xl lg:text-4xl font-extrabold text-blue-sefaz-2">&mdash;</div>
+          <div class="text-sm text-blue-sefaz font-semibold mt-1">Profissionais capacitados</div>
+        </div>
+      </div>
     </article>
 
     <aside>
@@ -121,46 +133,44 @@
         <div class="aside-card-head"><i class="fa-solid fa-bolt mr-1"></i> Recursos do gestor</div>
         <div class="aside-card-body">
           <div class="aside-list">
-            <a href="../publicacao/estudo-impacto.html"><i class="fa-solid fa-chart-line"></i> Estudo de Impacto Salvador</a>
-            <a href="#"><i class="fa-solid fa-file-pdf"></i> Boletim 1ºTri/2026</a>
-            <a href="../../index.html#aba-projeto" class="tab-link" data-target="#aba-projeto"><i class="fa-solid fa-sitemap"></i> Governança do projeto</a>
-            <a href="#"><i class="fa-solid fa-file-excel"></i> Planilha de simulação fiscal</a>
+            <a href="https://www.cgibs.gov.br/guias" target="_blank" rel="noopener"><i class="fa-solid fa-book"></i> Guia Orientativo para impactos administrativos da reforma tributária</a>
           </div>
+          <p class="text-xs text-gray-400 italic mt-3">Demais artefatos serão incluídos à medida que forem produzidos.</p>
         </div>
       </div>
 
-      <a href="#" class="profile-cta">
+      <a href="colaboradores-grupos-tecnicos.html" class="profile-cta">
         <div class="profile-cta-icon"><i class="fa-solid fa-handshake-angle"></i></div>
-        <strong class="text-lg leading-tight">Comitê interfederativo</strong>
-        <p class="text-sm opacity-90 leading-relaxed mb-1">Salvador integra os grupos técnicos do CGIBS e do Comsefaz para a operacionalização da reforma.</p>
-        <span class="text-xs font-bold inline-flex items-center gap-1 mt-2">Saiba mais <i class="fa-solid fa-arrow-right text-2xs"></i></span>
+        <strong class="text-lg leading-tight">Comitê Gestor</strong>
+        <p class="text-sm opacity-90 leading-relaxed mb-1">Salvador, por meio da Secretária da Fazenda, integra o Conselho Superior do CG-IBS e possui diversos colaboradores em grupos de trabalho técnico para a operacionalização da reforma.</p>
+        <span class="text-xs font-bold inline-flex items-center gap-1 mt-2">Saiba mais+ <i class="fa-solid fa-arrow-right text-2xs"></i></span>
       </a>
 
       <div class="aside-card">
         <div class="aside-card-head" style="background: var(--blue-sefaz-2);"><i class="fa-solid fa-chart-pie mr-1"></i> Indicadores em tempo real</div>
         <div class="aside-card-body text-sm space-y-3">
           <div>
-            <div class="text-xs text-gray-400 font-semibold mb-1">Adesão ao DET</div>
-            <div class="bg-gray-100 rounded-full overflow-hidden h-2"><div class="bg-blue-sefaz h-2" style="width: 78%"></div></div>
-            <div class="text-xs text-blue-sefaz-2 font-bold mt-1">78% dos contribuintes ativos</div>
+            <div class="text-xs text-gray-400 font-semibold mb-1">Modernização de sistemas</div>
+            <div class="bg-gray-100 rounded-full overflow-hidden h-2"><div class="bg-blue-sefaz h-2" style="width: 0%"></div></div>
+            <div class="text-xs text-gray-400 mt-1">% de sistemas adaptados ao IBS</div>
           </div>
           <div>
             <div class="text-xs text-gray-400 font-semibold mb-1">Capacitação concluída</div>
-            <div class="bg-gray-100 rounded-full overflow-hidden h-2"><div class="bg-emerald-500 h-2" style="width: 62%"></div></div>
-            <div class="text-xs text-blue-sefaz-2 font-bold mt-1">62% das empresas-alvo</div>
+            <div class="bg-gray-100 rounded-full overflow-hidden h-2"><div class="bg-emerald-500 h-2" style="width: 0%"></div></div>
+            <div class="text-xs text-gray-400 mt-1">Qtde de treinamentos realizados x previstos</div>
           </div>
           <div>
-            <div class="text-xs text-gray-400 font-semibold mb-1">Modernização de sistemas</div>
-            <div class="bg-gray-100 rounded-full overflow-hidden h-2"><div class="bg-yellow-smed h-2" style="width: 91%"></div></div>
-            <div class="text-xs text-blue-sefaz-2 font-bold mt-1">91% dos módulos críticos</div>
+            <div class="text-xs text-gray-400 font-semibold mb-1">Ações de comunicação realizadas</div>
+            <div class="bg-gray-100 rounded-full overflow-hidden h-2"><div class="bg-yellow-smed h-2" style="width: 0%"></div></div>
+            <div class="text-xs text-gray-400 mt-1">Qtde de ações de comunicação realizadas x previstas</div>
           </div>
+          <p class="text-xs text-gray-400 italic pt-1">Indicadores e percentuais em validação pelo GT.</p>
         </div>
       </div>
     </aside>
   </div>
 
-  <section class="my-12 pt-10 border-t border-gray-200">
-    <h3 class="text-xl font-extrabold text-blue-sefaz-2 mb-1">Você está no perfil <span class="text-yellow-smed-dark">Gestor Público</span></h3>
+  <section class="mt-12 pt-10 border-t border-gray-200">
     <p class="text-gray-500 text-sm mb-5">Veja conteúdo dedicado a outros perfis:</p>
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
       <a href="cidadao.html" class="bg-white border border-gray-200 rounded-lg p-4 hover:border-blue-sefaz transition flex items-center gap-3"><i class="fa-solid fa-user text-blue-sefaz"></i><span class="font-bold text-sm text-blue-sefaz-2">Cidadão</span></a>

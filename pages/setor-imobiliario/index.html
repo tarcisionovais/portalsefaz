@@ -1,0 +1,1245 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Setor Imobiliário · Reforma Tributária · Sefaz Salvador</title>
+
+<link rel="icon" href="https://www2.sefaz.salvador.ba.gov.br/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  /* preflight desativado para não interferir no CSS próprio do sub-portal */
+  tailwind.config = {
+    corePlugins: { preflight: false },
+    theme: {
+      extend: {
+        colors: {
+          'blue-sefaz':   '#005aa9',
+          'blue-sefaz-2': '#004080',
+          'blue-sefaz-3': '#e6f0fa',
+          'blue-sefaz-4': '#003366',
+          'yellow-smed':  '#fbbf24',
+        },
+        fontSize: { '2xs': '0.65rem' },
+        fontFamily: { sans: ['Lato', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+        container: { center: true, padding: '1rem' }
+      }
+    }
+  }
+</script>
+
+<style>
+/* Tokens espelhados do assets/css/portal.css — o sub-portal usa a mesma
+   paleta, o mesmo raio e a mesma sombra das demais páginas do portal. */
+:root{
+  --navy:#005aa9;          /* = --blue-sefaz    */
+  --navy-dark:#004080;     /* = --blue-sefaz-2  */
+  --navy-darker:#003366;   /* = --blue-sefaz-4  */
+  --gold:#fbbf24;          /* = --yellow-smed   */
+  --gold-dark:#f59e0b;     /* = --yellow-smed-dark */
+  --bg:#f9fafb;            /* = bg-gray-50, o mesmo <body> das internas */
+  --bg-card:#ffffff;
+  --border:#e5e7eb;        /* = --gray-borda    */
+  --text:#1f2937;          /* = --gray-texto    */
+  --text-soft:#6b7280;     /* = --gray-medio    */
+  --text-faint:#6b7280;
+  --chip-bg:#e6f0fa;       /* = --blue-sefaz-3  */
+  --chip-text:#005aa9;
+  --radius:0.5rem;
+  --shadow:none;                                  /* nenhum card do portal tem sombra em repouso */
+  --shadow-lg:0 10px 25px -5px rgba(0,90,169,.15);/* = hover do .quick-card */
+}
+/* O preflight do Tailwind está desativado nesta página; sem este reset as
+   classes utilitárias de borda (faixa amarela do menu, bordas do rodapé)
+   não renderizam, porque border-style padrão é none. */
+*,*::before,*::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:var(--border);}
+html,body{margin:0;padding:0;}
+body{
+  font-family:'Lato',ui-sans-serif,system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;display:block;}
+button{font-family:inherit;cursor:pointer;}
+input,select,textarea{font-family:inherit;font-size:100%;}
+
+/* chips row */
+.chipbar{background:transparent;border-bottom:0;}
+.chipbar-inner{max-width:none;margin:0;padding:1.1rem 0 0;display:flex;gap:0.5rem;flex-wrap:wrap;}
+.chip{
+  background:var(--chip-bg);border:1px solid rgba(0,90,169,.18);color:var(--navy-dark);
+  font-size:0.72rem;font-weight:600;padding:0.3rem 0.75rem;border-radius:999px;display:inline-flex;align-items:center;gap:0.35rem;
+}
+.chip .tick{color:var(--gold);font-size:0.7rem;display:inline-flex;}
+
+
+/* ---------- Layout ---------- */
+.page{max-width:none;margin:0;padding:2rem 0 0;}   /* alinhamento e respiro vêm do .int-main */
+.layout{display:grid;grid-template-columns:1fr;gap:2.5rem;align-items:start;}
+@media (min-width:1024px){.layout{grid-template-columns:minmax(0,1fr) 320px;}}
+@media (max-width:900px){.page{padding:1.5rem 0 0;}}
+.section-title{font-size:1.5rem;font-weight:800;color:var(--navy-dark);letter-spacing:-0.01em;line-height:1.25;margin:0 0 0.35rem;}
+.section-sub{color:var(--text-soft);font-size:0.95rem;line-height:1.65;margin:0 0 1.25rem;}
+.section{margin-bottom:2.5rem;}
+.section:last-child{margin-bottom:0;}
+
+/* sidebar card */
+.side-card{
+  background:#fff;border:1px solid var(--border);border-radius:0.8rem;overflow:hidden;box-shadow:none;
+  position:sticky;top:1.5rem;
+}
+.side-card h3{margin:0;padding:0.85rem 1.1rem;background:var(--navy);color:#fff;font-size:0.78rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;display:flex;align-items:center;gap:0.5rem;}
+.side-card ul{list-style:none;margin:0;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:0.55rem;}
+.side-card li{
+  display:flex;justify-content:space-between;align-items:center;gap:0.55rem;
+  padding:0.5rem 0.6rem;font-size:0.85rem;font-weight:600;color:var(--navy-dark);border-radius:0.4rem;
+}
+.side-card li:hover{background:var(--chip-bg);color:var(--navy);cursor:default;}
+.side-card li .ok{color:var(--gold);font-size:0.75rem;}   /* Seção 5.3: marca de verificação em dourado */
+.side-card .foot{padding:0.85rem 1.1rem;font-size:0.75rem;line-height:1.5;color:var(--text-soft);border-top:1px solid var(--border);}
+
+/* generic cards grid */
+.grid{display:grid;gap:16px;}
+.grid.cols-4{grid-template-columns:repeat(4,1fr);}
+.grid.cols-3{grid-template-columns:repeat(3,1fr);}
+.grid.cols-2{grid-template-columns:repeat(2,1fr);}
+@media (max-width:900px){.grid.cols-4{grid-template-columns:repeat(2,1fr);} .grid.cols-3{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:600px){.grid.cols-4,.grid.cols-3,.grid.cols-2{grid-template-columns:1fr;}}
+
+.card{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:none;transition:all .2s ease;min-width:0;
+}
+.card.clickable:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--navy);}
+.card .icon{
+  width:2.75rem;height:2.75rem;border-radius:0.5rem;background:var(--chip-bg);color:var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.15rem;margin-bottom:1rem;
+}
+.card h4{margin:0 0 0.35rem;font-size:1rem;line-height:1.35;color:var(--navy-dark);font-weight:700;}
+.card p{margin:0;font-size:0.875rem;line-height:1.55;color:var(--text-soft);}
+.card .go{display:inline-flex;align-items:center;gap:0.4rem;margin-top:1rem;color:var(--navy);font-weight:800;font-size:0.74rem;text-transform:uppercase;letter-spacing:0.06em;}
+.card .go i{font-size:0.7rem;}
+
+/* profile grid (small icon cards) */
+.profile-card{
+  background:#fff;border:1px solid var(--border);border-radius:0.5rem;padding:1rem 1.1rem;
+  display:flex;align-items:center;gap:0.85rem;box-shadow:none;transition:all .2s ease;
+}
+.profile-card:hover{border-color:var(--navy);box-shadow:var(--shadow-lg);transform:translateY(-3px);}
+.profile-card .icon{width:2.25rem;height:2.25rem;border-radius:0.5rem;background:var(--chip-bg);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.profile-card b{font-size:0.875rem;font-weight:700;color:var(--navy-dark);}
+
+/* content blocks */
+.prose{font-size:1rem;line-height:1.75;color:var(--text);}
+.prose h2{font-size:1.5rem;color:var(--navy-dark);font-weight:800;letter-spacing:-0.01em;margin:2.2rem 0 0.85rem;}
+.prose h2:first-child{margin-top:0;}
+.prose h3{font-size:1.15rem;color:var(--navy-dark);font-weight:700;margin:1.7rem 0 0.55rem;}
+.prose p{color:var(--text);font-size:1rem;margin:0 0 1.05rem;}
+.prose ul{list-style:disc;margin:0.5rem 0 1.2rem;padding-left:1.4rem;color:var(--text);font-size:1rem;}
+.prose li{margin-bottom:0.35rem;}
+.prose b,.prose strong{color:var(--navy-dark);font-weight:700;}
+.prose a{color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+.prose a:hover{color:var(--navy-dark);}
+.callout{background:var(--chip-bg);border:0;border-left:4px solid var(--navy);border-radius:0 0.5rem 0.5rem 0;padding:1.1rem 1.3rem;font-size:0.95rem;line-height:1.65;color:var(--text);margin:1.5rem 0;}
+.callout b{color:var(--navy);font-weight:800;}
+.callout.warn{background:#fef3c7;border-left-color:var(--gold-dark);color:#78350f;}
+.callout.warn b{color:#b45309;}
+
+/* comparison table */
+table.compare{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--border);border-radius:0.6rem;overflow:hidden;margin:1rem 0 1.5rem;font-size:0.85rem;}
+table.compare th{background:var(--chip-bg);color:var(--navy-dark);text-align:left;padding:0.7rem 0.95rem;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;border-bottom:1px solid var(--border);}
+table.compare td{padding:0.7rem 0.95rem;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top;}
+table.compare tr:last-child td{border-bottom:0;}
+table.compare tr:hover td{background:#fafbfd;}
+
+/* fluxo / steps */
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:16px 0 22px;}
+.flow .step{
+  flex:1;min-width:150px;background:#fff;border:1px solid var(--border);border-radius:0.6rem;
+  padding:1rem 1.2rem;position:relative;margin-right:26px;
+}
+.flow .step:last-child{margin-right:0;}
+.flow .step:not(:last-child)::after{
+  content:"\f061";font-family:"Font Awesome 6 Free";font-weight:900;font-size:0.95rem;position:absolute;right:-22px;top:50%;transform:translateY(-50%);
+  color:var(--navy);
+}
+.flow .step b{display:block;color:var(--navy-dark);font-size:0.875rem;font-weight:700;margin-bottom:0.25rem;}
+.flow .step span{font-size:0.8rem;line-height:1.5;color:var(--text-soft);}
+@media (max-width:750px){.flow{flex-direction:column;} .flow .step{margin-right:0;margin-bottom:26px;} .flow .step:not(:last-child)::after{content:"\f063";right:auto;left:50%;top:auto;bottom:-24px;transform:translateX(-50%);}}
+
+/* checklist */
+.checklist{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;}
+@media (max-width:650px){.checklist{grid-template-columns:1fr;}}
+.checklist li{display:flex;gap:0.55rem;font-size:0.95rem;line-height:1.65;color:var(--text);align-items:flex-start;}
+.checklist li::before{content:"\f00c";font-family:"Font Awesome 6 Free";font-weight:900;font-size:0.8rem;margin-top:0.3rem;color:var(--green-success);flex-shrink:0;}
+
+/* accordion (FAQ) */
+.accordion-item{border:1px solid var(--border);border-radius:0.5rem;margin-bottom:0.75rem;overflow:hidden;background:#fff;transition:border-color .2s;}
+.accordion-item:hover{border-color:var(--navy);}
+.accordion-item summary{
+  padding:1.1rem 1.5rem;font-weight:600;font-size:1rem;color:var(--text);cursor:pointer;
+  list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.accordion-item summary::-webkit-details-marker{display:none;}
+.accordion-item summary::after{content:'+';flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--chip-bg);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:400;transition:transform .25s, background .2s;}
+.accordion-item[open] summary::after{content:'\2212';background:var(--gold);color:var(--navy-dark);transform:rotate(180deg);}
+.accordion-item .body{padding:1rem 1.5rem 1.25rem;border-top:1px solid var(--border);font-size:0.95rem;line-height:1.65;color:var(--text-soft);}
+
+/* badge / tags for legal refs */
+.legal-tag{display:inline-block;background:var(--chip-bg);color:var(--navy);font-size:0.7rem;font-weight:700;letter-spacing:0.02em;padding:0.3rem 0.7rem;border-radius:999px;margin:0 0.4rem 0.4rem 0;}
+
+/* timeline */
+.timeline-wrap{background:#fff;border:1px solid var(--border);border-radius:0.5rem;padding:1.75rem 1.5rem 0.5rem;box-shadow:none;}
+.timeline-track{position:relative;display:flex;justify-content:space-between;margin:20px 0 10px;padding:0 6px;}
+.timeline-track::before{content:"";position:absolute;top:7px;left:0;right:0;height:3px;background:var(--border);z-index:0;}
+.tl-point{position:relative;z-index:1;flex:1;text-align:center;cursor:pointer;}
+.tl-dot{width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--navy);box-shadow:0 0 0 4px #fff;margin:0 auto 0.85rem;transition:all .2s ease;}
+.tl-point.active .tl-dot{background:var(--gold);border-color:var(--gold);width:22px;height:22px;margin-top:-3px;margin-bottom:0.5rem;box-shadow:0 0 0 5px rgba(251,191,36,.25);}
+.tl-year{font-weight:800;color:var(--navy);font-size:1.25rem;line-height:1;}
+.tl-point.active .tl-year{color:var(--navy-dark);}
+.tl-detail{background:#f5f7fa;border:1px solid var(--border);border-radius:0.5rem;padding:1.25rem 1.4rem;margin-top:1.25rem;}
+.tl-detail h4{margin:0 0 0.35rem;color:var(--navy-dark);font-size:1.05rem;font-weight:800;}
+.tl-detail p{margin:0;color:var(--text-soft);font-size:0.95rem;line-height:1.65;}
+
+/* biblioteca filters */
+.filterbar{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.25rem;}
+.lib-item{display:flex;gap:0.85rem;background:#fff;border:1px solid var(--border);border-radius:0.5rem;padding:0.9rem 1rem;margin-bottom:0.6rem;align-items:flex-start;box-shadow:none;transition:all .2s;}
+.lib-item:hover{border-color:var(--navy);box-shadow:0 8px 24px -10px rgba(0,90,169,.18);}
+.lib-item .tag{display:inline-flex;align-items:center;gap:0.3rem;background:var(--chip-bg);color:var(--navy);font-size:0.62rem;font-weight:800;letter-spacing:0.08em;padding:0.18rem 0.55rem;border-radius:0.3rem;text-transform:uppercase;flex-shrink:0;margin-top:0.2rem;}
+.lib-item div.txt b{display:block;font-size:0.95rem;font-weight:700;color:var(--navy-dark);margin-bottom:0.2rem;}
+.lib-item div.txt span{font-size:0.75rem;color:var(--text-soft);}
+
+/* casos praticos */
+.caso-card{background:#fff;border:1px solid var(--border);border-radius:0.5rem;box-shadow:none;margin-bottom:1rem;overflow:hidden;}
+.caso-head{background:var(--navy);color:#fff;padding:0.85rem 1.25rem;font-weight:800;font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;display:flex;gap:0.6rem;align-items:center;}
+.caso-head span.num{background:var(--gold);color:var(--navy-dark);width:1.6rem;height:1.6rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:800;flex-shrink:0;}
+.caso-body{padding:16px 18px;}
+.caso-body p.desc{font-size:14px;color:var(--text);margin:0 0 14px;font-weight:600;}
+.antes-depois{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media (max-width:650px){.antes-depois{grid-template-columns:1fr;}}
+.antes-depois > div{border-radius:8px;padding:12px 14px;font-size:13.4px;}
+.antes-depois .antes{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;}
+.antes-depois .depois{background:#d1fae5;border:1px solid #a7f3d0;color:#047857;}
+.antes-depois b{display:block;margin-bottom:5px;font-size:12px;text-transform:uppercase;letter-spacing:.03em;}
+
+/* operacoes menu table */
+.op-table{width:100%;border-collapse:separate;border-spacing:0;font-size:0.85rem;}
+.op-table tr{cursor:pointer;}
+.op-table td{padding:0.7rem 0.95rem;border-bottom:1px solid var(--border);vertical-align:middle;}
+.op-table tr:last-child td{border-bottom:0;}
+.op-table tr:hover td{background:#fafbfd;}
+.op-table td.op-name{font-weight:700;color:var(--navy-dark);font-size:0.9rem;width:38%;}
+.op-table td.op-name i{width:18px;text-align:center;margin-right:0.4rem;color:var(--navy);}
+.op-table td.op-desc{color:var(--text-soft);font-size:0.85rem;}
+.op-table tr td:first-child{border-radius:0;}
+
+/* small helpers */
+.kicker{color:var(--gold-dark);font-weight:700;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.4rem;display:block;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+@media (max-width:750px){.two-col{grid-template-columns:1fr;}}
+.pill-menu{display:flex;flex-wrap:wrap;gap:0.5rem;margin:0 0 1.25rem;}
+.pill-menu a{display:inline-flex;align-items:center;gap:0.45rem;background:#fff;border:1.5px solid var(--border);padding:0.55rem 1.25rem;border-radius:100px;font-size:0.85rem;font-weight:600;color:var(--text-soft);transition:all .2s;}
+.pill-menu a:hover{border-color:var(--navy);color:var(--navy);}
+.pill-menu a i{width:14px;text-align:center;color:var(--navy);}
+</style>
+<link rel="stylesheet" href="../../assets/css/portal.css">
+</head>
+<body data-base="../../" data-secao="imobiliario" data-titulo="Setor Imobiliário">
+
+<div id="site-header"></div>
+
+<div id="app"></div>
+
+<div id="site-footer"></div>
+<script>
+/* =========================================================
+   DADOS
+========================================================= */
+const OPERACOES = [
+  {icon:'<i class="fa-solid fa-building"></i>',nome:"Incorporação Imobiliária",desc:"Incidência do IBS/CBS, redutores, créditos, exemplos práticos.",route:"perfil/incorporadoras"},
+  {icon:'<i class="fa-solid fa-helmet-safety"></i>',nome:"Construção Civil",desc:"Empreitada, administração, subempreitada, insumos.",route:"perfil/incorporadoras"},
+  {icon:'<i class="fa-solid fa-map-location-dot"></i>',nome:"Loteamentos",desc:"Regras específicas, base de cálculo e contribuintes.",route:"perfil/loteadoras"},
+  {icon:'<i class="fa-solid fa-file-signature"></i>',nome:"Compra e Venda",desc:"Alienação de imóveis novos e usados, pessoa física e jurídica.",route:"perfil/compra-venda"},
+  {icon:'<i class="fa-solid fa-right-left"></i>',nome:"Permutas",desc:"Tratamento tributário, com e sem torna.",route:"perfil/compra-venda"},
+  {icon:'<i class="fa-solid fa-key"></i>',nome:"Locação e Arrendamento",desc:"Aluguéis residenciais, comerciais, temporada, arrendamento e Airbnb.",route:"perfil/alugueis"},
+  {icon:'<i class="fa-solid fa-user"></i>',nome:"Pessoa Física",desc:"Critérios para caracterização de atividade econômica e regime opcional.",route:"tema/regime-opcional-pf"},
+  {icon:'<i class="fa-solid fa-percent"></i>',nome:"Créditos e Redutores",desc:"Crédito financeiro, Redutor Social e Redutor de Ajuste.",route:"tema/redutores"},
+  {icon:'<i class="fa-solid fa-tag"></i>',nome:"Valor de Referência",desc:"Conceitos, aplicação, diferenças para valor venal e ITIV.",route:"tema/valor-referencia"},
+  {icon:'<i class="fa-solid fa-folder-tree"></i>',nome:"Cadastros e Integração",desc:"CIB, SINTER, cadastro municipal, cartórios e governança de dados.",route:"tema/cadastro-imobiliario"},
+  {icon:'<i class="fa-solid fa-scale-balanced"></i>',nome:"ITIV × IBS",desc:"Competências, diferenças, complementaridade e perguntas frequentes.",route:"tema/itiv-x-ibs"},
+];
+
+const PERFIS = [
+  {icon:'<i class="fa-solid fa-trowel-bricks"></i>',nome:"Incorporadoras",route:"perfil/incorporadoras"},
+  {icon:'<i class="fa-solid fa-helmet-safety"></i>',nome:"Construtoras",route:"perfil/incorporadoras"},
+  {icon:'<i class="fa-solid fa-building"></i>',nome:"Imobiliárias",route:"perfil/imobiliarias"},
+  {icon:'<i class="fa-solid fa-user-tie"></i>',nome:"Corretores",route:"perfil/corretoras"},
+  {icon:'<i class="fa-solid fa-stamp"></i>',nome:"Cartórios",route:"perfil/cartorios"},
+  {icon:'<i class="fa-solid fa-people-roof"></i>',nome:"Proprietários",route:"perfil/proprietarios"},
+  {icon:'<i class="fa-solid fa-map-location-dot"></i>',nome:"Loteadoras",route:"perfil/loteadoras"},
+  {icon:'<i class="fa-solid fa-building-columns"></i>',nome:"Bancos",route:"perfil/bancos"},
+  {icon:'<i class="fa-solid fa-sack-dollar"></i>',nome:"Investidores",route:"perfil/investidores"},
+  {icon:'<i class="fa-solid fa-landmark"></i>',nome:"Municípios",route:"perfil/municipios"},
+];
+
+const TIMELINE = [
+  {ano:"2026",tag:"ESTAMOS AQUI",titulo:"Regulamentação do Regime Específico",texto:"Publicação da regulamentação do Regime Específico de Bens Imóveis, do Valor de Referência e dos Redutores (Social e de Ajuste). Início do período de testes da NFS-e nacional."},
+  {ano:"2027",tag:"CBS em vigor",titulo:"Entrada em vigor da CBS e testes do IBS",texto:"Início da cobrança da CBS. Início dos testes do IBS nas operações imobiliárias e da integração cadastral entre municípios e cartórios (CIB/SINTER)."},
+  {ano:"2028",tag:"Consolidação",titulo:"Consolidação das regras operacionais",texto:"Consolidação das regras para incorporações, locações e alienações de imóveis, com maior detalhamento infralegal e uniformização de procedimentos."},
+  {ano:"2029",tag:"Início da transição",titulo:"Transição efetiva do ISS/ICMS para o IBS",texto:"Início da transição efetiva, com redução gradual do ISS e do ICMS e expansão progressiva da cobrança do IBS sobre as operações imobiliárias."},
+  {ano:"2030–2032",tag:"Maturação",titulo:"Consolidação de créditos e sistemas",texto:"Consolidação da apuração de créditos, integração cadastral plena entre CIB e SINTER, e amadurecimento dos sistemas de contribuintes e fisco."},
+  {ano:"2033",tag:"Vigência plena",titulo:"Novo regime tributário em vigência plena",texto:"Extinção definitiva do ISS e do ICMS. Vigência plena do novo regime do IBS/CBS para todas as operações imobiliárias."},
+];
+
+const BIBLIOTECA = [
+  {tag:"Cartilha",titulo:"Cartilha do Setor Imobiliário: entendendo o Regime Específico",data:"12/05/2026"},
+  {tag:"Guia",titulo:"Guia prático de compra e venda de imóveis na Reforma Tributária",data:"03/05/2026"},
+  {tag:"Estudo",titulo:"Impactos da Reforma Tributária no mercado imobiliário de Salvador",data:"28/04/2026"},
+  {tag:"Parecer",titulo:"Parecer técnico sobre o Valor de Referência e a base do ITIV",data:"20/04/2026"},
+  {tag:"Manual",titulo:"Manual de integração cadastral CIB/SINTER para cartórios",data:"15/04/2026"},
+  {tag:"Jurisprudência",titulo:"Compilado de decisões sobre incidência tributária em locações",data:"02/04/2026"},
+  {tag:"Notícia",titulo:"Sefaz Salvador apresenta proposta de portal do Setor Imobiliário",data:"06/05/2026"},
+  {tag:"Webinar",titulo:"Webinar: Redutor Social e Redutor de Ajuste na prática",data:"22/04/2026"},
+];
+
+const CASOS = [
+  {titulo:"João vende um apartamento usado por R$ 800.000",antes:"Incidência de ITBI/ITIV municipal sobre o valor da transação. Sem destaque de IBS/CBS na operação, por se tratar de pessoa física fora do regime de contribuinte habitual.",depois:"Mantém-se o ITIV sobre a transmissão. A depender da habitualidade e volume de operações do vendedor, pode haver enquadramento no regime opcional de pessoa física, com incidência do IBS/CBS sobre a parcela de valor agregado."},
+  {titulo:"Uma incorporadora vende um imóvel novo",antes:"Incidência de PIS/COFINS e, a depender do município, ISS sobre serviços de construção vinculados; ICMS não incide diretamente sobre o imóvel.",depois:"Incidência do IBS/CBS sobre o valor da operação, com aplicação do Redutor Social e do Redutor de Ajuste para mitigar a tributação sobre o valor do terreno e evitar bitributação em relação a operações já oneradas anteriormente na cadeia."},
+  {titulo:"Pessoa física possui 15 imóveis alugados",antes:"Locação de imóveis por pessoa física é considerada, em regra, rendimento sujeito ao IR, sem incidência de tributos sobre o consumo.",depois:"Permanece fora do IBS/CBS enquanto não caracterizada atividade econômica habitual. Ao atingir os critérios de habitualidade e volume previstos na LC 214/2025, a pessoa física pode ser enquadrada no regime opcional e passar a ser contribuinte."},
+  {titulo:"Empresa administra imóveis via Airbnb",antes:"Tratamento tributário pouco uniforme entre municípios; incidência de ISS sobre serviços de intermediação em alguns casos.",depois:"A atividade de hospedagem por temporada, quando exercida com habitualidade e intuito econômico, passa a se sujeitar ao IBS/CBS. Plataformas digitais e administradoras podem ter obrigações acessórias de informação ao fisco."},
+  {titulo:"Permuta de terrenos entre duas empresas",antes:"Tratamento tributário da permuta variava conforme entendimento de cada município quanto à existência de torna e à base de cálculo do ITIV.",depois:"A LC 214/2025 disciplina o tratamento do IBS/CBS nas permutas, distinguindo operações com e sem torna, com regras próprias de base de cálculo e momento de ocorrência do fato gerador."},
+];
+
+/* =========================================================
+   COMPONENTES DE LAYOUT
+========================================================= */
+/* Estado da faixa azul / menu lateral, preenchido a cada render pelos
+   componentes abaixo e aplicado por aplicarFaixa(). Assim o sub-portal usa
+   exatamente o mesmo cabeçalho, faixa e menu lateral das demais páginas. */
+const FAIXA = { titulo: 'Setor Imobiliário', crumb: '', ativo: '' };
+
+function crumbs(trail){
+  FAIXA.crumb = trail.map((t,i)=>{
+    const isLast = i===trail.length-1;
+    const target = t.href ? t.href : `#/${t.route||''}`;
+    return isLast ? `<span>${t.label}</span>` : `<a href="${target}">${t.label}</a>`;
+  }).join('<span class="sep">&rsaquo;</span>');
+  return '';   // o breadcrumb é exibido na faixa azul institucional
+}
+
+function brandbar(active){
+  FAIXA.ativo = active || '';
+  return '';   // a navegação do sub-portal vive no menu lateral
+}
+
+function heroBlock({eyebrow,title,lead}){
+  FAIXA.titulo = title;
+  return `<section class="page-intro"><div class="container mx-auto px-4">
+    ${eyebrow?`<span class="page-intro-eyebrow">${eyebrow}</span>`:''}
+    ${lead?`<p class="lead">${lead}</p>`:''}
+  </div></section>`;
+}
+
+/* Itens do sub-portal exibidos como segundo grupo do menu lateral */
+window.SEFAZ_SUBMENU_TITULO = 'Setor Imobiliário';
+window.SEFAZ_SUBMENU = [
+  {key:'',           label:'Visão Geral',            href:'#/'},
+  {key:'operacoes',  label:'Operações Imobiliárias', href:'#/operacoes'},
+  {key:'perfil',     label:'Por Perfil',             href:'#/perfil'},
+  {key:'biblioteca', label:'Biblioteca Técnica',     href:'#/biblioteca'},
+  {key:'casos',      label:'Casos Práticos',         href:'#/casos'},
+  {key:'timeline',   label:'Linha do Tempo',         href:'#/timeline'},
+];
+
+function aplicarFaixa(){
+  const t = document.querySelector('.page-band-title');
+  const c = document.querySelector('.page-band-crumb');
+  if (t) t.textContent = FAIXA.titulo;
+  if (c) c.innerHTML = FAIXA.crumb;
+  document.querySelectorAll('.int-side-sublink').forEach(a=>{
+    const k = a.getAttribute('data-key');
+    a.classList.toggle('active', k==='' ? FAIXA.ativo==='' : FAIXA.ativo.startsWith(k));
+  });
+}
+document.addEventListener('sefaz:shell', aplicarFaixa);
+
+function sidebarRegime(){
+  const items = ["Artigos da LC 214/2025","Redutor Social","Redutor de Ajuste","Regime Opcional PF","Valor de Referência","Crédito Financeiro","CIB","SINTER"];
+  return `<div class="side-card">
+    <h3><i class="fa-solid fa-scroll"></i>Regime Específico Imobiliário</h3>
+    <ul>${items.map(i=>`<li>${i}<span class="ok"><i class="fa-solid fa-check"></i></span></li>`).join('')}</ul>
+    <div class="foot">Base legal: Lei Complementar nº 214/2025, Título dedicado às operações com bens imóveis.</div>
+  </div>`;
+}
+
+function pillMenuOperacoes(){
+  return `<div class="pill-menu">${OPERACOES.map(o=>`<a href="#/${o.route}">${o.icon} ${o.nome}</a>`).join('')}</div>`;
+}
+
+/* =========================================================
+   PÁGINA: BIBLIOTECA TÉCNICA
+========================================================= */
+let bibFilter = "Todos";
+function pageBiblioteca(){
+  const tags = ["Todos","Cartilha","Guia","Estudo","Parecer","Manual","Jurisprudência","Notícia","Webinar"];
+  const iconOf = {Cartilha:'<i class="fa-solid fa-book-open"></i>',Guia:'<i class="fa-solid fa-compass"></i>',Estudo:'<i class="fa-solid fa-chart-line"></i>',Parecer:'<i class="fa-solid fa-file-lines"></i>',Manual:'<i class="fa-solid fa-book"></i>',Jurisprudência:'<i class="fa-solid fa-gavel"></i>',Notícia:'<i class="fa-regular fa-newspaper"></i>',Webinar:'<i class="fa-solid fa-video"></i>'};
+  const items = BIBLIOTECA.filter(b=> bibFilter==="Todos" || b.tag===bibFilter);
+  return `
+  ${crumbs([{label:'Início',href:'../../index.html'},{label:'Setor Imobiliário',route:''},{label:'Biblioteca Técnica'}])}
+  ${brandbar('biblioteca')}
+  ${heroBlock({eyebrow:'<i class="fa-solid fa-book-open"></i> Biblioteca Técnica',title:'Biblioteca Técnica do Setor Imobiliário',lead:'Cartilhas, guias, estudos, pareceres, manuais, jurisprudência, notícias e webinars sobre a Reforma no mercado imobiliário.'})}
+  <div class="page">
+    <div class="layout">
+      <div>
+        <div class="filterbar">
+          ${tags.map(t=>`<button class="pub-filter-btn ${bibFilter===t?'active':''}" onclick="setBibFilter('${t}')">${t}</button>`).join('')}
+        </div>
+        <div id="bib-list">
+          ${items.length? items.map(b=>`
+            <div class="lib-item">
+              <span class="tag">${iconOf[b.tag]||'<i class="fa-solid fa-file-lines"></i>'} ${b.tag}</span>
+              <div class="txt"><b>${b.titulo}</b><span>Publicado em ${b.data}</span></div>
+            </div>`).join('') : `<p style="color:var(--text-soft);font-size:14px;">Nenhum conteúdo encontrado para este filtro.</p>`}
+        </div>
+      </div>
+      <div>${sidebarRegime()}</div>
+    </div>
+  </div>`;
+}
+function setBibFilter(t){ bibFilter = t; render(); }
+
+/* =========================================================
+   PÁGINA: CASOS PRÁTICOS
+========================================================= */
+function pageCasos(){
+  return `
+  ${crumbs([{label:'Início',href:'../../index.html'},{label:'Setor Imobiliário',route:''},{label:'Casos Práticos'}])}
+  ${brandbar('casos')}
+  ${heroBlock({eyebrow:'<i class="fa-solid fa-puzzle-piece"></i> Casos Práticos',title:'Casos Práticos do Setor Imobiliário',lead:'Em vez de apenas explicar a lei, mostramos situações reais de Antes × Depois da Reforma.'})}
+  <div class="page">
+    <div class="layout">
+      <div>
+        ${CASOS.map((c,i)=>`
+          <div class="caso-card">
+            <div class="caso-head"><span class="num">${String(i+1).padStart(2,'0')}</span> Caso ${String(i+1).padStart(2,'0')}</div>
+            <div class="caso-body">
+              <p class="desc">${c.titulo}</p>
+              <div class="antes-depois">
+                <div class="antes"><b>Como era antes?</b>${c.antes}</div>
+                <div class="depois"><b>Como fica com a Reforma?</b>${c.depois}</div>
+              </div>
+            </div>
+          </div>`).join('')}
+      </div>
+      <div>${sidebarRegime()}</div>
+    </div>
+  </div>`;
+}
+
+/* =========================================================
+   PÁGINA: LINHA DO TEMPO
+========================================================= */
+let tlActive = { home: 0, full: 0 };
+function renderTimelineWidget(escopo){
+  const t = TIMELINE[tlActive[escopo]];
+  return `
+    <div class="timeline-wrap">
+      <div class="timeline-track">
+        ${TIMELINE.map((pt,i)=>`
+          <div class="tl-point ${i===tlActive[escopo]?'active':''}" onclick="setTlActive('${escopo}',${i})">
+            <div class="tl-dot"></div>
+            <div class="tl-year">${pt.ano}</div>
+          </div>`).join('')}
+      </div>
+      <div class="tl-detail">
+        <span class="kicker">${t.tag}</span>
+        <h4>${t.titulo}</h4>
+        <p>${t.texto}</p>
+      </div>
+    </div>`;
+}
+function pageTimeline(){
+  return `
+  ${crumbs([{label:'Início',href:'../../index.html'},{label:'Setor Imobiliário',route:''},{label:'Linha do Tempo'}])}
+  ${brandbar('timeline')}
+  ${heroBlock({eyebrow:'<i class="fa-regular fa-calendar-days"></i> Cronograma da Transição',title:'Linha do Tempo do Setor Imobiliário',lead:'Principais marcos regulatórios e de implementação da Reforma Tributária para o mercado imobiliário.'})}
+  <div class="page">
+    ${renderTimelineWidget('full')}
+  </div>`;
+}
+function setTlActive(escopo,i){ tlActive[escopo] = i; render(); }
+
+/* =========================================================
+   PÁGINA: OPERAÇÕES IMOBILIÁRIAS (menu permanente)
+========================================================= */
+function pageOperacoes(){
+  return `
+  ${crumbs([{label:'Início',href:'../../index.html'},{label:'Setor Imobiliário',route:''},{label:'Operações Imobiliárias'}])}
+  ${brandbar('operacoes')}
+  ${heroBlock({eyebrow:'<i class="fa-solid fa-list-check"></i> Menu Permanente',title:'Operações Imobiliárias',lead:'Organizado por tipo de operação — encontre rapidamente o conteúdo certo, sem precisar conhecer toda a legislação de antemão.'})}
+  <div class="page">
+    <div class="layout">
+      <div>
+        <div class="card" style="padding:0;overflow:hidden;">
+          <table class="op-table">
+            ${OPERACOES.map(o=>`
+              <tr onclick="location.hash='#/${o.route}'">
+                <td class="op-name">${o.icon} ${o.nome}</td>
+                <td class="op-desc">${o.desc}</td>
+              </tr>`).join('')}
+          </table>
+        </div>
+        <div class="callout" style="margin-top:20px;">
+          <b>Por que organizar assim?</b> Essa estrutura acompanha a própria LC nº 214/2025, que trata o mercado imobiliário como um regime específico, e facilita a navegação por problemas reais — sem exigir conhecimento prévio de toda a legislação.
+        </div>
+      </div>
+      <div>${sidebarRegime()}</div>
+    </div>
+  </div>`;
+}
+
+/* =========================================================
+   ROTEADOR
+========================================================= */
+const ROUTES = {
+  "": pageHome,
+  "tema/operacoes-imobiliarias": pageTemaOperacoes,
+  "tema/ibs-imoveis": pageTemaIBS,
+  "tema/contribuinte": pageTemaContribuinte,
+  "tema/valor-referencia": pageTemaValorReferencia,
+  "tema/redutores": pageTemaRedutores,
+  "tema/cadastro-imobiliario": pageTemaCadastro,
+  "tema/itiv-x-ibs": pageTemaItivIbs,
+  "tema/regime-opcional-pf": pageTemaRegimeOpcionalPF,
+  "perfil": pagePerfilList,
+  "perfil/incorporadoras": pagePerfilIncorporadoras,
+  "perfil/imobiliarias": pagePerfilImobiliarias,
+  "perfil/corretoras": pagePerfilCorretoras,
+  "perfil/cartorios": pagePerfilCartorios,
+  "perfil/proprietarios": pagePerfilProprietarios,
+  "perfil/loteadoras": pagePerfilLoteadoras,
+  "perfil/bancos": pagePerfilBancos,
+  "perfil/investidores": pagePerfilInvestidores,
+  "perfil/municipios": pagePerfilMunicipios,
+  "perfil/compra-venda": pagePerfilCompraVenda,
+  "perfil/alugueis": pagePerfilAlugueis,
+  "biblioteca": pageBiblioteca,
+  "casos": pageCasos,
+  "timeline": pageTimeline,
+  "operacoes": pageOperacoes,
+};
+
+/* =========================================================
+   SHELL GENÉRICO PARA PÁGINAS DE PERFIL
+========================================================= */
+function shellPerfil({crumbLabel,icon,title,lead,tags,body}){
+  return `
+  ${crumbs([{label:'Início',href:'../../index.html'},{label:'Setor Imobiliário',route:''},{label:'Por Perfil',route:'perfil'},{label:crumbLabel}])}
+  ${brandbar('perfil')}
+  ${heroBlock({eyebrow:`${icon} Por Perfil`,title,lead})}
+  ${tags?`<div class="chipbar"><div class="chipbar-inner">${tags.map(t=>`<span class="chip"><span class="tick"><i class="fa-solid fa-check"></i></span>${t}</span>`).join('')}</div></div>`:''}
+  <div class="page">
+    <div class="layout">
+      <div class="prose">${body}</div>
+      <div>${sidebarRegime()}</div>
+    </div>
+  </div>`;
+}
+
+function pagePerfilList(){
+  return `
+  ${crumbs([{label:'Início',href:'../../index.html'},{label:'Setor Imobiliário',route:''},{label:'Por Perfil'}])}
+  ${brandbar('perfil')}
+  ${heroBlock({eyebrow:'<i class="fa-solid fa-users"></i> Navegação por segmento',title:'Por Perfil',lead:'Escolha o seu segmento de atuação para ver exatamente o que muda com a Reforma Tributária.'})}
+  <div class="page">
+    <div class="grid cols-4">
+      ${PERFIS.map(p=>`<a href="#/${p.route}" class="profile-card"><div class="icon">${p.icon}</div><b>${p.nome}</b></a>`).join('')}
+    </div>
+  </div>`;
+}
+
+function pagePerfilIncorporadoras(){
+  return shellPerfil({
+    crumbLabel:'Incorporadoras',
+    icon:'<i class="fa-solid fa-trowel-bricks"></i>',
+    title:'Incorporadoras e Construtoras',
+    lead:'Como a Reforma Tributária impacta a incorporação imobiliária e a construção civil.',
+    tags:['Incorporação','Construção Civil','Redutores','Créditos'],
+    body:`
+      <h2>Antes × Depois</h2>
+      <table class="compare">
+        <tr><th>Antes da Reforma</th><th>Depois da Reforma</th></tr>
+        <tr><td>PIS/COFINS cumulativos ou não cumulativos, a depender do regime tributário da empresa.</td><td>IBS/CBS não cumulativos, com aproveitamento amplo de créditos ao longo da cadeia.</td></tr>
+        <tr><td>ISS municipal sobre serviços de construção civil vinculados, com alíquotas variáveis entre municípios.</td><td>Incorporação de parte desses serviços à base do IBS/CBS, com uniformização nacional das regras.</td></tr>
+        <tr><td>Tributação sobre o valor total do imóvel, incluindo o terreno.</td><td>Aplicação do Redutor de Ajuste sobre o valor do terreno, reduzindo a base de cálculo.</td></tr>
+        <tr><td>Sem tratamento diferenciado para habitação de interesse social.</td><td>Redutor Social reduz a carga tributária em empreendimentos populares.</td></tr>
+      </table>
+
+      <h2>Como funciona o IBS na incorporação</h2>
+      <div class="flow">
+        <div class="step"><b>Aquisição do terreno</b><span>Apuração de crédito, quando aplicável, e identificação do Redutor de Ajuste.</span></div>
+        <div class="step"><b>Construção</b><span>Créditos sobre insumos e serviços contratados de terceiros.</span></div>
+        <div class="step"><b>Venda das unidades</b><span>IBS/CBS incide sobre o valor da operação, líquido dos redutores.</span></div>
+        <div class="step"><b>Recolhimento</b><span>Split payment: o tributo é segregado no momento do pagamento.</span></div>
+      </div>
+
+      <h2>Quem paga?</h2>
+      <div class="flow">
+        <div class="step"><b>Incorporadora/construtora</b><span>Contribuinte habitual — recolhe o IBS/CBS sobre as vendas realizadas.</span></div>
+        <div class="step"><b>Adquirente</b><span>Suporta o ITIV municipal na transmissão do imóvel, além do valor do IBS/CBS embutido no preço.</span></div>
+      </div>
+
+      <h2>Quais operações sofrem incidência?</h2>
+      <ul class="checklist">
+        <li>Venda de unidades em empreendimentos novos</li>
+        <li>Prestação de serviços de construção por empreitada</li>
+        <li>Administração de obras por conta de terceiros</li>
+        <li>Subempreitadas e fornecimento de mão de obra especializada</li>
+        <li>Permutas de terrenos por unidades a construir</li>
+        <li>Cessão de direitos sobre unidades em construção</li>
+      </ul>
+
+      <h2>Como funcionam os créditos?</h2>
+      <p>A não cumulatividade plena permite à incorporadora apropriar créditos de IBS/CBS pagos em cimento, aço, serviços terceirizados e demais insumos, abatendo do valor devido na venda final das unidades — reduzindo o chamado "efeito cascata" hoje presente no PIS/COFINS cumulativo e no ISS.</p>
+
+      <div class="two-col">
+        <div class="card"><div class="icon"><i class="fa-solid fa-house-user"></i></div><h4>Redutor Social</h4><p>Aplicável a empreendimentos de interesse social e faixas de valor mais baixas, reduzindo a base de cálculo do IBS/CBS.</p></div>
+        <div class="card"><div class="icon"><i class="fa-solid fa-sliders"></i></div><h4>Redutor de Ajuste</h4><p>Reduz a base de cálculo proporcionalmente ao valor do terreno, evitando tributar o componente fundiário como se fosse consumo.</p></div>
+      </div>
+
+      <h2>Perguntas Frequentes</h2>
+      <details class="accordion-item"><summary>A incorporadora perde crédito acumulado em estoques anteriores à Reforma?</summary><div class="body">A LC 214/2025 prevê regras de transição para aproveitamento de créditos relativos a estoques de imóveis já iniciados antes da vigência plena do novo regime, evitando perda abrupta de créditos.</div></details>
+      <details class="accordion-item"><summary>Empreitada global e subempreitada têm o mesmo tratamento?</summary><div class="body">Ambas se sujeitam ao IBS/CBS, mas a apuração de créditos deve considerar corretamente cada elo da cadeia contratual, para evitar cumulação indevida ou perda de crédito.</div></details>
+
+      <h2>Base Legal</h2>
+      <span class="legal-tag">LC 214/2025 — Regime Específico Imobiliário</span>
+      <span class="legal-tag">Redutor Social</span>
+      <span class="legal-tag">Redutor de Ajuste</span>
+      <span class="legal-tag">Não cumulatividade do IBS/CBS</span>
+    `});
+}
+
+function pagePerfilCompraVenda(){
+  const exemplos = [
+    ["Compra de apartamento novo","IBS/CBS incide sobre o valor pago à incorporadora; ITIV municipal incide sobre a transmissão."],
+    ["Compra de imóvel usado","Em regra, apenas ITIV, salvo se o vendedor for contribuinte habitual (empresa ou pessoa física enquadrada)."],
+    ["Permuta","Tratamento específico para permutas com e sem torna, com regras próprias de base de cálculo."],
+    ["Promessa de compra e venda","O fato gerador do IBS/CBS considera o momento definido em lei, que pode não coincidir com a promessa."],
+    ["Usufruto","Tratamento diferenciado conforme se trate de instituição onerosa ou gratuita do direito real."],
+    ["Cessão de direitos","Cessão onerosa de direitos sobre imóvel pode configurar nova operação sujeita a IBS/CBS e ITIV."],
+    ["Arrematação em leilão","Incidência de ITIV sobre a arrematação; IBS/CBS conforme a natureza do arrematante/vendedor."],
+    ["Integralização de capital","Transferência de imóvel para integralizar capital social tem tratamento específico, com possível não incidência de ITIV em certas hipóteses."],
+  ];
+  return shellPerfil({
+    crumbLabel:'Compra e Venda',
+    icon:'<i class="fa-solid fa-file-signature"></i>',
+    title:'Compra e Venda de Imóveis',
+    lead:'Guia completo: quem paga IBS, quem paga ITIV, quando incide e quando não incide.',
+    tags:['Compra e Venda','ITIV','Permutas','Pessoa Física'],
+    body:`
+      <h2>Quem paga o quê</h2>
+      <table class="compare">
+        <tr><th>Tributo</th><th>Quando incide</th></tr>
+        <tr><td><b>ITIV</b> (municipal)</td><td>Em toda transmissão onerosa de bem imóvel, independentemente de quem seja o vendedor.</td></tr>
+        <tr><td><b>IBS/CBS</b></td><td>Quando o vendedor é contribuinte habitual (incorporadora, construtora, loteadora, imobiliária ou pessoa física enquadrada no regime opcional).</td></tr>
+      </table>
+
+      <h2>O que muda: Antes × Depois</h2>
+      <table class="compare">
+        <tr><th>Antes</th><th>Depois</th></tr>
+        <tr><td>Apenas ITIV na maior parte das operações entre particulares.</td><td>Convivência entre ITIV e IBS/CBS quando há habitualidade do vendedor.</td></tr>
+        <tr><td>PIS/COFINS embutidos no preço de imóveis novos, sem destaque na nota.</td><td>IBS/CBS destacado, dando mais transparência ao comprador sobre a carga tributária.</td></tr>
+      </table>
+
+      <h2>Exemplos práticos</h2>
+      <div class="grid cols-2">
+        ${exemplos.map(([t,d])=>`<div class="card"><h4>${t}</h4><p>${d}</p></div>`).join('')}
+      </div>
+    `});
+}
+
+function pagePerfilAlugueis(){
+  return shellPerfil({
+    crumbLabel:'Aluguéis',
+    icon:'<i class="fa-solid fa-key"></i>',
+    title:'Aluguéis e Airbnb',
+    lead:'Uma das páginas mais acessadas do portal: tudo sobre locação residencial, comercial, temporada e plataformas digitais.',
+    tags:['Aluguel Residencial','Aluguel Comercial','Airbnb','Arrendamento'],
+    body:`
+      <h2>Aluguel residencial</h2>
+      <p><b>Pessoa física:</b> locador com um ou poucos imóveis, sem habitualidade caracterizada, permanece fora do IBS/CBS — segue a tributação pelo Imposto de Renda sobre o rendimento de aluguel.</p>
+      <p><b>Pessoa jurídica ou pessoa física enquadrada:</b> quando a locação é explorada de forma habitual e com volume relevante, há incidência de IBS/CBS sobre o valor do aluguel.</p>
+
+      <h2>Aluguel comercial</h2>
+      <p>Locações comerciais tendem a apresentar maior grau de habitualidade e profissionalização, especialmente quando o locador possui carteira de imóveis comerciais — nesses casos, a probabilidade de enquadramento como contribuinte é maior do que na locação residencial eventual.</p>
+
+      <h2>Airbnb e locação por temporada</h2>
+      <div class="callout"><b>Quando é atividade econômica?</b> A hospedagem por temporada explorada com frequência, múltiplos imóveis ou por meio de plataforma digital profissional tende a ser caracterizada como atividade econômica, gerando incidência de IBS/CBS.</div>
+      <ul>
+        <li><b>Quando gera IBS/CBS:</b> quando há habitualidade e intuito econômico na exploração dos imóveis via plataforma.</li>
+        <li><b>Quem recolhe:</b> em regra, o anfitrião/locador contribuinte; a legislação pode atribuir obrigações acessórias às plataformas digitais.</li>
+        <li><b>Plataformas digitais:</b> podem ter deveres de informação ao fisco sobre as transações intermediadas.</li>
+        <li><b>Administradoras de imóveis:</b> quando atuam como intermediárias, sua remuneração (comissão) também se sujeita ao IBS/CBS.</li>
+        <li><b>Condomínios:</b> taxas condominiais em si não são operação tributável, mas serviços prestados pelo condomínio a terceiros podem ser.</li>
+      </ul>
+
+      <h2>Arrendamento</h2>
+      <p>O arrendamento de imóveis (contratos de longo prazo, com opção de compra ou não) segue lógica semelhante à locação, mas pode ter tratamento específico quando associado a operações de crédito ou financiamento — situação em que se recomenda análise conjunta com o Regime Específico Financeiro.</p>
+
+      <h2>Locação por temporada × Airbnb</h2>
+      <p>A locação por temporada tradicional (agências, imobiliárias) segue regras semelhantes às de plataformas digitais, mas com menor grau de automatização de informação — o que pode implicar diferenças no momento e na forma de cumprimento das obrigações acessórias.</p>
+
+      <h2>Cessão de uso</h2>
+      <p>A cessão de uso de imóvel, ainda que não configure locação típica, pode ser equiparada a uma operação tributável quando realizada de forma onerosa e habitual, dentro dos critérios gerais de incidência do IBS/CBS.</p>
+    `});
+}
+
+function pagePerfilCorretoras(){
+  return shellPerfil({
+    crumbLabel:'Corretoras',
+    icon:'<i class="fa-solid fa-user-tie"></i>',
+    title:'Corretores e Corretoras de Imóveis',
+    lead:'Comissão, intermediação, administração e gestão patrimonial no novo regime tributário.',
+    tags:['Comissão','Intermediação','Administração','Consultoria'],
+    body:`
+      <div class="grid cols-2">
+        <div class="card"><div class="icon"><i class="fa-solid fa-money-bill-wave"></i></div><h4>Comissão</h4><p>A comissão de corretagem é a remuneração pelo serviço de intermediação — sujeita ao IBS/CBS como prestação de serviço.</p></div>
+        <div class="card"><div class="icon"><i class="fa-solid fa-handshake"></i></div><h4>Intermediação</h4><p>Aproximação entre comprador e vendedor, ou locador e locatário, com incidência de IBS/CBS sobre a taxa cobrada.</p></div>
+        <div class="card"><div class="icon"><i class="fa-solid fa-clipboard-list"></i></div><h4>Administração</h4><p>Administração de carteiras de locação e condomínios é serviço tributável, com direito a créditos sobre insumos.</p></div>
+        <div class="card"><div class="icon"><i class="fa-solid fa-chart-pie"></i></div><h4>Gestão Patrimonial</h4><p>Serviços de gestão de portfólio imobiliário para investidores seguem a regra geral de tributação de serviços pelo IBS/CBS.</p></div>
+        <div class="card"><div class="icon"><i class="fa-solid fa-ruler-combined"></i></div><h4>Avaliação</h4><p>Laudos e avaliações imobiliárias (inclusive para fins de Valor de Referência) são serviços tributáveis.</p></div>
+        <div class="card"><div class="icon"><i class="fa-solid fa-lightbulb"></i></div><h4>Consultoria</h4><p>Consultoria tributária e imobiliária especializada segue a tributação padrão de serviços pelo IBS/CBS.</p></div>
+      </div>
+      <h2>Incidência do IBS</h2>
+      <p>Diferente da venda do imóvel em si, a atividade da corretora é uma <b>prestação de serviços</b>: o IBS/CBS incide sobre o valor da comissão ou honorário, e não sobre o valor do imóvel intermediado.</p>
+      <h2>Crédito</h2>
+      <p>Corretoras podem se apropriar de créditos de IBS/CBS pagos em despesas administrativas, marketing, softwares de gestão e demais insumos utilizados na atividade, dentro da lógica geral de não cumulatividade.</p>
+    `});
+}
+
+/* =========================================================
+   PÁGINAS TEMÁTICAS — "Entenda o Regime Específico"
+========================================================= */
+function shellTema({crumbLabel,eyebrow,title,lead,body}){
+  return `
+  ${crumbs([{label:'Início',href:'../../index.html'},{label:'Setor Imobiliário',route:''},{label:crumbLabel}])}
+  ${brandbar('tema')}
+  ${heroBlock({eyebrow,title,lead})}
+  <div class="page">
+    <div class="layout">
+      <div class="prose">${body}</div>
+      <div>${sidebarRegime()}</div>
+    </div>
+  </div>`;
+}
+
+function pageTemaOperacoes(){
+  return shellTema({
+    crumbLabel:'O que muda',
+    eyebrow:'Entenda o Regime · 1 de 5',
+    title:'O que muda nas operações imobiliárias?',
+    lead:'Um panorama de todas as operações do setor afetadas pela Reforma Tributária do Consumo.',
+    body:`
+      <h2>Visão geral</h2>
+      <p>O mercado imobiliário é um dos setores mais afetados pela Reforma Tributária. A LC nº 214/2025 criou um <b>Regime Específico</b> inteiro para as operações com bens imóveis, substituindo gradualmente ISS, ICMS, PIS, COFINS e IPI pelo modelo dual CBS + IBS.</p>
+      <div class="callout"><b>Por que um regime específico?</b> Imóveis têm características próprias — bens não fungíveis, cadeias produtivas longas (terreno, construção, incorporação) e forte presença de pessoas físicas — que exigiram regras diferenciadas de apuração e créditos.</div>
+      <h2>Principais mudanças por tipo de operação</h2>
+      <ul>
+        <li><b>Incorporação e construção civil:</b> passam a se sujeitar ao IBS/CBS, com apuração de créditos ao longo da cadeia e aplicação de redutores sobre o valor do terreno.</li>
+        <li><b>Compra e venda:</b> convivência entre o ITIV municipal (mantido) e o novo IBS/CBS sobre o valor agregado, quando aplicável.</li>
+        <li><b>Locação e arrendamento:</b> definição mais clara de quando a atividade de locação é considerada econômica e, portanto, sujeita ao IBS/CBS.</li>
+        <li><b>Cartórios e registros:</b> passam a integrar a rede de informação fiscal via CIB e SINTER, compartilhando dados de transmissão de imóveis com o fisco.</li>
+      </ul>
+      <h2>O que permanece igual</h2>
+      <p>O ITIV continua sendo tributo municipal, cobrado na transmissão onerosa de bens imóveis. A propriedade, a posse e os registros continuam regidos pelo Código Civil e pela Lei de Registros Públicos — a Reforma não altera as regras de direito imobiliário, apenas a tributação sobre o consumo incidente nessas operações.</p>
+      <h2>Próximos passos</h2>
+      <p>Explore as demais seções para entender o Valor de Referência, os Redutores, os critérios de contribuinte e o que muda especificamente para o seu perfil.</p>
+    `});
+}
+
+function pageTemaIBS(){
+  return shellTema({
+    crumbLabel:'IBS para imóveis',
+    eyebrow:'Entenda o Regime · 2 de 5',
+    title:'Como funciona o IBS para imóveis?',
+    lead:'O Imposto sobre Bens e Serviços aplicado às operações do mercado imobiliário.',
+    body:`
+      <h2>O tributo</h2>
+      <p>O IBS (Imposto sobre Bens e Serviços) é o novo tributo estadual e municipal que substituirá o ICMS e o ISS a partir de 2033. Junto com a CBS (federal), forma a base do novo sistema tributário sobre o consumo, com incidência <b>não cumulativa</b> — sem o efeito cascata do imposto sobre imposto.</p>
+      <h2>Como incide sobre imóveis</h2>
+      <div class="flow">
+        <div class="step"><b>1. Fato gerador</b><span>Operação econômica com bem imóvel: venda, locação, incorporação.</span></div>
+        <div class="step"><b>2. Base de cálculo</b><span>Valor da operação, com aplicação de redutores quando cabível.</span></div>
+        <div class="step"><b>3. Apuração de créditos</b><span>Créditos sobre insumos e etapas anteriores da cadeia.</span></div>
+        <div class="step"><b>4. Recolhimento</b><span>Split payment e informação eletrônica em tempo real.</span></div>
+      </div>
+      <h2>Redutor Social e Redutor de Ajuste</h2>
+      <p>Para evitar a tributação excessiva do valor do terreno (que não é "consumo" no sentido econômico) e mitigar a bitributação de imóveis já em estoque antes da Reforma, a lei prevê dois redutores específicos — detalhados na seção <a href="#/tema/redutores" style="color:var(--navy);font-weight:700;">Créditos e Redutores</a>.</p>
+      <h2>Transição</h2>
+      <p>A cobrança do IBS começa de forma gradual em 2029, com redução proporcional do ISS e do ICMS, até a extinção completa desses tributos em 2033.</p>
+    `});
+}
+
+function pageTemaContribuinte(){
+  return shellTema({
+    crumbLabel:'Contribuinte',
+    eyebrow:'Entenda o Regime · 3 de 5',
+    title:'Quem será contribuinte?',
+    lead:'Critérios de habitualidade, volume de operações e o regime opcional para pessoa física.',
+    body:`
+      <h2>Regra geral</h2>
+      <p>São contribuintes do IBS/CBS as pessoas físicas ou jurídicas que realizam operações com bens imóveis de forma <b>habitual e com intuito econômico</b> — incorporadoras, construtoras, loteadoras, imobiliárias e locadores profissionais.</p>
+      <h2>E a pessoa física comum?</h2>
+      <p>Quem vende o próprio imóvel ocasionalmente, ou possui um ou poucos imóveis alugados, em regra <b>não</b> se torna contribuinte do IBS/CBS. A tributação nesses casos continua concentrada no ITIV (na venda) e no Imposto de Renda (na locação).</p>
+      <div class="callout warn"><b>Atenção aos critérios de habitualidade.</b> A LC nº 214/2025 estabelece parâmetros de quantidade de imóveis e volume de receita a partir dos quais a pessoa física passa a ser considerada contribuinte — ainda que não tenha constituído empresa.</div>
+      <h2>Regime Opcional para Pessoa Física</h2>
+      <p>Pessoas físicas que se enquadrarem nos critérios de habitualidade podem optar por um regime simplificado, com apuração facilitada e alíquotas próprias, evitando a necessidade de se equiparar integralmente a uma empresa do setor.</p>
+      <h2>Checklist rápido</h2>
+      <ul class="checklist">
+        <li>Realiza vendas ou locações de imóveis de forma recorrente</li>
+        <li>Ultrapassa o número de imóveis definido em regulamento</li>
+        <li>Aufere receita acima do limite de enquadramento</li>
+        <li>Atua por meio de plataformas digitais de locação por temporada</li>
+      </ul>
+    `});
+}
+
+function pageTemaValorReferencia(){
+  return shellTema({
+    crumbLabel:'Valor de Referência',
+    eyebrow:'Entenda o Regime · 4 de 5',
+    title:'Como funciona o Valor de Referência?',
+    lead:'Conceito, cálculo, aplicação prática e diferenças em relação ao valor venal e à base do ITIV.',
+    body:`
+      <h2>O que é</h2>
+      <p>O Valor de Referência é um parâmetro oficial de valor de mercado dos imóveis, definido a partir de metodologia técnica e dados cadastrais (CIB/SINTER), utilizado como referência para a base de cálculo do IBS/CBS nas operações imobiliárias — evitando subfaturamento e dando previsibilidade a contribuintes e fisco.</p>
+      <h2>Quem calcula</h2>
+      <p>O Valor de Referência é apurado com base em metodologia nacional, alimentada por informações cadastrais municipais (CIB), dados de registro (SINTER) e parâmetros de mercado, sendo periodicamente atualizado.</p>
+      <h2>Diferenças em relação a outros valores</h2>
+      <table class="compare">
+        <tr><th>Conceito</th><th>Finalidade</th></tr>
+        <tr><td><b>Valor Venal</b></td><td>Base de cálculo do IPTU, apurado pelo município conforme planta de valores própria.</td></tr>
+        <tr><td><b>Valor de Referência</b></td><td>Parâmetro nacional de valor de mercado, usado como piso/referência para a base do IBS/CBS.</td></tr>
+        <tr><td><b>Valor de Mercado</b></td><td>Preço efetivamente negociado entre as partes na transação.</td></tr>
+        <tr><td><b>Base do ITIV</b></td><td>Pode ser o valor da transação ou o valor venal de referência, conforme legislação municipal.</td></tr>
+      </table>
+      <h2>Perguntas frequentes</h2>
+      <details class="accordion-item"><summary>O Valor de Referência substitui o valor venal do IPTU?</summary><div class="body">Não. São instrumentos distintos, com finalidades diferentes: um serve para o IPTU (municipal), o outro para a base do IBS/CBS (novo tributo sobre o consumo).</div></details>
+      <details class="accordion-item"><summary>O contribuinte pode contestar o Valor de Referência?</summary><div class="body">Sim, a legislação prevê mecanismos de impugnação quando o valor apurado destoar significativamente do valor de mercado comprovado por avaliação técnica.</div></details>
+      <h2>Caso prático</h2>
+      <p>Na venda de um imóvel por valor abaixo do Valor de Referência sem justificativa técnica, a base de cálculo do IBS/CBS pode ser ajustada para o Valor de Referência, evitando prática de subfaturamento na transação.</p>
+    `});
+}
+
+function pageTemaRedutores(){
+  return shellTema({
+    crumbLabel:'Créditos e Redutores',
+    eyebrow:'Entenda o Regime · 5 de 5',
+    title:'Créditos, Redutor Social e Redutor de Ajuste',
+    lead:'Como funcionam os mecanismos que evitam a tributação excessiva no setor imobiliário.',
+    body:`
+      <h2>Crédito Financeiro</h2>
+      <p>Assim como em outros setores, as empresas do ramo imobiliário podem se apropriar de créditos de IBS/CBS pagos em etapas anteriores da cadeia (insumos de construção, serviços contratados), reduzindo o tributo devido na operação final.</p>
+      <div class="two-col">
+        <div class="card">
+          <div class="icon"><i class="fa-solid fa-house-user"></i></div>
+          <h4>Redutor Social</h4>
+          <p>Reduz a base de cálculo do IBS/CBS em operações com imóveis de menor valor ou destinados a programas habitacionais de interesse social, tornando a moradia popular menos onerada.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><i class="fa-solid fa-sliders"></i></div>
+          <h4>Redutor de Ajuste</h4>
+          <p>Reduz a base de cálculo para refletir o valor do terreno (que não representa "consumo") e mitigar a bitributação de imóveis que já estavam em estoque das incorporadoras antes da vigência plena do novo regime.</p>
+        </div>
+      </div>
+      <h2>Por que eles existem</h2>
+      <p>Sem os redutores, o IBS/CBS incidiria sobre o valor total do imóvel — incluindo o terreno e parcelas já tributadas em momentos anteriores da cadeia — o que geraria tributação desproporcional em relação a outros setores da economia.</p>
+      <h2>Base legal</h2>
+      <span class="legal-tag">LC 214/2025 — Regime Específico</span>
+      <span class="legal-tag">Redutor Social</span>
+      <span class="legal-tag">Redutor de Ajuste</span>
+    `});
+}
+
+/* =========================================================
+   DEMAIS PÁGINAS DE PERFIL (complementares)
+========================================================= */
+function pagePerfilImobiliarias(){
+  return shellPerfil({
+    crumbLabel:'Imobiliárias',
+    icon:'<i class="fa-solid fa-building"></i>',
+    title:'Imobiliárias',
+    lead:'Administração de carteiras de imóveis, intermediação de locações e gestão de condomínios.',
+    tags:['Administração de Carteira','Locação de Terceiros','Condomínios'],
+    body:`
+      <h2>O que muda para as imobiliárias</h2>
+      <p>Imobiliárias que administram carteiras de imóveis de terceiros (locação e venda) atuam como prestadoras de serviço, com a comissão/taxa de administração sujeita ao IBS/CBS. A empresa se torna, em regra, contribuinte habitual desde o início da atividade, independentemente do volume.</p>
+      <h2>Pontos de atenção</h2>
+      <ul>
+        <li>Segregação entre valor repassado ao proprietário e taxa de administração retida</li>
+        <li>Aproveitamento de créditos sobre despesas operacionais e tecnologia</li>
+        <li>Obrigações de informação ao integrar sistemas de CIB/SINTER quando atuarem também em intermediação de compra e venda</li>
+      </ul>
+      <p>Veja também as páginas <a href="#/perfil/corretoras" style="color:var(--navy);font-weight:700;">Corretoras</a> e <a href="#/perfil/alugueis" style="color:var(--navy);font-weight:700;">Aluguéis e Airbnb</a>, que detalham regras aplicáveis à intermediação e à locação.</p>
+    `});
+}
+
+function pagePerfilCartorios(){
+  return shellPerfil({
+    crumbLabel:'Cartórios',
+    icon:'<i class="fa-solid fa-stamp"></i>',
+    title:'Cartórios de Registro de Imóveis',
+    lead:'O papel dos cartórios na integração cadastral e no controle fiscal das transmissões imobiliárias.',
+    tags:['CIB','SINTER','ITIV','Integração Cadastral'],
+    body:`
+      <h2>Novo papel na fiscalização</h2>
+      <p>Cartórios passam a ser peça central da nova arquitetura de informação fiscal, compartilhando dados de registros de transmissão de imóveis por meio do <b>SINTER</b> (Sistema Nacional de Gestão de Informações Territoriais) integrado ao <b>CIB</b> (Cadastro Imobiliário Brasileiro).</p>
+      <h2>Obrigações práticas</h2>
+      <ul class="checklist">
+        <li>Envio eletrônico de dados de escrituras e registros ao SINTER</li>
+        <li>Vinculação de matrículas ao Cadastro Imobiliário Brasileiro (CIB)</li>
+        <li>Suporte à apuração do Valor de Referência com dados de transações reais</li>
+        <li>Comunicação de transmissões para fins de controle do ITIV municipal</li>
+      </ul>
+      <p>Para o detalhamento técnico completo, veja a página <a href="#/tema/cadastro-imobiliario" style="color:var(--navy);font-weight:700;">Cadastro Imobiliário, CIB e SINTER</a>.</p>
+    `});
+}
+
+function pagePerfilProprietarios(){
+  return shellPerfil({
+    crumbLabel:'Proprietários',
+    icon:'<i class="fa-solid fa-people-roof"></i>',
+    title:'Proprietários de Imóveis',
+    lead:'O que muda para quem possui, vende ou aluga imóveis como pessoa física.',
+    tags:['Pessoa Física','Aluguel','Venda'],
+    body:`
+      <h2>Regra geral para o proprietário comum</h2>
+      <p>Se você possui um ou poucos imóveis e realiza operações eventuais (venda do imóvel próprio, aluguel de um apartamento), em regra você permanece <b>fora</b> do IBS/CBS. Continuam incidindo o ITIV municipal (na venda) e o Imposto de Renda (na locação).</p>
+      <h2>Quando isso muda</h2>
+      <p>Ao atingir os critérios de habitualidade e volume de operações definidos em regulamento — por exemplo, possuir e alugar diversos imóveis de forma profissional — você pode ser enquadrado no <b>Regime Opcional para Pessoa Física</b>, tornando-se contribuinte do IBS/CBS.</p>
+      <div class="callout">Consulte a página <a href="#/tema/contribuinte" style="color:var(--navy-dark);font-weight:700;">Quem será contribuinte?</a> para entender os critérios em detalhe.</div>
+      <h2>Na venda do imóvel</h2>
+      <p>Veja a página <a href="#/perfil/compra-venda" style="color:var(--navy);font-weight:700;">Compra e Venda de Imóveis</a> para entender como funciona o ITIV e quando o IBS/CBS pode incidir sobre a operação.</p>
+    `});
+}
+
+function pagePerfilLoteadoras(){
+  return shellPerfil({
+    crumbLabel:'Loteadoras',
+    icon:'<i class="fa-solid fa-map-location-dot"></i>',
+    title:'Loteadoras',
+    lead:'Regras específicas para parcelamento do solo e venda de lotes.',
+    tags:['Loteamentos','Parcelamento do Solo'],
+    body:`
+      <h2>Regras específicas</h2>
+      <p>O loteamento é tratado como operação de incorporação para fins do Regime Específico, com incidência do IBS/CBS sobre a venda dos lotes e possibilidade de apropriação de créditos sobre obras de infraestrutura (terraplenagem, redes, pavimentação).</p>
+      <h2>Base de cálculo e contribuintes</h2>
+      <p>A loteadora é, em regra, contribuinte habitual desde o início do empreendimento. A base de cálculo considera o valor de venda de cada lote, com aplicação dos redutores cabíveis (Social e de Ajuste) de forma semelhante à incorporação de unidades construídas.</p>
+      <p>Veja também <a href="#/perfil/incorporadoras" style="color:var(--navy);font-weight:700;">Incorporadoras e Construtoras</a> para o detalhamento dos redutores e créditos aplicáveis.</p>
+    `});
+}
+
+function pagePerfilBancos(){
+  return shellPerfil({
+    crumbLabel:'Bancos',
+    icon:'<i class="fa-solid fa-building-columns"></i>',
+    title:'Bancos e Instituições Financeiras',
+    lead:'Financiamento imobiliário, garantias reais e a interação com o Regime Específico Financeiro.',
+    tags:['Financiamento','Garantias Reais','Crédito Imobiliário'],
+    body:`
+      <h2>Financiamento imobiliário</h2>
+      <p>Operações de crédito para aquisição ou construção de imóveis seguem, em regra, o Regime Específico do Sistema Financeiro, distinto do Regime Específico Imobiliário — mas ambos podem se cruzar em garantias reais, alienação fiduciária e retomada de imóveis.</p>
+      <h2>Retomada e venda de imóveis pelo banco</h2>
+      <p>Quando a instituição financeira retoma um imóvel dado em garantia (alienação fiduciária) e o revende, essa venda pode se sujeitar ao IBS/CBS, já que o banco atua, nesse momento, como vendedor habitual de imóveis dentro de sua atividade.</p>
+      <h2>Crédito Financeiro</h2>
+      <p>Consulte a página <a href="#/tema/redutores" style="color:var(--navy);font-weight:700;">Créditos e Redutores</a> para entender a lógica geral de apropriação de créditos no setor.</p>
+    `});
+}
+
+function pagePerfilInvestidores(){
+  return shellPerfil({
+    crumbLabel:'Investidores',
+    icon:'<i class="fa-solid fa-sack-dollar"></i>',
+    title:'Investidores Imobiliários',
+    lead:'Fundos imobiliários, carteiras de locação e permutas sob a ótica do novo regime tributário.',
+    tags:['Fundos Imobiliários','Carteira de Imóveis','Permutas'],
+    body:`
+      <h2>Carteiras de locação</h2>
+      <p>Investidores que mantêm múltiplos imóveis para locação com fins econômicos tendem a se enquadrar como contribuintes habituais do IBS/CBS, com direito à apropriação de créditos sobre despesas de manutenção, administração e reformas.</p>
+      <h2>Fundos de Investimento Imobiliário (FIIs)</h2>
+      <p>A tributação de FIIs sobre o consumo segue regras próprias de transparência tributária entre o fundo e seus cotistas, com o Regime Específico Imobiliário incidindo sobre as operações realizadas pelo fundo (compra, venda e locação dos ativos).</p>
+      <h2>Permutas</h2>
+      <p>Investidores que realizam permutas de imóveis ou terrenos devem observar as regras específicas de base de cálculo, com e sem torna — veja a página <a href="#/perfil/compra-venda" style="color:var(--navy);font-weight:700;">Compra e Venda de Imóveis</a>.</p>
+    `});
+}
+
+function pagePerfilMunicipios(){
+  return shellPerfil({
+    crumbLabel:'Municípios',
+    icon:'<i class="fa-solid fa-landmark"></i>',
+    title:'Gestores Públicos Municipais',
+    lead:'Integração cadastral, arrecadação do ITIV e o novo papel dos municípios na governança de dados imobiliários.',
+    tags:['CIB','SINTER','ITIV','Arrecadação'],
+    body:`
+      <h2>Integração cadastral</h2>
+      <p>Municípios passam a integrar seus cadastros imobiliários ao <b>CIB</b> (Cadastro Imobiliário Brasileiro), compartilhando dados com o SINTER e com os cartórios de registro, o que exige investimento em georreferenciamento e cadastro multifinalitário.</p>
+      <h2>Impactos na arrecadação do ITIV</h2>
+      <p>A adoção do Valor de Referência como parâmetro nacional tende a reduzir práticas de subfaturamento na declaração de valores de transmissão, com potencial de aumento na arrecadação efetiva do ITIV municipal.</p>
+      <h2>Inteligência fiscal</h2>
+      <p>A integração de dados entre cartórios, CIB e SINTER permite ao município cruzar informações de transmissões imobiliárias com o cadastro de contribuintes, fortalecendo a fiscalização do ITIV e do IPTU.</p>
+      <p>Para o detalhamento técnico completo, veja <a href="#/tema/cadastro-imobiliario" style="color:var(--navy);font-weight:700;">Cadastro Imobiliário, CIB e SINTER</a>.</p>
+    `});
+}
+
+/* =========================================================
+   TEMA: Cadastro Imobiliário / ITIV × IBS
+========================================================= */
+function pageTemaCadastro(){
+  return `
+  ${crumbs([{label:'Início',href:'../../index.html'},{label:'Setor Imobiliário',route:''},{label:'Cadastro Imobiliário'}])}
+  ${brandbar('tema')}
+  ${heroBlock({eyebrow:'<i class="fa-solid fa-folder-tree"></i> Cadastros e Integração',title:'Cadastro Imobiliário, CIB e SINTER',lead:'A infraestrutura de dados que sustenta o Valor de Referência, a interoperabilidade entre entes federativos e uma tributação imobiliária mais justa e efetiva.'})}
+  <div class="page">
+    <div class="layout">
+      <div class="prose">
+
+        <div class="callout"><b>Por que isso ganhou tanto peso na Reforma?</b> O IBS/CBS, o Valor de Referência e os próprios Redutores dependem de uma informação básica que, historicamente, o Brasil nunca organizou bem: <b>saber, com precisão, quem é o dono de cada imóvel, onde ele está e qual o seu valor real</b>. Sem um cadastro confiável e integrado, qualquer regra tributária sobre imóveis fica vulnerável a subfaturamento, duplicidade e insegurança jurídica. Por isso a LC nº 214/2025 elevou o Cadastro Imobiliário Brasileiro (CIB) e o SINTER à condição de infraestrutura crítica da Reforma — e não apenas mais uma obrigação acessória.</div>
+
+        <h2>Cadastro Municipal</h2>
+        <p>Base cadastral mantida por cada município, historicamente voltada ao IPTU. É o ponto de partida da cadeia: se o cadastro municipal está desatualizado, todo o sistema nacional construído sobre ele (CIB, Valor de Referência, cruzamentos fiscais) herda esse mesmo erro.</p>
+
+        <h2>CIB — Cadastro Imobiliário Brasileiro</h2>
+        <p>O CIB é o cadastro nacional unificado de imóveis previsto pela Reforma: um identificador único e uma base de referência que consolida, para cada imóvel do país, os dados vindos dos municípios (cadastro fiscal e IPTU), dos cartórios de registro (matrícula, proprietário, ônus), do INCRA (imóveis rurais) e de outros órgãos públicos.</p>
+        <ul>
+          <li><b>Identificador único nacional:</b> cada imóvel passa a ter um "CPF/CNPJ" próprio, que acompanha o bem independentemente de mudanças de proprietário, de município ou de sistema.</li>
+          <li><b>Base para o Valor de Referência:</b> ao reunir dados de transações reais, características físicas e localização de cada imóvel, o CIB é a matéria-prima que alimenta o cálculo do Valor de Referência.</li>
+          <li><b>Ponto único de consulta:</b> permite que Receita Federal, estados, municípios e o próprio Comitê Gestor do IBS consultem uma mesma fonte de dados, em vez de dezenas de cadastros municipais isolados e incompatíveis entre si.</li>
+          <li><b>Redução de fraude patrimonial:</b> dificulta práticas como declarar valores diferentes para o mesmo imóvel em bases distintas, ou "esconder" propriedades entre municípios.</li>
+        </ul>
+
+        <h2>SINTER — Sistema Nacional de Gestão de Informações Territoriais</h2>
+        <p>Se o CIB é o "cadastro" (a foto do imóvel), o SINTER é o "cartório eletrônico nacional" (o filme das transações). Administrado pela Receita Federal em parceria com os cartórios, o SINTER recebe, em meio eletrônico e em prazo curto após a lavratura, os dados de cada escritura, registro, matrícula, ônus real, penhora e demais atos praticados nos Cartórios de Registro de Imóveis e de Notas de todo o país.</p>
+        <div class="flow">
+          <div class="step"><b>1. Ato no cartório</b><span>Escritura, registro ou averbação é lavrado no cartório de origem.</span></div>
+          <div class="step"><b>2. Envio ao SINTER</b><span>Os dados do ato são transmitidos eletronicamente à base nacional, em prazo definido em lei.</span></div>
+          <div class="step"><b>3. Atualização do CIB</b><span>O CIB recebe a informação e atualiza o histórico e a titularidade daquele imóvel.</span></div>
+          <div class="step"><b>4. Consumo por fiscos</b><span>Municípios, estados e União consultam o dado atualizado para ITIV, IPTU, IBS/CBS e IR.</span></div>
+        </div>
+        <p>Isso permite, pela primeira vez em escala nacional, <b>rastrear a cadeia completa de transmissões de um imóvel</b> — quem vendeu, para quem, por quanto e quando — algo hoje disperso entre milhares de serventias com sistemas próprios e pouca comunicação entre si.</p>
+
+        <h2>Interoperabilidade: o coração do sistema</h2>
+        <p>O ganho real não está em cada peça isoladamente, mas na <b>conversa entre elas</b>. Interoperabilidade significa que cadastro municipal, cartório, CIB, SINTER, CNIB e os fiscos (municipal, estadual e federal) passam a falar a mesma "língua" de dados, com o mesmo identificador de imóvel, evitando que cada ente construa sua própria versão incompatível da realidade.</p>
+        <ul class="checklist">
+          <li>Elimina divergência entre o valor declarado no cartório e o valor cadastrado no município</li>
+          <li>Evita que um mesmo imóvel apareça com metragens ou proprietários diferentes em bases distintas</li>
+          <li>Permite que a Receita Federal cruze automaticamente ITIV, IPTU, IR e IBS/CBS sobre a mesma operação</li>
+          <li>Reduz radicalmente o retrabalho de digitação manual entre cartórios e prefeituras</li>
+          <li>Cria uma trilha auditável de cada imóvel, do primeiro registro até a transação mais recente</li>
+        </ul>
+        <div class="callout warn"><b>O desafio histórico.</b> O Brasil tem milhares de cartórios e mais de 5 mil municípios operando cadastros próprios, muitas vezes em papel, com metodologias e nomenclaturas diferentes. A interoperabilidade do CIB/SINTER é, na prática, o primeiro esforço nacional de padronizar essa Torre de Babel cadastral.</div>
+
+        <h2>Saneamento e Atualização Cadastral</h2>
+        <p>Interoperar dados ruins só espalha o erro mais rápido. Por isso a Reforma reforça a necessidade de <b>saneamento cadastral</b>: o processo contínuo de identificar e corrigir inconsistências entre o registro jurídico (cartório), a base física/fiscal (município) e a realidade de campo do imóvel.</p>
+        <div class="grid cols-2">
+          <div class="card"><div class="icon"><i class="fa-solid fa-broom"></i></div><h4>O que o saneamento corrige</h4><p>Imóveis sem matrícula atualizada, área construída não averbada, desmembramentos não registrados, titularidade divergente entre cartório e prefeitura, e imóveis "fantasmas" fora de qualquer cadastro.</p></div>
+          <div class="card"><div class="icon"><i class="fa-solid fa-rotate"></i></div><h4>Atualização contínua</h4><p>Em vez de recadastramentos pontuais a cada década, o modelo integrado permite atualização quase em tempo real, a cada nova transação ou ato registrado.</p></div>
+        </div>
+        <p>Um cadastro saneado e permanentemente atualizado é pré-requisito direto para dois pilares da Reforma: um <b>Valor de Referência</b> confiável (que depende de dados reais e recentes) e uma aplicação correta dos <b>Redutores Social e de Ajuste</b> (que dependem de saber exatamente qual é a área, o uso e o valor do terreno de cada imóvel).</p>
+
+        <h2>Tributação mais justa e efetiva</h2>
+        <p>Toda essa arquitetura de dados converge para um único objetivo prático: tributar com mais justiça e mais efetividade.</p>
+        <ul>
+          <li><b>Mais justiça:</b> imóveis semelhantes passam a ser avaliados por critérios comparáveis em todo o país, reduzindo distorções entre quem paga sobre o valor real e quem consegue subdeclarar.</li>
+          <li><b>Mais efetividade na arrecadação:</b> municípios ganham uma base mais confiável para ITIV e IPTU, com menor dependência de recadastramentos caros e demorados.</li>
+          <li><b>Menos litígio:</b> decisões sobre Valor de Referência, redutores e enquadramento de contribuintes passam a se apoiar em dado auditável, reduzindo discussões administrativas e judiciais sobre "de onde veio esse número".</li>
+          <li><b>Combate à informalidade:</b> imóveis hoje fora de qualquer cadastro (loteamentos irregulares, construções não averbadas) tendem a ser capturados pelo cruzamento CIB/SINTER, ampliando a base tributável de forma mais equitativa.</li>
+        </ul>
+
+        <h2>Georreferenciamento: a base para uma gestão cadastral otimizada</h2>
+        <p>Georreferenciar um imóvel significa vincular seus limites físicos a coordenadas geodésicas precisas, e não apenas a uma descrição textual de confrontações ("faz frente com a rua tal, fundos com o lote qual"). Esse é o elo que falta em boa parte dos cadastros brasileiros — e é também o que garante que o dado jurídico (matrícula), o dado fiscal (cadastro municipal) e o dado físico (o terreno real) estejam de fato descrevendo o mesmo pedaço de chão.</p>
+        <div class="two-col">
+          <div class="card"><div class="icon"><i class="fa-solid fa-ruler-combined"></i></div><h4>Precisão e fim das sobreposições</h4><p>Coordenadas geodésicas eliminam ambiguidades de limites, encerrando disputas por sobreposição de matrículas e permitindo identificar imóveis irregulares ou não cadastrados por simples cruzamento espacial.</p></div>
+          <div class="card"><div class="icon"><i class="fa-solid fa-map"></i></div><h4>Cadastro Territorial Multifinalitário (CTM)</h4><p>O georreferenciamento é a espinha dorsal do CTM, que reúne em uma única plataforma geoespacial as camadas jurídica, fiscal, física e ambiental de cada lote do município.</p></div>
+          <div class="card"><div class="icon"><i class="fa-solid fa-bullseye"></i></div><h4>Zoneamento do Valor de Referência</h4><p>Ao localizar precisamente cada imóvel no espaço, é possível segmentar o Valor de Referência por zonas geográficas reais de mercado, em vez de médias amplas e pouco precisas por bairro ou setor fiscal.</p></div>
+          <div class="card"><div class="icon"><i class="fa-solid fa-satellite"></i></div><h4>Integração com a INDE</h4><p>Dados georreferenciados municipais podem se conectar à Infraestrutura Nacional de Dados Espaciais, permitindo cruzar o cadastro imobiliário com camadas de uso do solo, risco ambiental e infraestrutura urbana.</p></div>
+        </div>
+        <p>Olhando para a frente, o georreferenciamento é o que viabiliza uma gestão cadastral verdadeiramente <b>preditiva e automatizada</b>: atualização de valores por modelos de avaliação em massa (AVM) apoiados em dados espaciais, identificação automática de novas construções por imagem de satélite, e um "gêmeo digital" do território municipal que evolui junto com a cidade, em vez de depender de recadastramentos manuais a cada 10 ou 15 anos. Não por acaso, a linha do tempo do setor imobiliário situa a <b>maturidade dos sistemas de georreferenciamento e integração CIB/SINTER</b> como um dos marcos centrais do período 2030–2032, pouco antes da vigência plena do novo regime em 2033.</p>
+
+        <h2>CNIB — Central Nacional de Indisponibilidade de Bens</h2>
+        <p>Sistema complementar que informa restrições judiciais sobre imóveis (penhoras, indisponibilidades, arrestos), relevante tanto para due diligence em operações de compra e venda quanto para o próprio controle fiscal, ao sinalizar bens que não podem ser livremente transacionados.</p>
+
+        <h2>Cartórios: a porta de entrada dos dados</h2>
+        <p>Cartórios de Registro de Imóveis e de Notas atuam como ponto de captura da informação na origem — cada escritura e cada registro passam a alimentar o SINTER no momento em que o ato é praticado, o que torna a qualidade do preenchimento cartorial um fator determinante para a qualidade de todo o sistema a jusante (CIB, Valor de Referência, fiscos). Veja também a página dedicada a <a href="#/perfil/cartorios" style="color:var(--navy);font-weight:700;">Cartórios</a>.</p>
+
+        <h2>Governança de Dados e Inteligência Fiscal</h2>
+        <p>A integração entre esses cadastros não é apenas uma questão técnica: exige governança — regras claras de quem pode acessar qual dado, com qual finalidade, e sob quais salvaguardas de proteção de dados pessoais (em linha com a LGPD). É essa governança que transforma um amontoado de bases de dados em <b>inteligência fiscal</b>: a capacidade de cruzar, com segurança e propósito definido, as informações de cartórios, municípios, estados e União para fortalecer a fiscalização do IBS/CBS, do ITIV e do IPTU, sem comprometer direitos dos contribuintes.</p>
+
+      </div>
+      <div>${sidebarRegime()}</div>
+    </div>
+  </div>`;
+}
+
+function pageTemaItivIbs(){
+  return `
+  ${crumbs([{label:'Início',href:'../../index.html'},{label:'Setor Imobiliário',route:''},{label:'ITIV × IBS'}])}
+  ${brandbar('tema')}
+  ${heroBlock({eyebrow:'<i class="fa-solid fa-scale-balanced"></i> Comparativo',title:'ITIV × IBS',lead:'Competências, diferenças e complementaridade entre os dois tributos que incidem sobre operações imobiliárias.'})}
+  <div class="page">
+    <div class="layout">
+      <div class="prose">
+        <table class="compare">
+          <tr><th>ITIV</th><th>IBS</th></tr>
+          <tr><td>Competência municipal</td><td>Competência compartilhada (estados e municípios)</td></tr>
+          <tr><td>Incide sobre a transmissão onerosa do imóvel</td><td>Incide sobre operações econômicas com imóveis (venda habitual, locação, incorporação)</td></tr>
+          <tr><td>Fato gerador próprio: o registro/transmissão da propriedade</td><td>Fato gerador distinto: a operação econômica sujeita ao regime específico</td></tr>
+          <tr><td>Base de cálculo específica (valor da transação ou valor venal de referência)</td><td>Base definida pelas regras do Regime Específico do IBS, com redutores aplicáveis</td></tr>
+          <tr><td>Não gera crédito para o adquirente</td><td>Pode integrar um sistema de não cumulatividade, conforme a legislação aplicável</td></tr>
+        </table>
+        <h2>O que permanece igual</h2>
+        <p>O ITIV continua sendo tributo municipal, cobrado na transmissão onerosa de bens imóveis, com competência e regras próprias que não foram absorvidas pela Reforma Tributária do Consumo.</p>
+        <h2>O que muda</h2>
+        <p>Passa a existir, em paralelo ao ITIV, a incidência do IBS/CBS sobre a parcela econômica das operações com imóveis, quando o vendedor/locador for contribuinte habitual — exigindo maior articulação entre municípios (ITIV) e o novo comitê gestor do IBS.</p>
+        <h2>Perguntas Frequentes</h2>
+        <details class="accordion-item"><summary>Há bitributação entre ITIV e IBS?</summary><div class="body">Não, tecnicamente — incidem sobre fatos geradores distintos (transmissão da propriedade × operação econômica), embora ambos recaiam sobre a mesma transação imobiliária.</div></details>
+        <details class="accordion-item"><summary>O Valor de Referência vale para os dois tributos?</summary><div class="body">O Valor de Referência é concebido primariamente para o IBS/CBS, mas pode servir de parâmetro auxiliar para os municípios na apuração da base do ITIV, conforme legislação municipal.</div></details>
+      </div>
+      <div>${sidebarRegime()}</div>
+    </div>
+  </div>`;
+}
+
+function pageTemaRegimeOpcionalPF(){
+  return `
+  ${crumbs([{label:'Início',href:'../../index.html'},{label:'Setor Imobiliário',route:''},{label:'Regime Opcional PF'}])}
+  ${brandbar('tema')}
+  ${heroBlock({eyebrow:'<i class="fa-solid fa-user"></i> Pessoa Física',title:'Regime Opcional para Pessoa Física',lead:'Critérios para caracterização de atividade econômica habitual no setor imobiliário.'})}
+  <div class="page">
+    <div class="layout">
+      <div class="prose">
+        <p>Este conteúdo complementa a página <a href="#/tema/contribuinte" style="color:var(--navy);font-weight:700;">Quem será contribuinte?</a>, detalhando o regime opcional criado para pessoas físicas que exploram imóveis de forma habitual sem constituir empresa.</p>
+        <h2>Por que um regime opcional</h2>
+        <p>A LC nº 214/2025 reconhece que muitas pessoas físicas exploram carteiras relevantes de imóveis (locação ou revenda) sem se organizar formalmente como empresa. O regime opcional permite a esses contribuintes recolher o IBS/CBS de forma simplificada, sem a necessidade de abrir CNPJ.</p>
+        <h2>Como optar</h2>
+        <p>A opção é formalizada perante o fisco, a partir do enquadramento nos critérios de habitualidade e volume de operações previstos em regulamento, com apuração facilitada e alíquotas próprias.</p>
+      </div>
+      <div>${sidebarRegime()}</div>
+    </div>
+  </div>`;
+}
+
+/* =========================================================
+   PÁGINA: HOME (Visão Geral do Setor Imobiliário)
+========================================================= */
+function pageHome(){
+  const entenda = [
+    {icon:'<i class="fa-solid fa-building"></i>',titulo:"O que muda nas operações imobiliárias?",texto:"Um panorama de tudo o que muda para quem compra, vende, constrói, incorpora, aluga ou administra imóveis a partir da Reforma.",route:"tema/operacoes-imobiliarias"},
+    {icon:'<i class="fa-solid fa-magnifying-glass"></i>',titulo:"Como funciona o IBS para imóveis?",texto:"Entenda a lógica do Imposto sobre Bens e Serviços aplicado ao mercado imobiliário e sua relação com a CBS.",route:"tema/ibs-imoveis"},
+    {icon:'<i class="fa-solid fa-user-check"></i>',titulo:"Quem será contribuinte?",texto:"Critérios de habitualidade, volume de operações e o regime opcional para pessoas físicas.",route:"tema/contribuinte"},
+    {icon:'<i class="fa-solid fa-tag"></i>',titulo:"Como funciona o Valor de Referência?",texto:"O que é, quem calcula e como ele se relaciona com o valor venal e a base do ITIV.",route:"tema/valor-referencia"},
+  ];
+  return `
+  ${crumbs([{label:'Início',href:'../../index.html'},{label:'Setor Imobiliário'}])}
+  ${brandbar('')}
+  ${heroBlock({
+    eyebrow:'<i class="fa-solid fa-building"></i> Regime Específico · LC nº 214/2025',
+    title:'Reforma Tributária e o Setor Imobiliário',
+    lead:'Tudo o que muda para quem compra, vende, constrói, incorpora, aluga ou administra imóveis.',
+  })}
+  <div class="chipbar"><div class="chipbar-inner">
+    ${["Incorporação","Construção Civil","Aluguel","Compra e Venda","Cartórios","ITIV","Valor de Referência","CIB","SINTER"].map(c=>`<span class="chip"><span class="tick"><i class="fa-solid fa-check"></i></span>${c}</span>`).join('')}
+  </div></div>
+
+  <div class="page">
+    <div class="layout">
+      <div>
+        <div class="section">
+          <div class="section-title">Entenda o Regime Específico</div>
+          <p class="section-sub">A LC nº 214/2025 dedicou um regime tributário inteiro às operações com bens imóveis. Comece por aqui.</p>
+          <div class="grid cols-4">
+            ${entenda.map(e=>`
+              <a href="#/${e.route}" class="card clickable">
+                <div class="icon">${e.icon}</div>
+                <h4>${e.titulo}</h4>
+                <p>${e.texto}</p>
+                <span class="go">Acessar <i class="fa-solid fa-arrow-right"></i></span>
+              </a>`).join('')}
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Por Perfil</div>
+          <p class="section-sub">Selecione o seu segmento e veja o que muda especificamente para você.</p>
+          <div class="grid cols-4">
+            ${PERFIS.map(p=>`
+              <a href="#/${p.route}" class="profile-card">
+                <div class="icon">${p.icon}</div><b>${p.nome}</b>
+              </a>`).join('')}
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Biblioteca Técnica</div>
+          <p class="section-sub">Cartilhas, guias, estudos, pareceres, manuais, jurisprudência, notícias e webinars sobre o mercado imobiliário.</p>
+          <a href="#/biblioteca" class="card clickable" style="display:block;">
+            <div class="icon"><i class="fa-solid fa-book-open"></i></div>
+            <h4>Acessar a Biblioteca Técnica do Setor Imobiliário</h4>
+            <p>Filtre por tipo de conteúdo e encontre o material técnico que você precisa.</p>
+            <span class="go">Ver publicações <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Casos Práticos</div>
+          <p class="section-sub">Em vez de apenas explicar a lei, mostramos situações reais de Antes × Depois da Reforma.</p>
+          <a href="#/casos" class="card clickable" style="display:block;">
+            <div class="icon"><i class="fa-solid fa-puzzle-piece"></i></div>
+            <h4>Ver os 5 casos práticos do Setor Imobiliário</h4>
+            <p>Venda de imóvel usado, venda por incorporadora, locação por pessoa física, Airbnb e permuta de terrenos.</p>
+            <span class="go">Explorar casos <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Linha do Tempo do Setor Imobiliário</div>
+          <p class="section-sub">Principais marcos regulatórios e de implementação, de 2026 a 2033. Clique em um ano para ver os detalhes.</p>
+          ${renderTimelineWidget('home')}
+        </div>
+
+        <div class="section">
+          <div class="section-title">Menu de Operações Imobiliárias</div>
+          <p class="section-sub">Pesquise por tipo de operação, sem precisar conhecer previamente toda a legislação.</p>
+          ${pillMenuOperacoes()}
+        </div>
+      </div>
+      <div>${sidebarRegime()}</div>
+    </div>
+  </div>
+  `;
+}
+
+/* =========================================================
+   INICIALIZAÇÃO / RENDER
+========================================================= */
+function render(){
+  let route = location.hash.replace(/^#\/?/, '');
+  route = route.replace(/\/$/, '');
+  const fn = ROUTES[route] || pageHome;
+  document.getElementById('app').innerHTML = fn();
+  aplicarFaixa();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', render);
+window.addEventListener('DOMContentLoaded', render);
+render();
+</script>
+<script src="../../assets/js/include.js"></script>
+</body>
+</html>

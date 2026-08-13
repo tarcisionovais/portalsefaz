@@ -116,18 +116,13 @@
       status: 'Estamos aqui',
       statusColor: 'yellow',
       titulo: 'Ano de testes e adaptação',
-      resumo: 'A NFS-e Salvador ganha novos campos informativos referentes ao IBS e à CBS, sem qualquer impacto financeiro. É o ano de adaptação dos sistemas corporativos, homologação e capacitação das equipes.',
+      resumo: 'A NFS-e Salvador ganha novos campos informativos referentes ao IBS e à CBS, sem qualquer impacto financeiro, desde que cumpridas as obrigações acessórias, conforme Ato Conjunto RFB/CGIBS nº 1, de 22 de dezembro de 2025. É o ano de adaptação dos sistemas corporativos e capacitação das equipes.',
       mudancas: [
         'NFS-e Salvador inclui campos informativos do IBS e da CBS.',
-        'Início do programa de capacitações da Escola Fazendária para contadores e empresas.',
-        'Ambiente de homologação (sandbox) liberado a partir de 01/08/2026.',
-        'Publicação das Notas Técnicas n.º 003, 004 v2 e 007 do CGNFS-e.'
+        'Publicação de Notas Técnicas CGNFS-e com adequações do layout da NFS-e.'
       ],
-      contribuinte: 'Não há cobrança financeira nova nesta etapa. Empresas que emitem NFS-e devem se preparar para o preenchimento dos novos campos.',
-      docs: [
-        { titulo: 'NT CGNFS-e nº 007/2026', tipo: 'PDF', url: '#aba-tecnica' },
-        { titulo: 'Calendário Técnico 2026-2033', tipo: 'PDF', url: '#aba-tecnica' }
-      ]
+      contribuinte: 'Empresas que emitem NFS-e devem se preparar para o preenchimento dos novos campos. Consultas formais relativas ao IBS não poderão ser respondidas pelo Município, devendo ser encaminhadas ao CGIBS.',
+      docs: []
     },
     '2027': {
       ano: '2027 e 2028',
@@ -142,13 +137,10 @@
         'Início do regime especial de cashback para famílias do CadÚnico.'
       ],
       contribuinte: 'Empresas precisam ter o ERP atualizado para apurar a CBS de forma plena. O IBS, por ser simbólico, não impacta significativamente o caixa.',
-      docs: [
-        { titulo: 'Manual de transição CBS', tipo: 'PDF', url: '#aba-publicacoes' },
-        { titulo: 'FAQ Empresa em geral', tipo: 'Aba', url: '#aba-contribuinte' }
-      ]
+      docs: []
     },
     '2029': {
-      ano: '2029 a 2032',
+      ano: '2029 a 2031',
       status: 'Início da cobrança',
       statusColor: 'red',
       titulo: 'Transição financeira gradual',
@@ -157,14 +149,10 @@
         'Em 2029: IBS sobe para 10% da alíquota de referência. ICMS e ISS caem 10%.',
         'Em 2030: 20% IBS / -20% ICMS-ISS.',
         'Em 2031: 30% IBS / -30% ICMS-ISS.',
-        'Em 2032: 40% IBS / -40% ICMS-ISS.',
         'Convivência dos regimes (cumulativos vs não-cumulativo).'
       ],
       contribuinte: 'Período de maior complexidade operacional. Recomenda-se acompanhar de perto as orientações da Sefaz Salvador e capacitar continuamente a equipe contábil.',
-      docs: [
-        { titulo: 'Simulador de transição', tipo: 'Web', url: '#aba-tecnica' },
-        { titulo: 'Calendário de obrigações 2029', tipo: 'PDF', url: '#aba-tecnica' }
-      ]
+      docs: []
     },
     '2032': {
       ano: '2032',
@@ -176,14 +164,10 @@
         'IBS atinge 40% da alíquota de referência.',
         'ICMS e ISS chegam ao patamar mínimo antes da extinção.',
         'Empresas finalizam adaptação de processos e sistemas.',
-        'Encerramento do uso do simulador de transição.',
         'Fim do regime de incentivos fiscais municipais antigos (vinculados ao ISS).'
       ],
       contribuinte: 'Atenção redobrada à conciliação de créditos remanescentes. O contribuinte deve fechar pendências de ICMS e ISS antes da virada para 2033.',
-      docs: [
-        { titulo: 'Guia de encerramento ICMS/ISS', tipo: 'PDF', url: '#aba-publicacoes' },
-        { titulo: 'Cartilha do contador 2032', tipo: 'PDF', url: '#aba-publicacoes' }
-      ]
+      docs: []
     },
     '2033': {
       ano: '2033',
@@ -199,10 +183,7 @@
         'Encerramento da coexistência de regimes.'
       ],
       contribuinte: 'Sistema tributário simplificado e plenamente operante. As empresas trabalham sob o modelo dual (CBS + IBS), com não-cumulatividade plena.',
-      docs: [
-        { titulo: 'Manual definitivo do IBS', tipo: 'PDF', url: '#aba-publicacoes' },
-        { titulo: 'Estudo do impacto pós-2033', tipo: 'PDF', url: '#aba-publicacoes' }
-      ]
+      docs: []
     }
   };
 
@@ -369,13 +350,7 @@
     const btn = document.getElementById('back-to-top');
     if (!btn) return;
     window.addEventListener('scroll', () => {
-      if (window.scrollY > 400) {
-        btn.classList.remove('opacity-0', 'pointer-events-none');
-        btn.classList.add('opacity-100');
-      } else {
-        btn.classList.add('opacity-0', 'pointer-events-none');
-        btn.classList.remove('opacity-100');
-      }
+      btn.classList.toggle('visible', window.scrollY > 400);
     });
     btn.addEventListener('click', e => {
       e.preventDefault();

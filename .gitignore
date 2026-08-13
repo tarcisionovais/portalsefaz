@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Cópias temporárias de verificação geradas durante o desenvolvimento
+_*.html
+pages/*/_*.html
+
+# Documentos internos de origem (homologação, requisitos, capturas) —
+# ficam apenas na máquina do time; este repositório é público.
+docs/
+
+# Configuração local de ferramentas
+.claude/
