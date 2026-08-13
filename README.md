@@ -111,3 +111,29 @@ A partir do `index.html` é possível navegar pelo ambiente que simula o portal 
 - Conectar o FAQ a um CMS para edição não-técnica.
 - Adicionar trilha de acessibilidade (ARIA + atalhos de teclado).
 - Preparar versão dark mode (já há tokens reservados no CSS).
+
+## Publicação (GitHub Pages)
+
+O mockup é publicado em [tarcisionovais.github.io/portalsefaz](https://tarcisionovais.github.io/portalsefaz/) a partir da branch `main`.
+
+As referências a `portal.css`, `portal.js` e `include.js` carregam um sufixo `?v=<hash>` derivado do conteúdo do próprio arquivo. Sem isso, o CDN do GitHub Pages e o cache do navegador continuam servindo a versão anterior dos assets depois de um deploy — o HTML chega novo e o CSS antigo, e a página aparece sem estilo.
+
+**Ao alterar qualquer um dos três arquivos, regenere os sufixos antes de commitar:**
+
+```bash
+python3 - <<'PY'
+import hashlib, re, glob
+ASSETS = ['assets/css/portal.css', 'assets/js/portal.js', 'assets/js/include.js']
+ver = {a: hashlib.md5(open(a,'rb').read()).hexdigest()[:8] for a in ASSETS}
+for p in ['index.html'] + sorted(glob.glob('pages/*/*.html')):
+    s = open(p, encoding='utf-8').read()
+    for a, h in ver.items():
+        nome = a.split('/')[-1]
+        s = re.sub(r'((?:\.\./)*assets/(?:css|js)/' + re.escape(nome) + r')(\?v=[0-9a-f]+)?',
+                   r'\1?v=' + h, s)
+    open(p, 'w', encoding='utf-8').write(s)
+print({a: h for a, h in ver.items()})
+PY
+```
+
+A pasta `docs/` (homologação, requisitos e capturas) está no `.gitignore`: são documentos internos e o repositório é público.
